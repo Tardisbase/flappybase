@@ -1006,7 +1006,6 @@
       c.translate(x, y);
       c.scale(scale, scale);
 
-      // Set Aura
       if (hasComboAura()) {
         const pulse = Math.sin(wingPhase * 0.12) * 3;
         const grad = c.createRadialGradient(0, 0, 14, 0, 0, 34 + pulse);
@@ -1023,7 +1022,6 @@
       c.rotate(angle);
       const bobY = Math.sin(wingPhase * 0.35) * 1.8;
 
-      // Draw real bird.png sprite (with color filter for 8 skins)
       if (imgBird.complete && imgBird.naturalWidth > 0) {
         c.save();
         c.filter = activeBird.filter || "none";
@@ -1034,7 +1032,6 @@
         c.beginPath(); c.arc(0, 0, 16, 0, Math.PI * 2); c.fill();
       }
 
-      // Accessories layered cleanly on top of sprite
       if (equipped.Outfit === 301) {
         c.fillStyle = "#EF4444";
         c.strokeStyle = "#7F1D1D";
@@ -1095,19 +1092,17 @@
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
     let bird, pipes, particles, score, running = false, frame = 0;
+    let lastTime = 0, pipeTimer = 0;
 
     function drawBackground() {
       if (imgBg.complete && imgBg.naturalWidth > 0) {
-        const scroll = (frame * 0.7) % (canvas.width * 2);
-        // Tile 1
+        const scroll = (frame * 0.55) % (canvas.width * 2);
         ctx.drawImage(imgBg, -scroll, 0, canvas.width, canvas.height);
-        // Tile 2 (mirrored for seamless loop)
         ctx.save();
         ctx.translate(canvas.width * 2 - scroll, 0);
         ctx.scale(-1, 1);
         ctx.drawImage(imgBg, 0, 0, canvas.width, canvas.height);
         ctx.restore();
-        // Tile 3
         ctx.drawImage(imgBg, canvas.width * 2 - scroll, 0, canvas.width, canvas.height);
       } else {
         const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
@@ -1142,6 +1137,8 @@
       particles = [];
       score = 0;
       frame = 0;
+      pipeTimer = 0;
+      lastTime = performance.now();
     }
 
     function startGame() {
@@ -1167,14 +1164,14 @@
     function flap(e) {
       if (e) e.preventDefault();
       if (!running) return;
-      bird.vy = -6.5;
+      bird.vy = -5.8;
       sfxFlap();
       for (let i = 0; i < (equipped.Trail ? 5 : 2); i++) {
         particles.push({
           x: bird.x - 16,
           y: bird.y + (Math.random() - 0.5) * 10,
-          vx: -1.8 - Math.random() * 1.5,
-          vy: (Math.random() - 0.5) * 1.4,
+          vx: -1.6 - Math.random() * 1.2,
+          vy: (Math.random() - 0.5) * 1.2,
           life: 24,
           type: equipped.Trail || 0
         });
@@ -1184,15 +1181,22 @@
     canvas.addEventListener("pointerdown", flap);
     window.addEventListener("keydown", e => { if (e.code === "Space") flap(e); });
 
-    function loop() {
+    function loop(now) {
       if (!running) return;
-      frame++;
-      bird.vy += 0.33;
-      bird.y += bird.vy;
+      if (!lastTime) lastTime = now;
+      const dt = Math.min((now - lastTime) / 16.666, 2);
+      lastTime = now;
 
-      if (frame % 96 === 0) {
-        const gap = 140;
-        const topH = 70 + Math.random() * 225;
+      frame += dt;
+      pipeTimer += dt;
+
+      bird.vy += 0.27 * dt;
+      bird.y += bird.vy * dt;
+
+      if (pipeTimer >= 110) {
+        pipeTimer = 0;
+        const gap = 148;
+        const topH = 70 + Math.random() * 220;
         pipes.push({ x: canvas.width + 20, top: topH, bottom: topH + gap, passed: false });
       }
 
@@ -1200,7 +1204,7 @@
 
       for (let i = pipes.length - 1; i >= 0; i--) {
         const p = pipes[i];
-        p.x -= 2.4;
+        p.x -= 2.0 * dt;
         drawPipe(p.x, 0, 56, p.top, true);
         drawPipe(p.x, p.bottom, 56, canvas.height - p.bottom, false);
 
@@ -1219,8 +1223,8 @@
 
       for (let i = particles.length - 1; i >= 0; i--) {
         const pt = particles[i];
-        pt.x += pt.vx; pt.y += pt.vy; pt.life--;
-        const alpha = pt.life / 24;
+        pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt;
+        const alpha = Math.max(0, pt.life / 24);
         ctx.fillStyle = pt.type === 402 ? `rgba(251, 191, 36, ${alpha})` : `rgba(125, 211, 252, ${alpha * 0.7})`;
         ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.type === 402 ? 3.5 : 2.5, 0, Math.PI * 2); ctx.fill();
         if (pt.life <= 0) particles.splice(i, 1);
