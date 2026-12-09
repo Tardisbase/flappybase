@@ -46,7 +46,6 @@
       position: relative;
     }
 
-    /* Header */
     .header {
       display: flex;
       justify-content: space-between;
@@ -90,11 +89,7 @@
       z-index: 2;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
     .icon-btn {
       background: rgba(15, 23, 42, 0.9);
       border: 1px solid #2A3F6E;
@@ -107,7 +102,6 @@
       font-size: 14px;
       cursor: pointer;
     }
-
     .wallet-btn {
       background: linear-gradient(135deg, #0052FF, #2563EB);
       color: #fff;
@@ -122,29 +116,11 @@
       gap: 6px;
       box-shadow: 0 0 14px rgba(0, 82, 255, 0.35);
     }
-    .wallet-btn.connected {
-      background: rgba(15, 23, 42, 0.9);
-      border-color: #2A3F6E;
-      box-shadow: none;
-    }
-    .wallet-btn.owner {
-      border-color: var(--legendary);
-      box-shadow: 0 0 12px rgba(251, 191, 36, 0.4);
-    }
-    .net-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 8px var(--success);
-    }
+    .wallet-btn.connected { background: rgba(15, 23, 42, 0.9); border-color: #2A3F6E; box-shadow: none; }
+    .wallet-btn.owner { border-color: var(--legendary); box-shadow: 0 0 12px rgba(251, 191, 36, 0.4); }
+    .net-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px var(--success); }
 
-    /* Stats Strip */
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
+    .stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stat-card {
       background: linear-gradient(180deg, rgba(18, 27, 53, 0.95), rgba(11, 17, 35, 0.98));
       border: 1px solid var(--border);
@@ -158,52 +134,56 @@
       border-color: rgba(56, 189, 248, 0.65);
       box-shadow: 0 0 14px rgba(0, 82, 255, 0.28), inset 0 0 10px rgba(56, 189, 248, 0.1);
     }
-    .stat-icon {
-      font-size: 18px;
-      line-height: 1;
-    }
+    .stat-icon { font-size: 18px; line-height: 1; }
     .stat-meta { display: flex; flex-direction: column; }
-    .stat-label {
-      font-size: 9px;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-    .stat-val {
-      font-size: 15px;
-      font-weight: 900;
-      color: #fff;
-      line-height: 1.2;
-    }
+    .stat-label { font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase; }
+    .stat-val { font-size: 15px; font-weight: 900; color: #fff; line-height: 1.2; }
     .stat-val.gold { color: var(--legendary); }
 
-    /* Panels */
+    .tx-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .tx-btn {
+      background: linear-gradient(135deg, rgba(0, 82, 255, 0.28), rgba(14, 165, 233, 0.2));
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #E0F2FE;
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .tx-btn.gold {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.14));
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #FEF3C7;
+    }
+
     .panel { display: none; flex-direction: column; gap: 10px; flex: 1; }
     .panel.active { display: flex; }
 
-    /* Game Canvas Area */
     .canvas-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 9 / 14;
-      max-height: 580px;
+      max-height: 560px;
       background: #060919;
       border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 20px;
       overflow: hidden;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(0, 82, 255, 0.25);
     }
-    canvas#gameCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      touch-action: manipulation;
-    }
+    canvas#gameCanvas { width: 100%; height: 100%; display: block; touch-action: manipulation; }
 
     .hud-pill {
       position: absolute;
-      top: 76px;
+      top: 72px;
       left: 50%;
       transform: translateX(-50%);
       background: rgba(11, 18, 40, 0.82);
@@ -216,56 +196,50 @@
       white-space: nowrap;
       pointer-events: none;
       backdrop-filter: blur(6px);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
     }
-    .hud-pill.inactive {
-      border-color: rgba(148, 163, 184, 0.28);
-      color: #94A3B8;
-      box-shadow: none;
-    }
+    .hud-pill.inactive { border-color: rgba(148, 163, 184, 0.28); color: #94A3B8; }
 
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(6, 9, 25, 0.78);
-      backdrop-filter: blur(5px);
+      background: rgba(6, 9, 25, 0.72);
+      backdrop-filter: blur(4px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 22px;
+      padding: 20px;
       text-align: center;
-      gap: 12px;
+      gap: 10px;
     }
     .overlay.hidden { display: none; }
-    .overlay h2 {
-      margin: 0;
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      text-shadow: 0 0 20px rgba(56, 189, 248, 0.65);
-    }
-    .overlay p {
-      margin: 0;
-      font-size: 13px;
-      color: #CBD5E1;
-      max-width: 270px;
-      line-height: 1.45;
-    }
+    .overlay h2 { margin: 0; font-size: 28px; font-weight: 900; text-shadow: 0 0 20px rgba(56, 189, 248, 0.65); }
+    .overlay p { margin: 0; font-size: 13px; color: #CBD5E1; max-width: 270px; line-height: 1.45; }
 
     .btn-primary {
       background: linear-gradient(135deg, #0052FF, #0EA5E9);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 14px;
-      padding: 13px 22px;
+      padding: 13px 20px;
       font-weight: 800;
       font-size: 14px;
-      letter-spacing: 0.4px;
       cursor: pointer;
       width: 100%;
-      max-width: 230px;
+      max-width: 240px;
       box-shadow: 0 6px 20px rgba(0, 82, 255, 0.45);
+    }
+    .btn-onchain {
+      background: linear-gradient(135deg, #16A34A, #22C55E);
+      color: #052E16;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 18px;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      width: 100%;
+      max-width: 240px;
     }
     .btn-secondary {
       background: rgba(22, 32, 56, 0.9);
@@ -277,15 +251,9 @@
       font-size: 12px;
       cursor: pointer;
     }
-    .share-row {
-      display: flex;
-      gap: 8px;
-      width: 100%;
-      max-width: 250px;
-    }
+    .share-row { display: flex; gap: 8px; width: 100%; max-width: 240px; }
     .share-row button { flex: 1; }
 
-    /* Section Headers & Banners */
     .section-banner {
       background: linear-gradient(90deg, rgba(0, 82, 255, 0.18), rgba(56, 189, 248, 0.08));
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -296,7 +264,6 @@
       line-height: 1.4;
     }
 
-    /* Wardrobe Live Preview */
     .wardrobe-hero {
       background: radial-gradient(circle at center, #1E2D5A 0%, #0D1428 75%);
       border: 1px solid rgba(56, 189, 248, 0.38);
@@ -317,13 +284,7 @@
     .hero-info h3 { margin: 0 0 4px 0; font-size: 15px; font-weight: 800; }
     .hero-info p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
 
-    /* Filters */
-    .filter-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-    }
+    .filter-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
     .chip {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -335,19 +296,9 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .chip.active {
-      background: var(--base-blue);
-      color: #fff;
-      border-color: var(--base-cyan);
-      box-shadow: 0 0 10px rgba(0, 82, 255, 0.45);
-    }
+    .chip.active { background: var(--base-blue); color: #fff; border-color: var(--base-cyan); }
 
-    /* Grids & Cards */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .card {
       background: linear-gradient(180deg, rgba(22, 32, 56, 0.9), rgba(12, 18, 34, 0.96));
       border: 1px solid var(--border);
@@ -357,21 +308,8 @@
       flex-direction: column;
       gap: 8px;
     }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 10px;
-    }
-    .badge {
-      padding: 3px 7px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 9px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      background: rgba(15, 23, 42, 0.8);
-    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; }
+    .badge { padding: 3px 7px; border-radius: 999px; font-weight: 800; font-size: 9px; text-transform: uppercase; background: rgba(15, 23, 42, 0.8); }
     .r-Common { color: var(--common); border: 1px solid var(--common); }
     .r-Rare { color: var(--rare); border: 1px solid var(--rare); }
     .r-Epic { color: var(--epic); border: 1px solid var(--epic); }
@@ -394,7 +332,6 @@
       border: none;
       font-weight: 800;
       font-size: 11px;
-      letter-spacing: 0.3px;
       text-transform: uppercase;
       cursor: pointer;
       width: 100%;
@@ -406,7 +343,6 @@
     .btn-shard { background: linear-gradient(135deg, #D97706, #F59E0B); color: #0B1020; }
     .btn-locked { background: rgba(15, 23, 42, 0.7); color: #64748B; border: 1px solid #1E293B; }
 
-    /* Crates */
     .box-card {
       background: linear-gradient(135deg, rgba(22, 32, 56, 0.95), rgba(15, 23, 42, 0.98));
       border: 1px solid var(--border);
@@ -416,26 +352,12 @@
       align-items: center;
       gap: 12px;
     }
-    .box-card.gold {
-      border-color: rgba(251, 191, 36, 0.55);
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.15);
-    }
-    .box-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      background: rgba(0, 82, 255, 0.16);
-      display: grid;
-      place-items: center;
-      font-size: 28px;
-      flex-shrink: 0;
-    }
-    .box-card.gold .box-icon { background: rgba(245, 158, 11, 0.16); }
+    .box-card.gold { border-color: rgba(251, 191, 36, 0.55); box-shadow: 0 0 18px rgba(245, 158, 11, 0.15); }
+    .box-icon { width: 54px; height: 54px; border-radius: 14px; background: rgba(0, 82, 255, 0.16); display: grid; place-items: center; font-size: 28px; flex-shrink: 0; }
     .box-info { flex: 1; }
     .box-info h3 { margin: 0 0 4px 0; font-size: 14px; font-weight: 800; }
     .box-info p { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.35; }
 
-    /* Leaderboard */
     .lb-row {
       display: flex;
       justify-content: space-between;
@@ -446,12 +368,8 @@
       padding: 12px 14px;
       font-size: 13px;
     }
-    .lb-row.me {
-      border-color: var(--base-cyan);
-      background: rgba(0, 82, 255, 0.18);
-    }
+    .lb-row.me { border-color: var(--base-cyan); background: rgba(0, 82, 255, 0.18); }
 
-    /* Bottom Dock Navigation */
     .bottom-dock {
       position: fixed;
       bottom: 0;
@@ -464,10 +382,7 @@
       border-top: 1px solid var(--border);
       z-index: 100;
     }
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-    }
+    .tabs { display: grid; grid-template-columns: repeat(5, 1fr); }
     .tab {
       background: transparent;
       border: none;
@@ -479,16 +394,11 @@
       gap: 3px;
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.4px;
       cursor: pointer;
       border-top: 2px solid transparent;
     }
     .tab svg { width: 19px; height: 19px; fill: currentColor; }
-    .tab.active {
-      color: #fff;
-      background: linear-gradient(180deg, rgba(0, 82, 255, 0.28), transparent);
-      border-top-color: var(--base-cyan);
-    }
+    .tab.active { color: #fff; background: linear-gradient(180deg, rgba(0, 82, 255, 0.28), transparent); border-top-color: var(--base-cyan); }
     .equipped-bar {
       background: #030610;
       border-top: 1px solid rgba(35, 51, 88, 0.6);
@@ -539,8 +449,8 @@
       <div class="stat-card glow">
         <div class="stat-icon">⚡</div>
         <div class="stat-meta">
-          <div class="stat-label">Daily Plays</div>
-          <div class="stat-val" id="dailyPlaysVal">3 / 3</div>
+          <div class="stat-label">On-Chain Plays</div>
+          <div class="stat-val" id="dailyPlaysVal">0</div>
         </div>
       </div>
       <div class="stat-card">
@@ -559,6 +469,12 @@
       </div>
     </div>
 
+    <!-- ON-CHAIN TX ACTION BAR -->
+    <div class="tx-bar">
+      <button id="claimDailyBtn" class="tx-btn" onclick="claimDailyPlaysOnChain()">⚡ Claim 3 Daily (0.00001 ETH)</button>
+      <button class="tx-btn gold" onclick="buyExtraPlayOnChain()">➕ Buy +1 Play (0.00001 ETH)</button>
+    </div>
+
     <!-- PLAY -->
     <div id="panel-play" class="panel active">
       <div class="canvas-wrap">
@@ -567,13 +483,14 @@
 
         <div id="startOverlay" class="overlay">
           <h2>FLAPPYBASE</h2>
-          <p>Fair-play on-chain arcade on Base. Tap anywhere to flap and dodge the Base energy pipes!</p>
+          <p>Connect your Base wallet, claim daily plays on-chain, and dodge the Base energy pipes!</p>
           <button class="btn-primary" onclick="startGame()">PLAY NOW</button>
         </div>
 
         <div id="gameOverOverlay" class="overlay hidden">
           <h2>GAME OVER</h2>
           <p id="finalScoreText">Score: 0</p>
+          <button id="submitScoreBtn" class="btn-onchain" onclick="submitScoreOnChain()">⛓️ SUBMIT SCORE ON-CHAIN</button>
           <button class="btn-primary" onclick="startGame()">PLAY AGAIN</button>
           <div class="share-row">
             <button class="btn-secondary" onclick="shareOnX()">Share on X</button>
@@ -619,7 +536,7 @@
     <!-- RANKS -->
     <div id="panel-leaderboard" class="panel">
       <div class="section-banner">
-        🏆 <b>Weekly Leaderboard:</b> Resets every Monday at 00:00 UTC. Pure skill — zero pay-to-win stats.
+        🏆 <b>On-Chain Leaderboard:</b> Submit your score after each run to record it on Base Mainnet!
       </div>
       <div id="lbList" style="display:flex; flex-direction:column; gap:8px;"></div>
     </div>
@@ -655,10 +572,13 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const CONTRACT_ADDRESS = "0x96b06Eeb1daC86EC501D5999c8B902c209e2b368";
+    // --- CONTRACTS ---
+    const SHOP_CONTRACT_ADDRESS = "0x96b06Eeb1daC86EC501D5999c8B902c209e2b368";
+    const PLAY_CONTRACT_ADDRESS = "0xd0eeb68dcc644910a3bde6693eae7ef1016eb408";
     const OWNER_ADDRESS = "0xa3D123Eb3bdAB22C9d0C5dc009B81692969c3423".toLowerCase();
     const BASE_CHAIN_ID_HEX = "0x2105"; // 8453
-    const ABI = [
+
+    const SHOP_ABI = [
       "function ownedItems(address, uint256) view returns (bool)",
       "function shardBalance(address) view returns (uint256)",
       "function buyItem(uint256 itemId) payable",
@@ -667,15 +587,32 @@
       "event BoxOpened(address indexed player, uint256 indexed boxId, uint256 indexed rolledItemId, uint8 rarity, bool wasDuplicate, uint256 shardsEarned)"
     ];
 
+    const PLAY_ABI = [
+      "function dailyFee() view returns (uint256)",
+      "function extraPlayFee() view returns (uint256)",
+      "function scoreFee() view returns (uint256)",
+      "function canClaimToday(address player) view returns (bool)",
+      "function playsBalance(address player) view returns (uint256)",
+      "function bestScore(address player) view returns (uint256)",
+      "function claimDailyPlays() payable",
+      "function buyExtraPlay() payable",
+      "function submitScore(uint256 _score) payable"
+    ];
+
+    // --- LOAD SPRITE IMAGES ---
+    const imgBg = new Image(); imgBg.src = "bg.png";
+    const imgBird = new Image(); imgBird.src = "bird.png";
+    const imgPipe = new Image(); imgPipe.src = "pipe.png";
+
     const CATALOG = [
-      { id: 1, name: "Base Classic Bird", category: "Bird", rarity: "Common", priceEth: "0", direct: true, color: "#38BDF8", wing: "#0284C7", belly: "#E0F2FE", icon: "🐦" },
-      { id: 2, name: "Mint Breeze Bird", category: "Bird", rarity: "Common", priceEth: "0.0004", direct: true, color: "#34D399", wing: "#059669", belly: "#D1FAE5", icon: "🦜" },
-      { id: 3, name: "Cobalt Stealth Bird", category: "Bird", rarity: "Rare", priceEth: "0.0006", direct: true, color: "#2563EB", wing: "#1E3A8A", belly: "#BFDBFE", icon: "🐦" },
-      { id: 4, name: "Sunset Coral Bird", category: "Bird", rarity: "Rare", priceEth: "0.0007", direct: true, color: "#FB7185", wing: "#E11D48", belly: "#FFE4E6", icon: "🦩" },
-      { id: 5, name: "Pixel Arcade Bird", category: "Bird", rarity: "Epic", priceEth: "0.0012", direct: true, color: "#A855F7", wing: "#6B21A8", belly: "#F3E8FF", icon: "👾" },
-      { id: 6, name: "Mecha Slate Bird", category: "Bird", rarity: "Epic", priceEth: "0.0014", direct: true, color: "#94A3B8", wing: "#475569", belly: "#E2E8F0", icon: "🤖" },
-      { id: 7, name: "Golden Builder Bird", category: "Bird", rarity: "Legendary", priceEth: "0.0025", direct: true, color: "#FBBF24", wing: "#B45309", belly: "#FEF3C7", icon: "👑" },
-      { id: 8, name: "Astro Base Bird", category: "Bird", rarity: "Legendary", priceEth: "0", direct: false, color: "#F8FAFC", wing: "#94A3B8", belly: "#DBEAFE", icon: "🧑‍🚀" },
+      { id: 1, name: "Base Classic Bird", category: "Bird", rarity: "Common", priceEth: "0", direct: true, filter: "none", icon: "🐦" },
+      { id: 2, name: "Mint Breeze Bird", category: "Bird", rarity: "Common", priceEth: "0.0004", direct: true, filter: "hue-rotate(-55deg) saturate(1.1)", icon: "🦜" },
+      { id: 3, name: "Cobalt Stealth Bird", category: "Bird", rarity: "Rare", priceEth: "0.0006", direct: true, filter: "hue-rotate(18deg) brightness(0.85) contrast(1.15)", icon: "🐦" },
+      { id: 4, name: "Sunset Coral Bird", category: "Bird", rarity: "Rare", priceEth: "0.0007", direct: true, filter: "hue-rotate(140deg) saturate(1.25)", icon: "🦩" },
+      { id: 5, name: "Pixel Arcade Bird", category: "Bird", rarity: "Epic", priceEth: "0.0012", direct: true, filter: "hue-rotate(75deg) saturate(1.3)", icon: "👾" },
+      { id: 6, name: "Mecha Slate Bird", category: "Bird", rarity: "Epic", priceEth: "0.0014", direct: true, filter: "saturate(0.15) contrast(1.2)", icon: "🤖" },
+      { id: 7, name: "Golden Builder Bird", category: "Bird", rarity: "Legendary", priceEth: "0.0025", direct: true, filter: "hue-rotate(195deg) saturate(1.8) brightness(1.1)", icon: "👑" },
+      { id: 8, name: "Astro Base Bird", category: "Bird", rarity: "Legendary", priceEth: "0", direct: false, filter: "saturate(0.25) brightness(1.28)", icon: "🧑‍🚀" },
 
       { id: 101, name: "Dark Shades", category: "Glasses", rarity: "Common", priceEth: "0.0003", direct: true, icon: "🕶️" },
       { id: 102, name: "Retro Pixel Shades", category: "Glasses", rarity: "Rare", priceEth: "0.0005", direct: true, icon: "🥽" },
@@ -699,8 +636,11 @@
       { id: 3, name: "Golden Genesis Chest", priceEth: "0.0025", desc: "35% Rare • 45% Epic • 20% Legendary (Astro Drop!)", icon: "🏆", gold: true }
     ];
 
-    let provider, signer, contract, userAddress = null;
+    let provider, signer, shopContract, playContract, userAddress = null;
     let isOwner = false;
+    let onChainPlays = 0;
+    let onChainBest = 0;
+    let canClaimDaily = true;
     let owned = new Set([1]);
     let shards = 0;
     let shopFilter = "all";
@@ -733,7 +673,6 @@
     function toggleSound() {
       soundEnabled = !soundEnabled;
       document.getElementById("soundBtn").textContent = soundEnabled ? "🔊" : "🔇";
-      showToast(soundEnabled ? "Sound ON" : "Sound OFF");
     }
 
     function showToast(msg) {
@@ -779,7 +718,8 @@
         signer = await provider.getSigner();
         userAddress = await signer.getAddress();
         isOwner = userAddress.toLowerCase() === OWNER_ADDRESS;
-        contract = new ethers.Contract(CONTRACT_ADDRESS, ABI, signer);
+        shopContract = new ethers.Contract(SHOP_CONTRACT_ADDRESS, SHOP_ABI, signer);
+        playContract = new ethers.Contract(PLAY_CONTRACT_ADDRESS, PLAY_ABI, signer);
 
         const btn = document.getElementById("walletBtn");
         btn.classList.add("connected");
@@ -791,38 +731,43 @@
         }
 
         await syncOnChainData();
-        updateStatsUI();
-        showToast(isOwner ? "👑 Owner Mode Active: Unlimited plays & all items unlocked!" : "Connected to Base Mainnet!");
+        showToast(isOwner ? "👑 Owner Mode Active!" : "Connected to Base Mainnet!");
       } catch (err) {
         showToast("Wallet connection cancelled.");
       }
     }
 
     async function syncOnChainData() {
-      if (isOwner) {
-        owned = new Set(CATALOG.map(i => i.id));
-        if (contract && userAddress) {
-          try {
-            const s = await contract.shardBalance(userAddress);
-            shards = Number(s);
-            document.getElementById("shardVal").textContent = shards;
-          } catch {}
-        }
-        renderShop();
-        renderWardrobe();
-        updateEquippedUI();
-        return;
-      }
-      if (!contract || !userAddress) return;
+      if (!userAddress) return;
       try {
-        const s = await contract.shardBalance(userAddress);
-        shards = Number(s);
-        document.getElementById("shardVal").textContent = shards;
+        if (playContract) {
+          const [plays, best, canClaim] = await Promise.all([
+            playContract.playsBalance(userAddress),
+            playContract.bestScore(userAddress),
+            playContract.canClaimToday(userAddress)
+          ]);
+          onChainPlays = Number(plays);
+          onChainBest = Number(best);
+          canClaimDaily = Boolean(canClaim);
+          const claimBtn = document.getElementById("claimDailyBtn");
+          claimBtn.textContent = canClaimDaily ? "⚡ Claim 3 Daily (0.00001 ETH)" : "✅ Daily Claimed Today";
+        }
 
-        const checks = await Promise.all(CATALOG.map(item => contract.ownedItems(userAddress, item.id)));
-        owned = new Set([1]);
-        CATALOG.forEach((item, idx) => { if (checks[idx]) owned.add(item.id); });
+        if (isOwner) {
+          owned = new Set(CATALOG.map(i => i.id));
+        } else if (shopContract) {
+          const checks = await Promise.all(CATALOG.map(item => shopContract.ownedItems(userAddress, item.id)));
+          owned = new Set([1]);
+          CATALOG.forEach((item, idx) => { if (checks[idx]) owned.add(item.id); });
+        }
 
+        if (shopContract) {
+          const s = await shopContract.shardBalance(userAddress);
+          shards = Number(s);
+          document.getElementById("shardVal").textContent = shards;
+        }
+
+        updateStatsUI();
         renderShop();
         renderWardrobe();
         updateEquippedUI();
@@ -831,42 +776,84 @@
       }
     }
 
+    // --- ON-CHAIN PLAY TX FUNCTIONS ---
+    async function claimDailyPlaysOnChain() {
+      if (!playContract) { await connectWallet(); if (!playContract) return; }
+      try {
+        showToast("Confirm Claim Daily Plays tx in wallet...");
+        const fee = await playContract.dailyFee();
+        const tx = await playContract.claimDailyPlays({ value: fee });
+        await tx.wait();
+        showToast("🎉 +3 On-Chain Plays Claimed!");
+        await syncOnChainData();
+      } catch (e) {
+        showToast("Already claimed today or tx cancelled.");
+      }
+    }
+
+    async function buyExtraPlayOnChain() {
+      if (!playContract) { await connectWallet(); if (!playContract) return; }
+      try {
+        showToast("Confirm Extra Play tx in wallet...");
+        const fee = await playContract.extraPlayFee();
+        const tx = await playContract.buyExtraPlay({ value: fee });
+        await tx.wait();
+        showToast("🎉 +1 Extra Play Added!");
+        await syncOnChainData();
+      } catch (e) {
+        showToast("Transaction cancelled.");
+      }
+    }
+
+    async function submitScoreOnChain() {
+      if (!playContract) { await connectWallet(); if (!playContract) return; }
+      try {
+        showToast("Submitting score to Base Mainnet...");
+        const fee = await playContract.scoreFee();
+        const tx = await playContract.submitScore(score, { value: fee });
+        await tx.wait();
+        showToast("⛓️ Score recorded on Base!");
+        document.getElementById("submitScoreBtn").disabled = true;
+        document.getElementById("submitScoreBtn").textContent = "✅ RECORDED ON-CHAIN";
+        await syncOnChainData();
+      } catch (e) {
+        showToast("Score submission cancelled.");
+      }
+    }
+
+    // --- SHOP & CRATE TX FUNCTIONS ---
     async function buyItem(itemId, priceEth) {
-      if (!contract) { await connectWallet(); if (!contract) return; }
+      if (!shopContract) { await connectWallet(); if (!shopContract) return; }
       try {
         showToast("Confirm transaction in wallet...");
-        const tx = await contract.buyItem(itemId, { value: ethers.parseEther(priceEth) });
+        const tx = await shopContract.buyItem(itemId, { value: ethers.parseEther(priceEth) });
         await tx.wait();
         showToast("Cosmetic purchased!");
         await syncOnChainData();
-      } catch (e) {
-        showToast("Transaction failed or cancelled.");
-      }
+      } catch (e) { showToast("Transaction cancelled."); }
     }
 
     async function claimWithShards(itemId) {
-      if (!contract) { await connectWallet(); if (!contract) return; }
+      if (!shopContract) { await connectWallet(); if (!shopContract) return; }
       try {
         showToast("Claiming with 100 Shards...");
-        const tx = await contract.claimItemWithShards(itemId);
+        const tx = await shopContract.claimItemWithShards(itemId);
         await tx.wait();
         showToast("Unlocked with 100 Shards!");
         await syncOnChainData();
-      } catch (e) {
-        showToast("Not enough Shards or cancelled.");
-      }
+      } catch (e) { showToast("Not enough Shards or cancelled."); }
     }
 
     async function openBox(boxId, priceEth) {
-      if (!contract) { await connectWallet(); if (!contract) return; }
+      if (!shopContract) { await connectWallet(); if (!shopContract) return; }
       try {
         showToast("Opening crate, confirm in wallet...");
-        const tx = await contract.openBox(boxId, { value: ethers.parseEther(priceEth) });
+        const tx = await shopContract.openBox(boxId, { value: ethers.parseEther(priceEth) });
         const receipt = await tx.wait();
         let msg = "Crate opened!";
         for (const log of receipt.logs) {
           try {
-            const parsed = contract.interface.parseLog(log);
+            const parsed = shopContract.interface.parseLog(log);
             if (parsed && parsed.name === "BoxOpened") {
               const rolledId = Number(parsed.args.rolledItemId);
               const isDup = parsed.args.wasDuplicate;
@@ -879,9 +866,7 @@
         }
         showToast(msg);
         await syncOnChainData();
-      } catch (e) {
-        showToast("Crate opening cancelled.");
-      }
+      } catch (e) { showToast("Crate opening cancelled."); }
     }
 
     function setShopFilter(cat, btn) {
@@ -933,11 +918,8 @@
     }
 
     function equipItem(category, id) {
-      if (category !== "Bird" && equipped[category] === id) {
-        equipped[category] = null;
-      } else {
-        equipped[category] = id;
-      }
+      if (category !== "Bird" && equipped[category] === id) equipped[category] = null;
+      else equipped[category] = id;
       localStorage.setItem("fb_equipped", JSON.stringify(equipped));
       renderWardrobe();
       drawWardrobePreview();
@@ -945,20 +927,17 @@
       showToast("Loadout updated!");
     }
 
-    function hasComboAura() {
-      return Boolean(equipped.Bird && equipped.Hat && equipped.Glasses);
-    }
+    function hasComboAura() { return Boolean(equipped.Bird && equipped.Hat && equipped.Glasses); }
 
     function updateEquippedUI() {
       const pill = document.getElementById("auraPill");
       if (hasComboAura()) {
         pill.className = "hud-pill";
-        pill.textContent = "✨ SET AURA: ACTIVE (COMBO 1.5x)";
+        pill.textContent = "✨ SET AURA: ACTIVE";
       } else {
         pill.className = "hud-pill inactive";
         pill.textContent = "✨ SET AURA: INACTIVE";
       }
-
       const parts = [];
       ["Bird", "Hat", "Glasses", "Outfit", "Trail"].forEach(cat => {
         if (equipped[cat]) {
@@ -967,16 +946,9 @@
         }
       });
       document.getElementById("equippedBar").innerHTML = `EQUIPPED: <b>${parts.join(" • ")}</b>`;
-
       const activeBird = CATALOG.find(b => b.id === equipped.Bird) || CATALOG[0];
       const heroName = document.getElementById("heroBirdName");
-      const heroDesc = document.getElementById("heroAuraDesc");
       if (heroName) heroName.textContent = activeBird.name;
-      if (heroDesc) {
-        heroDesc.textContent = hasComboAura()
-          ? "Set Aura Active! Glowing energy ring enabled in-game."
-          : "Equip Bird + Hat + Glasses to activate the glowing Set Aura.";
-      }
     }
 
     function renderWardrobe() {
@@ -999,28 +971,13 @@
       }).join("");
     }
 
-    // Daily Plays & Weekly Score
-    function getTodayKey() { return new Date().toISOString().slice(0, 10); }
-    function getDailyPlaysLeft() {
-      if (isOwner) return 999;
-      const data = JSON.parse(localStorage.getItem("fb_daily") || "{}");
-      if (data.date !== getTodayKey()) return 3;
-      return Math.max(0, 3 - (data.used || 0));
-    }
-    function consumeDailyPlay() {
-      if (isOwner) return;
-      const left = getDailyPlaysLeft();
-      const used = 3 - left + 1;
-      localStorage.setItem("fb_daily", JSON.stringify({ date: getTodayKey(), used }));
-      updateStatsUI();
-    }
-    function getBestScore() { return Number(localStorage.getItem("fb_best") || 0); }
+    function getBestScore() { return Math.max(onChainBest, Number(localStorage.getItem("fb_best") || 0)); }
     function saveBestScore(s) {
-      if (s > getBestScore()) localStorage.setItem("fb_best", String(s));
+      if (s > Number(localStorage.getItem("fb_best") || 0)) localStorage.setItem("fb_best", String(s));
       updateStatsUI();
     }
     function updateStatsUI() {
-      document.getElementById("dailyPlaysVal").textContent = isOwner ? "∞" : `${getDailyPlaysLeft()} / 3`;
+      document.getElementById("dailyPlaysVal").textContent = isOwner ? "∞" : String(onChainPlays);
       document.getElementById("bestScoreVal").textContent = getBestScore();
     }
 
@@ -1035,7 +992,6 @@
         { name: "0x9d11...7e44", score: 24 },
         { name: myName, score: myScore, me: true }
       ].sort((a, b) => b.score - a.score);
-
       document.getElementById("lbList").innerHTML = mock.map((r, i) => `
         <div class="lb-row ${r.me ? 'me' : ''}">
           <span><b>#${i + 1}</b> ${r.name}</span>
@@ -1043,7 +999,7 @@
         </div>`).join("");
     }
 
-    // --- ENHANCED BIRD RENDERER (Detailed Vector Art) ---
+    // --- SPRITE-BASED RENDERER ---
     function drawBirdCharacter(c, x, y, angle, wingPhase, scale = 1) {
       const activeBird = CATALOG.find(b => b.id === equipped.Bird) || CATALOG[0];
       c.save();
@@ -1052,225 +1008,77 @@
 
       // Set Aura
       if (hasComboAura()) {
-        const pulse = Math.sin(wingPhase * 0.12) * 3.5;
-        const grad = c.createRadialGradient(0, 0, 15, 0, 0, 36 + pulse);
+        const pulse = Math.sin(wingPhase * 0.12) * 3;
+        const grad = c.createRadialGradient(0, 0, 14, 0, 0, 34 + pulse);
         grad.addColorStop(0, "rgba(56, 189, 248, 0.0)");
-        grad.addColorStop(0.55, "rgba(56, 189, 248, 0.35)");
-        grad.addColorStop(0.85, "rgba(0, 82, 255, 0.2)");
+        grad.addColorStop(0.6, "rgba(56, 189, 248, 0.35)");
         grad.addColorStop(1, "rgba(0, 82, 255, 0.0)");
         c.fillStyle = grad;
-        c.beginPath();
-        c.arc(0, 0, 36 + pulse, 0, Math.PI * 2);
-        c.fill();
-
-        // Glowing outer orbit ring
-        c.strokeStyle = "rgba(56, 189, 248, 0.85)";
-        c.lineWidth = 2.2;
-        c.shadowColor = "rgba(56, 189, 248, 0.9)";
-        c.shadowBlur = 8;
-        c.beginPath();
-        c.arc(0, 0, 26 + pulse * 0.5, wingPhase * 0.07, wingPhase * 0.07 + Math.PI * 1.5);
-        c.stroke();
-        c.shadowBlur = 0;
-
-        // Sparkle flares
-        c.fillStyle = "#BAE6FD";
-        for (let j = 0; j < 4; j++) {
-          const sAngle = (wingPhase * 0.07) + (j * Math.PI * 0.5);
-          const sx = Math.cos(sAngle) * (26 + pulse * 0.5);
-          const sy = Math.sin(sAngle) * (26 + pulse * 0.5);
-          c.beginPath();
-          c.arc(sx, sy, 2, 0, Math.PI * 2);
-          c.fill();
-        }
+        c.beginPath(); c.arc(0, 0, 34 + pulse, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = "rgba(125, 211, 252, 0.9)";
+        c.lineWidth = 2;
+        c.beginPath(); c.arc(0, 0, 26 + pulse * 0.4, wingPhase * 0.07, wingPhase * 0.07 + Math.PI * 1.4); c.stroke();
       }
 
       c.rotate(angle);
+      const bobY = Math.sin(wingPhase * 0.35) * 1.8;
 
-      // Tail feathers
-      c.fillStyle = activeBird.wing || "#0284C7";
-      c.strokeStyle = "#080E24";
-      c.lineWidth = 2.2;
-      c.beginPath();
-      c.moveTo(-15, 2);
-      c.bezierCurveTo(-28, -6, -30, 2, -24, 4);
-      c.bezierCurveTo(-31, 8, -27, 13, -15, 9);
-      c.closePath();
-      c.fill(); c.stroke();
+      // Draw real bird.png sprite (with color filter for 8 skins)
+      if (imgBird.complete && imgBird.naturalWidth > 0) {
+        c.save();
+        c.filter = activeBird.filter || "none";
+        c.drawImage(imgBird, -26, -24 + bobY, 52, 52);
+        c.restore();
+      } else {
+        c.fillStyle = "#38BDF8";
+        c.beginPath(); c.arc(0, 0, 16, 0, Math.PI * 2); c.fill();
+      }
 
-      // Feet
-      c.strokeStyle = "#F59E0B";
-      c.lineWidth = 2.8;
-      c.lineCap = "round";
-      c.beginPath();
-      c.moveTo(-4, 13); c.lineTo(-6, 21);
-      c.moveTo(4, 13);  c.lineTo(3, 21);
-      c.stroke();
-
-      // Main body (Chubby plump bird)
-      c.fillStyle = activeBird.color || "#38BDF8";
-      c.strokeStyle = "#080E24";
-      c.lineWidth = 2.5;
-      c.beginPath();
-      c.ellipse(0, 0, 20, 16, 0, 0, Math.PI * 2);
-      c.fill(); c.stroke();
-
-      // Belly Patch
-      c.fillStyle = activeBird.belly || "#E0F2FE";
-      c.beginPath();
-      c.ellipse(4, 5, 13, 9, -0.1, 0, Math.PI * 2);
-      c.fill();
-
-      // Feather details on belly
-      c.strokeStyle = "rgba(14, 165, 233, 0.25)";
-      c.lineWidth = 1.8;
-      c.beginPath();
-      c.arc(1, 4, 3, 0.2, Math.PI * 0.8);
-      c.arc(5, 6, 3, 0.2, Math.PI * 0.8);
-      c.stroke();
-
-      // Head crest / tuft
-      c.fillStyle = activeBird.color || "#38BDF8";
-      c.strokeStyle = "#080E24";
-      c.lineWidth = 2;
-      c.beginPath();
-      c.moveTo(-4, -13);
-      c.quadraticCurveTo(-2, -22, 6, -14);
-      c.quadraticCurveTo(0, -11, -4, -13);
-      c.fill(); c.stroke();
-
-      // Outfit: Crimson Scarf (301)
+      // Accessories layered cleanly on top of sprite
       if (equipped.Outfit === 301) {
         c.fillStyle = "#EF4444";
         c.strokeStyle = "#7F1D1D";
-        c.lineWidth = 1.8;
-        c.beginPath();
-        c.roundRect(-11, 4, 23, 6.5, 3);
-        c.fill(); c.stroke();
-        c.beginPath();
-        c.moveTo(-11, 6);
-        c.quadraticCurveTo(-22, 13 + Math.sin(wingPhase * 0.25) * 3, -19, 18 + Math.sin(wingPhase * 0.25) * 3);
-        c.lineTo(-8, 10);
-        c.closePath();
-        c.fill(); c.stroke();
+        c.lineWidth = 1.5;
+        c.beginPath(); c.roundRect(-6, 5 + bobY, 20, 6, 3); c.fill(); c.stroke();
       } else if (equipped.Outfit === 302) {
         c.fillStyle = "#EC4899";
         c.beginPath();
-        c.moveTo(6, 7); c.lineTo(13, 3); c.lineTo(13, 11); c.closePath();
-        c.moveTo(6, 7); c.lineTo(-1, 3); c.lineTo(-1, 11); c.closePath();
+        c.moveTo(8, 8 + bobY); c.lineTo(15, 5 + bobY); c.lineTo(15, 11 + bobY); c.closePath();
+        c.moveTo(8, 8 + bobY); c.lineTo(1, 5 + bobY); c.lineTo(1, 11 + bobY); c.closePath();
         c.fill();
-        c.fillStyle = "#FBBF24";
-        c.beginPath(); c.arc(6, 7, 2.2, 0, Math.PI * 2); c.fill();
       }
 
-      // Wing (Chubby feathered wing flapping)
-      const flapAngle = Math.sin(wingPhase * 0.38) * 0.55;
-      c.save();
-      c.translate(-4, 1);
-      c.rotate(flapAngle);
-      c.fillStyle = activeBird.wing || "#0284C7";
-      c.strokeStyle = "#080E24";
-      c.lineWidth = 2.2;
-      c.beginPath();
-      c.ellipse(-3, 2, 12, 7.5, -0.3, 0, Math.PI * 2);
-      c.fill(); c.stroke();
-      c.restore();
-
-      // Eye
-      c.fillStyle = "#FFFFFF";
-      c.strokeStyle = "#080E24";
-      c.lineWidth = 2;
-      c.beginPath();
-      c.arc(8, -4, 5.5, 0, Math.PI * 2);
-      c.fill(); c.stroke();
-
-      c.fillStyle = "#090D1F";
-      c.beginPath();
-      c.arc(9.5, -4, 2.8, 0, Math.PI * 2);
-      c.fill();
-
-      c.fillStyle = "#FFFFFF";
-      c.beginPath();
-      c.arc(10.5, -5.2, 1, 0, Math.PI * 2);
-      c.fill();
-
-      // Beak
-      c.fillStyle = "#F59E0B";
-      c.strokeStyle = "#080E24";
-      c.lineWidth = 2;
-      c.beginPath();
-      c.moveTo(15, -3);
-      c.lineTo(26, 1);
-      c.lineTo(15, 4.5);
-      c.closePath();
-      c.fill(); c.stroke();
-
-      c.fillStyle = "#D97706";
-      c.beginPath();
-      c.moveTo(15, 3.5);
-      c.lineTo(23, 5);
-      c.lineTo(15, 7.5);
-      c.closePath();
-      c.fill(); c.stroke();
-
-      // Glasses
       if (equipped.Glasses === 101 || equipped.Glasses === 102) {
-        c.fillStyle = equipped.Glasses === 102 ? "#1E293B" : "#090D16";
+        c.fillStyle = "#090D16";
         c.strokeStyle = equipped.Glasses === 102 ? "#38BDF8" : "#E2E8F0";
-        c.lineWidth = 1.6;
-        c.beginPath();
-        c.roundRect(2, -8, 14, 7.5, 2);
-        c.fill(); c.stroke();
-        c.beginPath(); c.moveTo(-3, -5); c.lineTo(2, -5); c.stroke();
+        c.lineWidth = 1.5;
+        c.beginPath(); c.roundRect(4, -9 + bobY, 15, 7, 2); c.fill(); c.stroke();
       } else if (equipped.Glasses === 103) {
         c.fillStyle = "rgba(239, 68, 68, 0.95)";
-        c.shadowColor = "#EF4444";
-        c.shadowBlur = 8;
-        c.beginPath();
-        c.roundRect(2, -7.5, 16, 5.5, 2);
-        c.fill();
+        c.shadowColor = "#EF4444"; c.shadowBlur = 8;
+        c.beginPath(); c.roundRect(4, -8 + bobY, 16, 5, 2); c.fill();
         c.shadowBlur = 0;
       }
 
-      // Hats
       if (equipped.Hat === 201) {
-        c.fillStyle = "#0052FF";
-        c.strokeStyle = "#080E24";
-        c.lineWidth = 1.8;
-        c.beginPath();
-        c.arc(1, -12, 10.5, Math.PI, 0);
-        c.fill(); c.stroke();
-        c.fillRect(1, -13, 16, 3.5);
+        c.fillStyle = "#0052FF"; c.strokeStyle = "#080E24"; c.lineWidth = 1.6;
+        c.beginPath(); c.arc(7, -15 + bobY, 10, Math.PI, 0); c.fill(); c.stroke();
+        c.fillRect(7, -16 + bobY, 14, 3.5);
       } else if (equipped.Hat === 202) {
-        c.fillStyle = "#F8FAFC";
-        c.strokeStyle = "#080E24";
-        c.lineWidth = 1.8;
-        c.beginPath();
-        c.roundRect(-9, -20, 22, 8, 3);
-        c.fill(); c.stroke();
-        c.fillStyle = "#080E24";
-        c.fillRect(-7, -13, 21, 3.5);
+        c.fillStyle = "#F8FAFC"; c.strokeStyle = "#080E24"; c.lineWidth = 1.6;
+        c.beginPath(); c.roundRect(-2, -23 + bobY, 20, 8, 3); c.fill(); c.stroke();
       } else if (equipped.Hat === 203) {
-        c.fillStyle = "#FBBF24";
-        c.strokeStyle = "#92400E";
-        c.lineWidth = 1.6;
+        c.fillStyle = "#FBBF24"; c.strokeStyle = "#92400E"; c.lineWidth = 1.5;
         c.beginPath();
-        c.moveTo(-7, -13);
-        c.lineTo(-9, -23);
-        c.lineTo(-3, -18);
-        c.lineTo(1, -25);
-        c.lineTo(5, -18);
-        c.lineTo(9, -23);
-        c.lineTo(7, -13);
-        c.closePath();
+        c.moveTo(-1, -15 + bobY); c.lineTo(-3, -24 + bobY); c.lineTo(3, -19 + bobY);
+        c.lineTo(7, -26 + bobY); c.lineTo(11, -19 + bobY); c.lineTo(16, -24 + bobY);
+        c.lineTo(14, -15 + bobY); c.closePath();
         c.fill(); c.stroke();
       } else if (equipped.Hat === 204) {
         c.strokeStyle = "rgba(224, 242, 254, 0.85)";
         c.fillStyle = "rgba(56, 189, 248, 0.16)";
-        c.lineWidth = 2.2;
-        c.beginPath();
-        c.arc(1, -1, 21.5, 0, Math.PI * 2);
-        c.fill(); c.stroke();
+        c.lineWidth = 2;
+        c.beginPath(); c.arc(5, -3 + bobY, 22, 0, Math.PI * 2); c.fill(); c.stroke();
       }
 
       c.restore();
@@ -1281,183 +1089,51 @@
       if (!pc) return;
       const pctx = pc.getContext("2d");
       pctx.clearRect(0, 0, pc.width, pc.height);
-      drawBirdCharacter(pctx, 60, 62, 0, 10, 1.45);
+      drawBirdCharacter(pctx, 60, 62, 0, 10, 1.35);
     }
 
-    // --- PARALLAX GRAPHICS ENGINE ---
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
     let bird, pipes, particles, score, running = false, frame = 0;
 
-    const stars = Array.from({ length: 38 }, () => ({
-      x: Math.random() * 360,
-      y: Math.random() * 300,
-      r: 0.8 + Math.random() * 1.5,
-      tw: Math.random() * Math.PI * 2
-    }));
-
-    const cubes = [
-      { x: 55, y: 140, s: 13, sp: 0.28 },
-      { x: 275, y: 195, s: 11, sp: 0.22 },
-      { x: 140, y: 280, s: 10, sp: 0.18 },
-      { x: 320, y: 100, s: 9, sp: 0.26 }
-    ];
-
-    const bgBuildings = [
-      { x: 0, w: 48, h: 160 }, { x: 44, w: 32, h: 110 }, { x: 72, w: 54, h: 190 },
-      { x: 120, w: 40, h: 125 }, { x: 154, w: 62, h: 215 }, { x: 212, w: 42, h: 140 },
-      { x: 248, w: 56, h: 180 }, { x: 298, w: 44, h: 120 }, { x: 338, w: 56, h: 175 }
-    ];
-
     function drawBackground() {
-      // Deep Gradient Sky
-      const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      sky.addColorStop(0, "#050A1E");
-      sky.addColorStop(0.4, "#0D1331");
-      sky.addColorStop(0.75, "#1F2356");
-      sky.addColorStop(1, "#111531");
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Twinkling Stars
-      stars.forEach(st => {
-        const alpha = 0.35 + 0.6 * Math.abs(Math.sin(frame * 0.035 + st.tw));
-        ctx.fillStyle = `rgba(224, 242, 254, ${alpha})`;
-        ctx.beginPath();
-        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // 3D Wireframe Blockchain Cubes
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.32)";
-      ctx.lineWidth = 1.3;
-      cubes.forEach((cb, idx) => {
-        const cx = ((cb.x - frame * cb.sp) % (canvas.width + 40) + (canvas.width + 40)) % (canvas.width + 40) - 20;
-        const cy = cb.y + Math.sin(frame * 0.03 + idx) * 7;
+      if (imgBg.complete && imgBg.naturalWidth > 0) {
+        const scroll = (frame * 0.7) % (canvas.width * 2);
+        // Tile 1
+        ctx.drawImage(imgBg, -scroll, 0, canvas.width, canvas.height);
+        // Tile 2 (mirrored for seamless loop)
         ctx.save();
-        ctx.strokeRect(cx, cy, cb.s, cb.s);
-        ctx.strokeRect(cx + 4, cy - 4, cb.s, cb.s);
-        ctx.beginPath();
-        ctx.moveTo(cx, cy); ctx.lineTo(cx + 4, cy - 4);
-        ctx.moveTo(cx + cb.s, cy); ctx.lineTo(cx + cb.s + 4, cy - 4);
-        ctx.moveTo(cx, cy + cb.s); ctx.lineTo(cx + 4, cy + cb.s - 4);
-        ctx.moveTo(cx + cb.s, cy + cb.s); ctx.lineTo(cx + cb.s + 4, cy + cb.s - 4);
-        ctx.stroke();
+        ctx.translate(canvas.width * 2 - scroll, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(imgBg, 0, 0, canvas.width, canvas.height);
         ctx.restore();
-      });
-
-      // Distant City Skyline
-      const scroll = (frame * 0.55) % 396;
-      for (let rep = 0; rep < 2; rep++) {
-        bgBuildings.forEach((b, i) => {
-          const bx = b.x - scroll + rep * 396;
-          const by = canvas.height - b.h;
-
-          // Multi-tone dark architectural gradient
-          const bGrad = ctx.createLinearGradient(bx, by, bx, canvas.height);
-          bGrad.addColorStop(0, i % 2 === 0 ? "#121A3D" : "#1A244E");
-          bGrad.addColorStop(1, "#0A0E22");
-          ctx.fillStyle = bGrad;
-          ctx.fillRect(bx, by, b.w, b.h);
-
-          ctx.strokeStyle = "rgba(56, 189, 248, 0.16)";
-          ctx.lineWidth = 1;
-          ctx.strokeRect(bx, by, b.w, b.h);
-
-          // Windows & Neon Spire Lights
-          if (b.h > 150) {
-            ctx.fillStyle = "#38BDF8";
-            ctx.fillRect(bx + b.w / 2 - 1, by - 12, 2, 12);
-            ctx.fillStyle = frame % 30 < 15 ? "#EF4444" : "#38BDF8";
-            ctx.fillRect(bx + b.w / 2 - 2, by - 14, 4, 4);
-          }
-
-          // Interior Windows
-          for (let wy = by + 14; wy < canvas.height - 20; wy += 18) {
-            for (let wx = bx + 7; wx < bx + b.w - 10; wx += 12) {
-              if ((wx + wy + i) % 3 === 0) {
-                ctx.fillStyle = (wx + i) % 2 === 0 ? "rgba(56, 189, 248, 0.45)" : "rgba(251, 191, 36, 0.42)";
-                ctx.fillRect(wx, wy, 5, 8);
-              }
-            }
-          }
-        });
+        // Tile 3
+        ctx.drawImage(imgBg, canvas.width * 2 - scroll, 0, canvas.width, canvas.height);
+      } else {
+        const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        sky.addColorStop(0, "#050A1E"); sky.addColorStop(1, "#1F2356");
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
     }
 
-    // --- METALLIC BASE ENERGY PIPES ---
     function drawPipe(x, y, w, h, isTop) {
-      ctx.save();
-
-      // Industrial Metallic Base Blue Body
-      const pg = ctx.createLinearGradient(x, 0, x + w, 0);
-      pg.addColorStop(0, "#081B4E");
-      pg.addColorStop(0.18, "#1D4ED8");
-      pg.addColorStop(0.42, "#38BDF8");
-      pg.addColorStop(0.72, "#0052FF");
-      pg.addColorStop(0.9, "#12255E");
-      pg.addColorStop(1, "#050C22");
-
-      ctx.fillStyle = pg;
-      ctx.fillRect(x, y, w, h);
-
-      // Panel borders & seams
-      ctx.strokeStyle = "#050B1C";
-      ctx.lineWidth = 2.2;
-      ctx.strokeRect(x, y, w, h);
-
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.28)";
-      ctx.lineWidth = 1;
-      for (let py = y + 25; py < y + h - 15; py += 38) {
-        ctx.beginPath(); ctx.moveTo(x, py); ctx.lineTo(x + w, py); ctx.stroke();
-        // Rivet dots
-        ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
-        ctx.fillRect(x + 5, py - 4, 2, 2);
-        ctx.fillRect(x + w - 7, py - 4, 2, 2);
-      }
-
-      // Pipe Cap / Heavy Rim
-      const capH = 22;
-      const capY = isTop ? y + h - capH : y;
-      ctx.fillStyle = pg;
-      ctx.fillRect(x - 5, capY, w + 10, capH);
-      ctx.strokeRect(x - 5, capY, w + 10, capH);
-
-      // Glowing Neon Blue Lip on Cap
-      const lipY = isTop ? capY + capH - 3 : capY;
-      ctx.fillStyle = "#38BDF8";
-      ctx.shadowColor = "#38BDF8";
-      ctx.shadowBlur = 10;
-      ctx.fillRect(x - 4, lipY, w + 8, 3);
-      ctx.shadowBlur = 0;
-
-      // Soft Energy Beam from Pipe Mouth
-      const beamH = 32;
-      const beamY = isTop ? y + h : y - beamH;
-      const bg = ctx.createLinearGradient(0, isTop ? beamY : beamY + beamH, 0, isTop ? beamY + beamH : beamY);
-      bg.addColorStop(0, "rgba(56, 189, 248, 0.38)");
-      bg.addColorStop(1, "rgba(56, 189, 248, 0)");
-      ctx.fillStyle = bg;
-      ctx.fillRect(x + 3, beamY, w - 6, beamH);
-
-      // circular Base "🔵" emblem on Pipe Body
-      if (h > 80) {
-        const cy = isTop ? y + h - 60 : y + 60;
-        const cx = x + w / 2;
-        ctx.fillStyle = "#0A0F26";
-        ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.6)";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        ctx.fillStyle = "#FFFFFF";
-        ctx.beginPath(); ctx.arc(cx, cy, 10, 0, Math.PI * 2); ctx.fill();
-
+      if (imgPipe.complete && imgPipe.naturalWidth > 0) {
+        const drawW = w + 14;
+        const drawX = x - 7;
+        const spriteH = Math.max(h + 26, 260);
+        ctx.save();
+        if (isTop) {
+          ctx.translate(drawX + drawW / 2, y + h);
+          ctx.scale(1, -1);
+          ctx.drawImage(imgPipe, -drawW / 2, -26, drawW, spriteH);
+        } else {
+          ctx.drawImage(imgPipe, drawX, y - 26, drawW, spriteH);
+        }
+        ctx.restore();
+      } else {
         ctx.fillStyle = "#0052FF";
-        ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(x, y, w, h);
       }
-
-      ctx.restore();
     }
 
     function resetGame() {
@@ -1469,15 +1145,21 @@
     }
 
     function startGame() {
-      if (getDailyPlaysLeft() <= 0) {
-        showToast("Daily limit reached (3/3). Come back tomorrow!");
+      if (!isOwner && onChainPlays <= 0) {
+        showToast("No plays left! Click 'Claim 3 Daily' or 'Buy +1 Play' above.");
         return;
       }
-      consumeDailyPlay();
+      if (!isOwner && onChainPlays > 0) {
+        onChainPlays = Math.max(0, onChainPlays - 1);
+        updateStatsUI();
+      }
       resetGame();
       running = true;
       document.getElementById("startOverlay").classList.add("hidden");
       document.getElementById("gameOverOverlay").classList.add("hidden");
+      const subBtn = document.getElementById("submitScoreBtn");
+      subBtn.disabled = false;
+      subBtn.textContent = "⛓️ SUBMIT SCORE ON-CHAIN";
       sfxFlap();
       requestAnimationFrame(loop);
     }
@@ -1505,19 +1187,17 @@
     function loop() {
       if (!running) return;
       frame++;
-
       bird.vy += 0.33;
       bird.y += bird.vy;
 
       if (frame % 96 === 0) {
-        const gap = 136;
-        const topH = 70 + Math.random() * 230;
+        const gap = 140;
+        const topH = 70 + Math.random() * 225;
         pipes.push({ x: canvas.width + 20, top: topH, bottom: topH + gap, passed: false });
       }
 
       drawBackground();
 
-      // Pipes
       for (let i = pipes.length - 1; i >= 0; i--) {
         const p = pipes[i];
         p.x -= 2.4;
@@ -1529,39 +1209,26 @@
           score++;
           sfxScore();
         }
-
         if (bird.x + bird.r > p.x && bird.x - bird.r < p.x + 56) {
-          if (bird.y - bird.r < p.top || bird.y + bird.r > p.bottom) {
-            return endGame();
-          }
+          if (bird.y - bird.r < p.top || bird.y + bird.r > p.bottom) return endGame();
         }
-        if (p.x + 60 < 0) pipes.splice(i, 1);
+        if (p.x + 70 < 0) pipes.splice(i, 1);
       }
 
       if (bird.y + bird.r > canvas.height || bird.y - bird.r < 0) return endGame();
 
-      // Particles / Trails
       for (let i = particles.length - 1; i >= 0; i--) {
         const pt = particles[i];
-        pt.x += pt.vx;
-        pt.y += pt.vy;
-        pt.life--;
+        pt.x += pt.vx; pt.y += pt.vy; pt.life--;
         const alpha = pt.life / 24;
-        if (pt.type === 402) {
-          ctx.fillStyle = `rgba(251, 191, 36, ${alpha})`;
-          ctx.beginPath(); ctx.arc(pt.x, pt.y, 3.5, 0, Math.PI * 2); ctx.fill();
-        } else {
-          ctx.fillStyle = `rgba(125, 211, 252, ${alpha * 0.7})`;
-          ctx.beginPath(); ctx.arc(pt.x, pt.y, 2.5, 0, Math.PI * 2); ctx.fill();
-        }
+        ctx.fillStyle = pt.type === 402 ? `rgba(251, 191, 36, ${alpha})` : `rgba(125, 211, 252, ${alpha * 0.7})`;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.type === 402 ? 3.5 : 2.5, 0, Math.PI * 2); ctx.fill();
         if (pt.life <= 0) particles.splice(i, 1);
       }
 
-      // Draw Bird Character
       const angle = Math.max(-0.45, Math.min(0.75, bird.vy * 0.08));
       drawBirdCharacter(ctx, bird.x, bird.y, angle, frame, 1);
 
-      // Neon Glowing Score Text
       ctx.save();
       ctx.font = "900 42px -apple-system, sans-serif";
       ctx.textAlign = "center";
@@ -1578,13 +1245,13 @@
       running = false;
       sfxCrash();
       saveBestScore(score);
-      document.getElementById("finalScoreText").textContent = `Score: ${score}  •  Weekly Best: ${getBestScore()}`;
+      document.getElementById("finalScoreText").textContent = `Score: ${score}  •  Best: ${getBestScore()}`;
       document.getElementById("gameOverOverlay").classList.remove("hidden");
     }
 
     function shareOnX() {
       const birdName = (CATALOG.find(b => b.id === equipped.Bird) || CATALOG[0]).name;
-      const text = encodeURIComponent(`Just scored ${score} in FlappyBase with ${birdName}! 🐦🔵 Fair-play on-chain arcade on Base. Can you beat me? #Base #FlappyBase`);
+      const text = encodeURIComponent(`Just scored ${score} in FlappyBase with ${birdName}! 🐦🔵 On-chain arcade on Base. Can you beat me? #Base #FlappyBase`);
       window.open(`https://twitter.com/intent/tweet?text=${text}`, "_blank");
     }
 
@@ -1594,10 +1261,12 @@
       window.open(`https://warpcast.com/~/compose?text=${text}`, "_blank");
     }
 
+    imgBg.onload = () => { if (!running) { drawBackground(); drawBirdCharacter(ctx, 180, 260, -0.05, 8, 1.25); } };
+    imgBird.onload = () => { if (!running) { drawBackground(); drawBirdCharacter(ctx, 180, 260, -0.05, 8, 1.25); } };
+
     resetGame();
     drawBackground();
     drawBirdCharacter(ctx, 180, 260, -0.05, 8, 1.25);
-
     updateStatsUI();
     updateEquippedUI();
     renderShop();
