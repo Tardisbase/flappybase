@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -8,40 +8,41 @@
   <style>
     :root {
       --base-blue: #0052FF;
-      --base-blue-dark: #003ECF;
-      --bg: #0B1020;
-      --surface: #131B2E;
-      --surface-2: #1A243D;
-      --border: #253356;
-      --text: #F1F5F9;
+      --base-cyan: #38BDF8;
+      --bg-deep: #070B18;
+      --surface: #0F172A;
+      --surface-2: #162038;
+      --border: #233358;
+      --text: #F8FAFC;
       --muted: #94A3B8;
       --common: #94A3B8;
       --rare: #38BDF8;
-      --epic: #A855F7;
-      --legendary: #F59E0B;
+      --epic: #C084FC;
+      --legendary: #FBBF24;
       --success: #22C55E;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
-    body {
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      padding: 0;
+      background: radial-gradient(circle at top, #131E3E 0%, var(--bg-deep) 65%);
       color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
-      align-items: center;
+      justify-content: center;
     }
 
     .app {
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding: 12px;
-      gap: 12px;
+      padding: 10px 10px 88px 10px;
+      gap: 10px;
+      position: relative;
     }
 
     /* Header */
@@ -49,86 +50,109 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px 14px;
+      padding: 6px 4px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.3px;
+      gap: 9px;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.6px;
     }
-    .base-dot {
-      width: 24px;
-      height: 24px;
+    .base-logo {
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: var(--base-blue);
+      box-shadow: 0 0 14px rgba(0, 82, 255, 0.7);
       display: grid;
       place-items: center;
-      font-size: 12px;
-      font-weight: 900;
-      color: #fff;
+      position: relative;
     }
-    .wallet-btn {
+    .base-logo::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      display: block;
+    }
+    .base-logo::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 12px;
+      height: 4px;
       background: var(--base-blue);
+      z-index: 2;
+    }
+
+    .wallet-btn {
+      background: linear-gradient(135deg, #0052FF, #2563EB);
       color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 999px;
+      padding: 7px 13px;
       font-weight: 700;
       font-size: 12px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 14px rgba(0, 82, 255, 0.35);
     }
     .wallet-btn.connected {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: #E2E8F0;
+      background: rgba(15, 23, 42, 0.9);
+      border-color: #2A3F6E;
+      box-shadow: none;
+    }
+    .net-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
     }
 
-    /* Status Strip */
+    /* Stats Strip */
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
     .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      text-align: center;
-    }
-    .stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-    .stat-val { font-size: 15px; font-weight: 800; margin-top: 2px; }
-
-    /* Nav Tabs */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      background: var(--surface);
+      background: linear-gradient(180deg, rgba(22, 32, 56, 0.92), rgba(13, 20, 38, 0.95));
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 5px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .tab {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 11px;
+    .stat-card.glow {
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 14px rgba(0, 82, 255, 0.28), inset 0 0 10px rgba(56, 189, 248, 0.1);
+    }
+    .stat-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+    .stat-meta { display: flex; flex-direction: column; }
+    .stat-label {
+      font-size: 9px;
       font-weight: 700;
-      padding: 8px 4px;
-      border-radius: 10px;
-      cursor: pointer;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
     }
-    .tab.active {
-      background: var(--base-blue);
+    .stat-val {
+      font-size: 15px;
+      font-weight: 900;
       color: #fff;
+      line-height: 1.2;
     }
+    .stat-val.gold { color: var(--legendary); }
 
     /* Panels */
     .panel { display: none; flex-direction: column; gap: 10px; flex: 1; }
@@ -138,125 +162,136 @@
     .canvas-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 9 / 13;
-      max-height: 540px;
-      background: #101930;
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      aspect-ratio: 9 / 14;
+      max-height: 580px;
+      background: #0B1026;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
       overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 22px rgba(0, 82, 255, 0.16);
     }
-    canvas {
+    canvas#gameCanvas {
       width: 100%;
       height: 100%;
       display: block;
       touch-action: manipulation;
     }
+
+    .hud-pill {
+      position: absolute;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(11, 18, 40, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #BAE6FD;
+      white-space: nowrap;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+    .hud-pill.inactive {
+      border-color: rgba(148, 163, 184, 0.28);
+      color: #94A3B8;
+    }
+
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(11, 16, 32, 0.78);
+      background: rgba(7, 11, 24, 0.72);
+      backdrop-filter: blur(4px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 22px;
       text-align: center;
       gap: 12px;
     }
     .overlay.hidden { display: none; }
-    .overlay h2 { margin: 0; font-size: 24px; }
-    .overlay p { margin: 0; font-size: 13px; color: var(--muted); max-width: 280px; }
+    .overlay h2 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+    }
+    .overlay p {
+      margin: 0;
+      font-size: 13px;
+      color: #CBD5E1;
+      max-width: 270px;
+      line-height: 1.45;
+    }
 
     .btn-primary {
-      background: var(--base-blue);
+      background: linear-gradient(135deg, #0052FF, #0EA5E9);
       color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      padding: 13px 22px;
       font-weight: 800;
       font-size: 14px;
+      letter-spacing: 0.4px;
       cursor: pointer;
       width: 100%;
-      max-width: 240px;
+      max-width: 230px;
+      box-shadow: 0 6px 20px rgba(0, 82, 255, 0.45);
     }
     .btn-secondary {
-      background: var(--surface-2);
+      background: rgba(22, 32, 56, 0.9);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 16px;
+      padding: 10px 14px;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       cursor: pointer;
     }
     .share-row {
       display: flex;
       gap: 8px;
       width: 100%;
-      max-width: 260px;
+      max-width: 250px;
     }
     .share-row button { flex: 1; }
 
-    /* Cards & Grids */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    /* Section Headers & Banners */
+    .section-banner {
+      background: linear-gradient(90deg, rgba(0, 82, 255, 0.18), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #E0F2FE;
+      line-height: 1.4;
+    }
+
+    /* Wardrobe Live Preview */
+    .wardrobe-hero {
+      background: radial-gradient(circle at center, #1E2D5A 0%, #0D1428 75%);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 18px;
       padding: 12px;
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 11px;
+      gap: 14px;
     }
-    .badge {
-      padding: 3px 7px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 10px;
-      background: var(--surface-2);
+    #previewCanvas {
+      width: 96px;
+      height: 96px;
+      border-radius: 14px;
+      background: rgba(7, 11, 24, 0.55);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      flex-shrink: 0;
     }
-    .r-Common { color: var(--common); border: 1px solid var(--common); }
-    .r-Rare { color: var(--rare); border: 1px solid var(--rare); }
-    .r-Epic { color: var(--epic); border: 1px solid var(--epic); }
-    .r-Legendary { color: var(--legendary); border: 1px solid var(--legendary); }
+    .hero-info h3 { margin: 0 0 4px 0; font-size: 15px; font-weight: 800; }
+    .hero-info p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
 
-    .item-preview {
-      height: 54px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-    }
-    .item-name { font-weight: 700; font-size: 13px; }
-    .item-price { font-size: 12px; color: var(--muted); }
-
-    .btn-sm {
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: none;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-      width: 100%;
-    }
-    .btn-buy { background: var(--base-blue); color: #fff; }
-    .btn-owned { background: rgba(34, 197, 94, 0.16); color: var(--success); border: 1px solid rgba(34, 197, 94, 0.4); }
-    .btn-equip { background: var(--surface-2); color: #fff; border: 1px solid var(--border); }
-    .btn-equipped { background: var(--base-blue); color: #fff; }
-    .btn-shard { background: rgba(245, 158, 11, 0.18); color: var(--legendary); border: 1px solid rgba(245, 158, 11, 0.4); }
-
+    /* Filters */
     .filter-row {
       display: flex;
       gap: 6px;
@@ -267,28 +302,112 @@
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
-    .chip.active { background: var(--base-blue); color: #fff; border-color: var(--base-blue); }
+    .chip.active {
+      background: var(--base-blue);
+      color: #fff;
+      border-color: var(--base-cyan);
+      box-shadow: 0 0 10px rgba(0, 82, 255, 0.45);
+    }
 
-    /* Box Cards */
-    .box-card {
-      background: var(--surface);
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(22, 32, 56, 0.9), rgba(12, 18, 34, 0.96));
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 10px;
+    }
+    .badge {
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      background: rgba(15, 23, 42, 0.8);
+    }
+    .r-Common { color: var(--common); border: 1px solid var(--common); }
+    .r-Rare { color: var(--rare); border: 1px solid var(--rare); }
+    .r-Epic { color: var(--epic); border: 1px solid var(--epic); }
+    .r-Legendary { color: var(--legendary); border: 1px solid var(--legendary); }
+
+    .item-preview {
+      height: 58px;
+      border-radius: 12px;
+      background: radial-gradient(circle, rgba(37, 51, 86, 0.65), rgba(11, 16, 32, 0.8));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+    .item-name { font-weight: 800; font-size: 13px; color: #F1F5F9; }
+
+    .btn-sm {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-buy { background: linear-gradient(135deg, #0052FF, #2563EB); color: #fff; }
+    .btn-owned { background: rgba(34, 197, 94, 0.14); color: var(--success); border: 1px solid rgba(34, 197, 94, 0.4); }
+    .btn-equip { background: var(--surface-2); color: #E2E8F0; border: 1px solid var(--border); }
+    .btn-equipped { background: rgba(34, 197, 94, 0.2); color: #4ADE80; border: 1px solid #22C55E; }
+    .btn-shard { background: linear-gradient(135deg, #D97706, #F59E0B); color: #0B1020; }
+    .btn-locked { background: rgba(15, 23, 42, 0.7); color: #64748B; border: 1px solid #1E293B; }
+
+    /* Crates */
+    .box-card {
+      background: linear-gradient(135deg, rgba(22, 32, 56, 0.95), rgba(15, 23, 42, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
       gap: 12px;
     }
-    .box-info h3 { margin: 0 0 4px 0; font-size: 15px; }
-    .box-info p { margin: 0; font-size: 12px; color: var(--muted); }
+    .box-card.gold {
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.15);
+    }
+    .box-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(0, 82, 255, 0.16);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    .box-card.gold .box-icon { background: rgba(245, 158, 11, 0.16); }
+    .box-info { flex: 1; }
+    .box-info h3 { margin: 0 0 4px 0; font-size: 14px; font-weight: 800; }
+    .box-info p { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.35; }
 
     /* Leaderboard */
     .lb-row {
@@ -297,39 +416,83 @@
       align-items: center;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
+      border-radius: 14px;
+      padding: 12px 14px;
       font-size: 13px;
     }
-    .lb-row.me { border-color: var(--base-blue); background: rgba(0, 82, 255, 0.12); }
-
-    .aura-banner {
-      background: rgba(0, 82, 255, 0.14);
-      border: 1px solid var(--base-blue);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .lb-row.me {
+      border-color: var(--base-cyan);
+      background: rgba(0, 82, 255, 0.18);
     }
+
+    /* Bottom Dock Navigation */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      background: rgba(9, 14, 28, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      z-index: 100;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px 4px 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      border-top: 2px solid transparent;
+    }
+    .tab svg { width: 19px; height: 19px; fill: currentColor; }
+    .tab.active {
+      color: #fff;
+      background: linear-gradient(180deg, rgba(0, 82, 255, 0.28), transparent);
+      border-top-color: var(--base-cyan);
+    }
+    .equipped-bar {
+      background: #060A15;
+      border-top: 1px solid rgba(35, 51, 88, 0.6);
+      padding: 5px 10px;
+      font-size: 10px;
+      color: var(--muted);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .equipped-bar b { color: #CBD5E1; }
 
     .toast {
       position: fixed;
-      bottom: 18px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      background: #1E293B;
-      border: 1px solid var(--base-blue);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--base-cyan);
       color: #fff;
       padding: 10px 16px;
       border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       z-index: 999;
       display: none;
       max-width: 90%;
       text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
   </style>
 </head>
@@ -337,95 +500,127 @@
   <div class="app">
     <div class="header">
       <div class="brand">
-        <div class="base-dot">B</div>
-        <span>FlappyBase</span>
+        <div class="base-logo"></div>
+        <span>FLAPPYBASE</span>
       </div>
-      <button id="walletBtn" class="wallet-btn" onclick="connectWallet()">Cüzdan Bağla</button>
+      <button id="walletBtn" class="wallet-btn" onclick="connectWallet()">Connect Wallet</button>
     </div>
 
     <div class="stats-strip">
-      <div class="stat-card">
-        <div class="stat-label">Günlük Hak</div>
-        <div class="stat-val" id="dailyPlaysVal">3 / 3</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Haftalık En İyi</div>
-        <div class="stat-val" id="bestScoreVal">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Shard Puanı</div>
-        <div class="stat-val" id="shardVal">0</div>
-      </div>
-    </div>
-
-    <div class="tabs">
-      <button class="tab active" onclick="switchTab('play', this)">Oyna</button>
-      <button class="tab" onclick="switchTab('shop', this)">Mağaza</button>
-      <button class="tab" onclick="switchTab('boxes', this)">Kutular</button>
-      <button class="tab" onclick="switchTab('wardrobe', this)">Gardırop</button>
-      <button class="tab" onclick="switchTab('leaderboard', this)">Sıralama</button>
-    </div>
-
-    <!-- OYNA -->
-    <div id="panel-play" class="panel active">
-      <div class="aura-banner" id="auraStatus">
-        <span>✨ Set Aurası: Pasif (Kuş + Şapka + Gözlük tak)</span>
-      </div>
-      <div class="canvas-wrap">
-        <canvas id="gameCanvas" width="360" height="520"></canvas>
-        <div id="startOverlay" class="overlay">
-          <h2>FlappyBase</h2>
-          <p>Base ağında eşit rekabetli arcade. Ekrana dokunarak kanat çırp, borulardan geç!</p>
-          <button class="btn-primary" onclick="startGame()">Oyuna Başla</button>
+      <div class="stat-card glow">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-meta">
+          <div class="stat-label">Daily Plays</div>
+          <div class="stat-val" id="dailyPlaysVal">3 / 3</div>
         </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">👑</div>
+        <div class="stat-meta">
+          <div class="stat-label">Best Score</div>
+          <div class="stat-val gold" id="bestScoreVal">0</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💎</div>
+        <div class="stat-meta">
+          <div class="stat-label">Shards</div>
+          <div class="stat-val gold" id="shardVal">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAY -->
+    <div id="panel-play" class="panel active">
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="360" height="560"></canvas>
+        <div id="auraPill" class="hud-pill inactive">✨ SET AURA: INACTIVE</div>
+
+        <div id="startOverlay" class="overlay">
+          <h2>FLAPPYBASE</h2>
+          <p>Fair-play on-chain arcade on Base. Tap anywhere to flap and dodge the Base energy pipes!</p>
+          <button class="btn-primary" onclick="startGame()">PLAY NOW</button>
+        </div>
+
         <div id="gameOverOverlay" class="overlay hidden">
-          <h2>Oyun Bitti!</h2>
-          <p id="finalScoreText">Skorun: 0</p>
-          <button class="btn-primary" onclick="startGame()">Tekrar Oyna</button>
+          <h2>GAME OVER</h2>
+          <p id="finalScoreText">Score: 0</p>
+          <button class="btn-primary" onclick="startGame()">PLAY AGAIN</button>
           <div class="share-row">
-            <button class="btn-secondary" onclick="shareOnX()">X'te Paylaş</button>
+            <button class="btn-secondary" onclick="shareOnX()">Share on X</button>
             <button class="btn-secondary" onclick="shareOnFarcaster()">Farcaster</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- MAĞAZA -->
+    <!-- SHOP -->
     <div id="panel-shop" class="panel">
       <div class="filter-row">
-        <button class="chip active" onclick="setShopFilter('all', this)">Tümü</button>
-        <button class="chip" onclick="setShopFilter('Bird', this)">Kuşlar</button>
-        <button class="chip" onclick="setShopFilter('Glasses', this)">Gözlükler</button>
-        <button class="chip" onclick="setShopFilter('Hat', this)">Şapkalar</button>
-        <button class="chip" onclick="setShopFilter('Outfit', this)">Kıyafet</button>
-        <button class="chip" onclick="setShopFilter('Trail', this)">İzler</button>
+        <button class="chip active" onclick="setShopFilter('all', this)">All</button>
+        <button class="chip" onclick="setShopFilter('Bird', this)">Birds</button>
+        <button class="chip" onclick="setShopFilter('Glasses', this)">Glasses</button>
+        <button class="chip" onclick="setShopFilter('Hat', this)">Hats</button>
+        <button class="chip" onclick="setShopFilter('Outfit', this)">Outfits</button>
+        <button class="chip" onclick="setShopFilter('Trail', this)">Trails</button>
       </div>
       <div id="shopGrid" class="grid-2"></div>
     </div>
 
-    <!-- KUTULAR -->
+    <!-- CRATES -->
     <div id="panel-boxes" class="panel">
-      <div class="aura-banner">
-        <span>🧩 Kopya eşya çıkarsa otomatik <b>Shard</b> kazanırsın. 100 Shard = İstediğin Eşya!</span>
+      <div class="section-banner">
+        💎 <b>Duplicate Protection:</b> Duplicate drops automatically grant <b>Shards</b>. Collect 100 Shards to unlock any crate-exclusive cosmetic!
       </div>
       <div id="boxList" style="display:flex; flex-direction:column; gap:10px;"></div>
     </div>
 
-    <!-- GARDIROP -->
+    <!-- WARDROBE -->
     <div id="panel-wardrobe" class="panel">
-      <div class="aura-banner">
-        <span>🎨 Kuş + Şapka + Gözlük kombinini takınca <b>Özel Set Aurası</b> açılır.</span>
+      <div class="wardrobe-hero">
+        <canvas id="previewCanvas" width="120" height="120"></canvas>
+        <div class="hero-info">
+          <h3 id="heroBirdName">Base Classic Bird</h3>
+          <p id="heroAuraDesc">Equip Bird + Hat + Glasses to activate the glowing cosmetic Set Aura.</p>
+        </div>
       </div>
       <div id="wardrobeGrid" class="grid-2"></div>
     </div>
 
-    <!-- SIRALAMA -->
+    <!-- RANKS -->
     <div id="panel-leaderboard" class="panel">
-      <div class="aura-banner">
-        <span>🏆 Haftalık Sıralama (Her Pazartesi 00:00 UTC sıfırlanır)</span>
+      <div class="section-banner">
+        🏆 <b>Weekly Leaderboard:</b> Resets every Monday at 00:00 UTC. Pure skill — zero pay-to-win stats.
       </div>
       <div id="lbList" style="display:flex; flex-direction:column; gap:8px;"></div>
     </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-dock">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('play', this)">
+        <svg viewBox="0 0 24 24"><path d="M21 6H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm4-3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
+        PLAY
+      </button>
+      <button class="tab" onclick="switchTab('shop', this)">
+        <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zM7.16 14.26l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 3.5H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 14.37 5.48 16 7 16h12v-2H7.42c-.14 0-.25-.11-.26-.24z"/></svg>
+        SHOP
+      </button>
+      <button class="tab" onclick="switchTab('boxes', this)">
+        <svg viewBox="0 0 24 24"><path d="M21 16.5c0 .38-.21.71-.53.88l-7.9 4.44c-.16.12-.36.18-.57.18s-.41-.06-.57-.18l-7.9-4.44A.991.991 0 0 1 3 16.5v-9c0-.38.21-.71.53-.88l7.9-4.44c.16-.12.36-.18.57-.18s.41.06.57.18l7.9 4.44c.32.17.53.5.53.88v9zM12 4.15 6.04 7.5 12 10.85l5.96-3.35L12 4.15z"/></svg>
+        CRATES
+      </button>
+      <button class="tab" onclick="switchTab('wardrobe', this)">
+        <svg viewBox="0 0 24 24"><path d="M16 3l-4 2-4-2-5 3 2 5 2-1v11h10V10l2 1 2-5-5-3z"/></svg>
+        WARDROBE
+      </button>
+      <button class="tab" onclick="switchTab('leaderboard', this)">
+        <svg viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
+        RANKS
+      </button>
+    </div>
+    <div id="equippedBar" class="equipped-bar">EQUIPPED: <b>Base Classic Bird</b></div>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -443,35 +638,35 @@
     ];
 
     const CATALOG = [
-      { id: 1, name: "Base Classic Bird", category: "Bird", rarity: "Common", priceEth: "0", direct: true, color: "#3B82F6", icon: "🐦" },
-      { id: 2, name: "Mint Breeze Bird", category: "Bird", rarity: "Common", priceEth: "0.0004", direct: true, color: "#34D399", icon: "🐦" },
-      { id: 3, name: "Cobalt Stealth Bird", category: "Bird", rarity: "Rare", priceEth: "0.0006", direct: true, color: "#1D4ED8", icon: "🐦" },
-      { id: 4, name: "Sunset Coral Bird", category: "Bird", rarity: "Rare", priceEth: "0.0007", direct: true, color: "#FB7185", icon: "🐦" },
-      { id: 5, name: "Pixel Arcade Bird", category: "Bird", rarity: "Epic", priceEth: "0.0012", direct: true, color: "#A855F7", icon: "👾" },
-      { id: 6, name: "Mecha Slate Bird", category: "Bird", rarity: "Epic", priceEth: "0.0014", direct: true, color: "#64748B", icon: "🤖" },
-      { id: 7, name: "Golden Builder Bird", category: "Bird", rarity: "Legendary", priceEth: "0.0025", direct: true, color: "#F59E0B", icon: "👑" },
-      { id: 8, name: "Astro Base Bird", category: "Bird", rarity: "Legendary", priceEth: "0", direct: false, color: "#E2E8F0", icon: "🧑‍🚀" },
+      { id: 1, name: "Base Classic Bird", category: "Bird", rarity: "Common", priceEth: "0", direct: true, color: "#38BDF8", wing: "#0284C7", belly: "#E0F2FE", icon: "🐦" },
+      { id: 2, name: "Mint Breeze Bird", category: "Bird", rarity: "Common", priceEth: "0.0004", direct: true, color: "#34D399", wing: "#059669", belly: "#D1FAE5", icon: "🦜" },
+      { id: 3, name: "Cobalt Stealth Bird", category: "Bird", rarity: "Rare", priceEth: "0.0006", direct: true, color: "#2563EB", wing: "#1E3A8A", belly: "#BFDBFE", icon: "🐦" },
+      { id: 4, name: "Sunset Coral Bird", category: "Bird", rarity: "Rare", priceEth: "0.0007", direct: true, color: "#FB7185", wing: "#E11D48", belly: "#FFE4E6", icon: "🦩" },
+      { id: 5, name: "Pixel Arcade Bird", category: "Bird", rarity: "Epic", priceEth: "0.0012", direct: true, color: "#A855F7", wing: "#6B21A8", belly: "#F3E8FF", icon: "👾" },
+      { id: 6, name: "Mecha Slate Bird", category: "Bird", rarity: "Epic", priceEth: "0.0014", direct: true, color: "#94A3B8", wing: "#475569", belly: "#E2E8F0", icon: "🤖" },
+      { id: 7, name: "Golden Builder Bird", category: "Bird", rarity: "Legendary", priceEth: "0.0025", direct: true, color: "#FBBF24", wing: "#B45309", belly: "#FEF3C7", icon: "👑" },
+      { id: 8, name: "Astro Base Bird", category: "Bird", rarity: "Legendary", priceEth: "0", direct: false, color: "#F8FAFC", wing: "#94A3B8", belly: "#DBEAFE", icon: "🧑‍🚀" },
 
-      { id: 101, name: "Siyah Güneş Gözlüğü", category: "Glasses", rarity: "Common", priceEth: "0.0003", direct: true, icon: "🕶️" },
-      { id: 102, name: "Retro Pixel Gözlük", category: "Glasses", rarity: "Rare", priceEth: "0.0005", direct: true, icon: "🥽" },
-      { id: 103, name: "Lazer Vizör Gözlük", category: "Glasses", rarity: "Epic", priceEth: "0", direct: false, icon: "⚡" },
+      { id: 101, name: "Dark Shades", category: "Glasses", rarity: "Common", priceEth: "0.0003", direct: true, icon: "🕶️" },
+      { id: 102, name: "Retro Pixel Shades", category: "Glasses", rarity: "Rare", priceEth: "0.0005", direct: true, icon: "🥽" },
+      { id: 103, name: "Laser Visor", category: "Glasses", rarity: "Epic", priceEth: "0", direct: false, icon: "⚡" },
 
-      { id: 201, name: "Base Şapka / Bere", category: "Hat", rarity: "Common", priceEth: "0.0004", direct: true, icon: "🧢" },
-      { id: 202, name: "Kaptan Şapkası", category: "Hat", rarity: "Rare", priceEth: "0.0009", direct: true, icon: "⚓" },
-      { id: 203, name: "Minik Taç", category: "Hat", rarity: "Epic", priceEth: "0.0011", direct: true, icon: "👑" },
-      { id: 204, name: "Astronot Kaskı", category: "Hat", rarity: "Legendary", priceEth: "0", direct: false, icon: "🪐" },
+      { id: 201, name: "Base Cap", category: "Hat", rarity: "Common", priceEth: "0.0004", direct: true, icon: "🧢" },
+      { id: 202, name: "Captain Hat", category: "Hat", rarity: "Rare", priceEth: "0.0009", direct: true, icon: "⚓" },
+      { id: 203, name: "Mini Crown", category: "Hat", rarity: "Epic", priceEth: "0.0011", direct: true, icon: "👑" },
+      { id: 204, name: "Astro Helmet", category: "Hat", rarity: "Legendary", priceEth: "0", direct: false, icon: "🪐" },
 
-      { id: 301, name: "Kırmızı / Mavi Atkı", category: "Outfit", rarity: "Common", priceEth: "0.0003", direct: true, icon: "🧣" },
-      { id: 302, name: "Papyon & Yelek Seti", category: "Outfit", rarity: "Rare", priceEth: "0.0008", direct: true, icon: "🎀" },
+      { id: 301, name: "Crimson Scarf", category: "Outfit", rarity: "Common", priceEth: "0.0003", direct: true, icon: "🧣" },
+      { id: 302, name: "Bowtie & Vest", category: "Outfit", rarity: "Rare", priceEth: "0.0008", direct: true, icon: "🎀" },
 
-      { id: 401, name: "Rüzgar Çizgisi", category: "Trail", rarity: "Common", priceEth: "0.0003", direct: true, icon: "💨" },
-      { id: 402, name: "Yıldız İzi", category: "Trail", rarity: "Rare", priceEth: "0.0007", direct: true, icon: "✨" }
+      { id: 401, name: "Wind Streak", category: "Trail", rarity: "Common", priceEth: "0.0003", direct: true, icon: "💨" },
+      { id: 402, name: "Star Trail", category: "Trail", rarity: "Rare", priceEth: "0.0007", direct: true, icon: "✨" }
     ];
 
     const BOXES = [
-      { id: 1, name: "Base Starter Box", priceEth: "0.0005", desc: "%70 Common • %25 Rare • %5 Epic", icon: "📦" },
-      { id: 2, name: "Builder Crate", priceEth: "0.0012", desc: "%30 Common • %45 Rare • %20 Epic • %5 Legendary", icon: "🧰" },
-      { id: 3, name: "Golden Genesis Chest", priceEth: "0.0025", desc: "%35 Rare • %45 Epic • %20 Legendary (Astro Şansı!)", icon: "🏆" }
+      { id: 1, name: "Base Starter Box", priceEth: "0.0005", desc: "70% Common • 25% Rare • 5% Epic", icon: "📦", gold: false },
+      { id: 2, name: "Builder Crate", priceEth: "0.0012", desc: "30% Common • 45% Rare • 20% Epic • 5% Legendary", icon: "🧰", gold: false },
+      { id: 3, name: "Golden Genesis Chest", priceEth: "0.0025", desc: "35% Rare • 45% Epic • 20% Legendary (Astro Drop!)", icon: "🏆", gold: true }
     ];
 
     let provider, signer, contract, userAddress = null;
@@ -495,13 +690,13 @@
       document.getElementById("panel-" + name).classList.add("active");
       if (name === "shop") renderShop();
       if (name === "boxes") renderBoxes();
-      if (name === "wardrobe") renderWardrobe();
+      if (name === "wardrobe") { renderWardrobe(); drawWardrobePreview(); }
       if (name === "leaderboard") renderLeaderboard();
     }
 
     async function connectWallet() {
       if (!window.ethereum) {
-        showToast("Cüzdan bulunamadı! Rabby, MetaMask veya BaseApp tarayıcısından aç.");
+        showToast("Wallet not found! Open in Rabby, MetaMask, or BaseApp browser.");
         return;
       }
       try {
@@ -515,7 +710,7 @@
               params: [{ chainId: BASE_CHAIN_ID_HEX }]
             });
           } catch (e) {
-            showToast("Lütfen cüzdanını Base Mainnet ağına geçir.");
+            showToast("Please switch your wallet to Base Mainnet.");
             return;
           }
           provider = new ethers.BrowserProvider(window.ethereum);
@@ -525,13 +720,13 @@
         contract = new ethers.Contract(CONTRACT_ADDRESS, ABI, signer);
 
         const btn = document.getElementById("walletBtn");
-        btn.textContent = userAddress.slice(0, 6) + "..." + userAddress.slice(-4);
+        btn.innerHTML = `${userAddress.slice(0, 6)}...${userAddress.slice(-4)} <span style="color:#60A5FA;">Base</span> <span class="net-dot"></span>`;
         btn.classList.add("connected");
 
         await syncOnChainData();
-        showToast("Base ağına bağlandı!");
+        showToast("Connected to Base Mainnet!");
       } catch (err) {
-        showToast("Bağlantı iptal edildi.");
+        showToast("Wallet connection cancelled.");
       }
     }
 
@@ -548,7 +743,7 @@
 
         renderShop();
         renderWardrobe();
-        updateAuraBanner();
+        updateEquippedUI();
       } catch (e) {
         console.error(e);
       }
@@ -557,36 +752,36 @@
     async function buyItem(itemId, priceEth) {
       if (!contract) { await connectWallet(); if (!contract) return; }
       try {
-        showToast("İşlem cüzdana gönderildi...");
+        showToast("Confirm transaction in wallet...");
         const tx = await contract.buyItem(itemId, { value: ethers.parseEther(priceEth) });
         await tx.wait();
-        showToast("Eşya başarıyla alındı!");
+        showToast("Cosmetic purchased!");
         await syncOnChainData();
       } catch (e) {
-        showToast("İşlem başarısız veya iptal edildi.");
+        showToast("Transaction failed or cancelled.");
       }
     }
 
     async function claimWithShards(itemId) {
       if (!contract) { await connectWallet(); if (!contract) return; }
       try {
-        showToast("Shard ile açılıyor...");
+        showToast("Claiming with 100 Shards...");
         const tx = await contract.claimItemWithShards(itemId);
         await tx.wait();
-        showToast("Eşya 100 Shard ile açıldı!");
+        showToast("Unlocked with 100 Shards!");
         await syncOnChainData();
       } catch (e) {
-        showToast("Yetersiz Shard veya işlem iptal edildi.");
+        showToast("Not enough Shards or cancelled.");
       }
     }
 
     async function openBox(boxId, priceEth) {
       if (!contract) { await connectWallet(); if (!contract) return; }
       try {
-        showToast("Kutu açılıyor, cüzdanı onayla...");
+        showToast("Opening crate, confirm in wallet...");
         const tx = await contract.openBox(boxId, { value: ethers.parseEther(priceEth) });
         const receipt = await tx.wait();
-        let msg = "Kutu açıldı!";
+        let msg = "Crate opened!";
         for (const log of receipt.logs) {
           try {
             const parsed = contract.interface.parseLog(log);
@@ -595,15 +790,15 @@
               const isDup = parsed.args.wasDuplicate;
               const earned = Number(parsed.args.shardsEarned);
               const found = CATALOG.find(i => i.id === rolledId);
-              const name = found ? found.name : ("Eşya #" + rolledId);
-              msg = isDup ? `Kopya: ${name} (+${earned} Shard!)` : `Tebrikler! ${name} kazandın!`;
+              const name = found ? found.name : ("Item #" + rolledId);
+              msg = isDup ? `Duplicate: ${name} (+${earned} Shards!)` : `Unlocked: ${name}!`;
             }
           } catch {}
         }
         showToast(msg);
         await syncOnChainData();
       } catch (e) {
-        showToast("Kutu açma iptal edildi.");
+        showToast("Crate opening cancelled.");
       }
     }
 
@@ -621,11 +816,11 @@
         const isOwned = owned.has(item.id);
         let actionBtn = "";
         if (isOwned) {
-          actionBtn = `<button class="btn-sm btn-owned" disabled>Sahipsin ✓</button>`;
+          actionBtn = `<button class="btn-sm btn-owned" disabled>OWNED ✓</button>`;
         } else if (!item.direct) {
           actionBtn = shards >= 100
-            ? `<button class="btn-sm btn-shard" onclick="claimWithShards(${item.id})">100 Shard ile Aç</button>`
-            : `<button class="btn-sm btn-equip" disabled>Sadece Kutudan</button>`;
+            ? `<button class="btn-sm btn-shard" onclick="claimWithShards(${item.id})">CLAIM (100 SHARDS)</button>`
+            : `<button class="btn-sm btn-locked" disabled>CRATE ONLY</button>`;
         } else {
           actionBtn = `<button class="btn-sm btn-buy" onclick="buyItem(${item.id}, '${item.priceEth}')">${item.priceEth} ETH</button>`;
         }
@@ -645,13 +840,13 @@
     function renderBoxes() {
       const el = document.getElementById("boxList");
       el.innerHTML = BOXES.map(b => `
-        <div class="box-card">
-          <div style="font-size:34px;">${b.icon}</div>
-          <div class="box-info" style="flex:1;">
+        <div class="box-card ${b.gold ? 'gold' : ''}">
+          <div class="box-icon">${b.icon}</div>
+          <div class="box-info">
             <h3>${b.name}</h3>
             <p>${b.desc}</p>
           </div>
-          <button class="btn-sm btn-buy" style="width:auto; padding:10px 14px;" onclick="openBox(${b.id}, '${b.priceEth}')">${b.priceEth} ETH</button>
+          <button class="btn-sm ${b.gold ? 'btn-shard' : 'btn-buy'}" style="width:auto; padding:10px 12px;" onclick="openBox(${b.id}, '${b.priceEth}')">${b.priceEth} ETH</button>
         </div>`).join("");
     }
 
@@ -663,20 +858,42 @@
       }
       localStorage.setItem("fb_equipped", JSON.stringify(equipped));
       renderWardrobe();
-      updateAuraBanner();
-      showToast("Kombin güncellendi!");
+      drawWardrobePreview();
+      updateEquippedUI();
+      showToast("Loadout updated!");
     }
 
     function hasComboAura() {
       return Boolean(equipped.Bird && equipped.Hat && equipped.Glasses);
     }
 
-    function updateAuraBanner() {
-      const el = document.getElementById("auraStatus");
+    function updateEquippedUI() {
+      const pill = document.getElementById("auraPill");
       if (hasComboAura()) {
-        el.innerHTML = `<span>✨ <b>Set Aurası Aktif!</b> Kuşunun etrafında özel kozmetik aura parlıyor.</span>`;
+        pill.className = "hud-pill";
+        pill.textContent = "✨ SET AURA: ACTIVE";
       } else {
-        el.innerHTML = `<span>✨ Set Aurası: Pasif (Gardıroptan Kuş + Şapka + Gözlük tak)</span>`;
+        pill.className = "hud-pill inactive";
+        pill.textContent = "✨ SET AURA: INACTIVE";
+      }
+
+      const parts = [];
+      ["Bird", "Hat", "Glasses", "Outfit", "Trail"].forEach(cat => {
+        if (equipped[cat]) {
+          const it = CATALOG.find(i => i.id === equipped[cat]);
+          if (it) parts.push(`${it.icon} ${it.name.replace(" Bird", "")}`);
+        }
+      });
+      document.getElementById("equippedBar").innerHTML = `EQUIPPED: <b>${parts.join(" • ")}</b>`;
+
+      const activeBird = CATALOG.find(b => b.id === equipped.Bird) || CATALOG[0];
+      const heroName = document.getElementById("heroBirdName");
+      const heroDesc = document.getElementById("heroAuraDesc");
+      if (heroName) heroName.textContent = activeBird.name;
+      if (heroDesc) {
+        heroDesc.textContent = hasComboAura()
+          ? "Set Aura Active! Glowing energy ring enabled in-game."
+          : "Equip Bird + Hat + Glasses to activate the glowing Set Aura.";
       }
     }
 
@@ -694,13 +911,13 @@
             <div class="item-preview">${item.icon}</div>
             <div class="item-name">${item.name}</div>
             <button class="btn-sm ${isEq ? 'btn-equipped' : 'btn-equip'}" onclick="equipItem('${item.category}', ${item.id})">
-              ${isEq ? 'Takılı ✓' : 'Tak'}
+              ${isEq ? 'EQUIPPED ✓' : 'EQUIP'}
             </button>
           </div>`;
       }).join("");
     }
 
-    // Günlük 3 Hak & Haftalık Skor
+    // Daily Plays & Weekly Score
     function getTodayKey() { return new Date().toISOString().slice(0, 10); }
     function getDailyPlaysLeft() {
       const data = JSON.parse(localStorage.getItem("fb_daily") || "{}");
@@ -725,7 +942,7 @@
 
     function renderLeaderboard() {
       const myScore = getBestScore();
-      const myName = userAddress ? (userAddress.slice(0, 6) + "..." + userAddress.slice(-4)) : "Sen (Bağlı Değil)";
+      const myName = userAddress ? (userAddress.slice(0, 6) + "..." + userAddress.slice(-4)) : "You (Guest)";
       const mock = [
         { name: "0x81a2...9f01", score: 42 },
         { name: "0x4c90...2b18", score: 31 },
@@ -736,17 +953,366 @@
       document.getElementById("lbList").innerHTML = mock.map((r, i) => `
         <div class="lb-row ${r.me ? 'me' : ''}">
           <span><b>#${i + 1}</b> ${r.name}</span>
-          <b>${r.score} puan</b>
+          <b style="color:var(--legendary)">${r.score} pts</b>
         </div>`).join("");
     }
 
-    // --- FLAPPY OYUN MOTORU ---
+    // --- ENHANCED BIRD RENDERER (Full Body + Wing + Tail + Accessories) ---
+    function drawBirdCharacter(c, x, y, angle, wingPhase, scale = 1) {
+      const activeBird = CATALOG.find(b => b.id === equipped.Bird) || CATALOG[0];
+      c.save();
+      c.translate(x, y);
+      c.scale(scale, scale);
+
+      // Set Aura (swirling neon ring)
+      if (hasComboAura()) {
+        const pulse = Math.sin(wingPhase * 0.12) * 3;
+        const grad = c.createRadialGradient(0, 0, 14, 0, 0, 32 + pulse);
+        grad.addColorStop(0, "rgba(56, 189, 248, 0.0)");
+        grad.addColorStop(0.65, "rgba(56, 189, 248, 0.35)");
+        grad.addColorStop(1, "rgba(0, 82, 255, 0.0)");
+        c.fillStyle = grad;
+        c.beginPath();
+        c.arc(0, 0, 32 + pulse, 0, Math.PI * 2);
+        c.fill();
+
+        c.strokeStyle = "rgba(125, 211, 252, 0.85)";
+        c.lineWidth = 2;
+        c.beginPath();
+        c.arc(0, 0, 25 + pulse * 0.5, wingPhase * 0.06, wingPhase * 0.06 + Math.PI * 1.4);
+        c.stroke();
+      }
+
+      c.rotate(angle);
+
+      // Tail feathers
+      c.fillStyle = activeBird.wing || "#0284C7";
+      c.strokeStyle = "#0F172A";
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(-14, 2);
+      c.lineTo(-27, -5);
+      c.lineTo(-23, 3);
+      c.lineTo(-28, 9);
+      c.lineTo(-14, 9);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      // Little feet
+      c.strokeStyle = "#F59E0B";
+      c.lineWidth = 2.5;
+      c.beginPath();
+      c.moveTo(-3, 14); c.lineTo(-5, 20);
+      c.moveTo(4, 14);  c.lineTo(3, 20);
+      c.stroke();
+
+      // Main oval body (full torso + head silhouette)
+      c.fillStyle = activeBird.color || "#38BDF8";
+      c.strokeStyle = "#0F172A";
+      c.lineWidth = 2.2;
+      c.beginPath();
+      c.ellipse(0, 1, 19, 15, 0, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      // Belly patch
+      c.fillStyle = activeBird.belly || "#E0F2FE";
+      c.beginPath();
+      c.ellipse(3, 6, 12, 8, -0.1, 0, Math.PI * 2);
+      c.fill();
+
+      // Head tuft
+      c.fillStyle = activeBird.color || "#38BDF8";
+      c.beginPath();
+      c.moveTo(-2, -13);
+      c.quadraticCurveTo(2, -21, 7, -13);
+      c.fill();
+      c.stroke();
+
+      // Outfit: Scarf (301) or Bowtie (302)
+      if (equipped.Outfit === 301) {
+        c.fillStyle = "#EF4444";
+        c.strokeStyle = "#7F1D1D";
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.roundRect(-10, 4, 22, 6, 3);
+        c.fill(); c.stroke();
+        // Flowing scarf tail
+        c.beginPath();
+        c.moveTo(-10, 6);
+        c.lineTo(-22, 12 + Math.sin(wingPhase * 0.3) * 2);
+        c.lineTo(-18, 17 + Math.sin(wingPhase * 0.3) * 2);
+        c.lineTo(-7, 10);
+        c.closePath();
+        c.fill(); c.stroke();
+      } else if (equipped.Outfit === 302) {
+        c.fillStyle = "#EC4899";
+        c.beginPath();
+        c.moveTo(6, 7); c.lineTo(13, 4); c.lineTo(13, 11); c.closePath();
+        c.moveTo(6, 7); c.lineTo(-1, 4); c.lineTo(-1, 11); c.closePath();
+        c.fill();
+        c.fillStyle = "#FBBF24";
+        c.beginPath(); c.arc(6, 7.5, 2.2, 0, Math.PI * 2); c.fill();
+      }
+
+      // Animated Flapping Wing
+      const wingFlap = Math.sin(wingPhase * 0.38) * 0.55;
+      c.save();
+      c.translate(-4, 2);
+      c.rotate(wingFlap);
+      c.fillStyle = activeBird.wing || "#0284C7";
+      c.strokeStyle = "#0F172A";
+      c.lineWidth = 2;
+      c.beginPath();
+      c.ellipse(-2, 2, 11, 6.5, -0.35, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+      c.restore();
+
+      // Eye (white sclera + pupil + shine)
+      c.fillStyle = "#FFFFFF";
+      c.strokeStyle = "#0F172A";
+      c.lineWidth = 1.8;
+      c.beginPath();
+      c.arc(8, -4, 5.2, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      c.fillStyle = "#0F172A";
+      c.beginPath();
+      c.arc(9.5, -4, 2.5, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = "#FFFFFF";
+      c.beginPath();
+      c.arc(10.3, -5, 1, 0, Math.PI * 2);
+      c.fill();
+
+      // Beak (upper + lower)
+      c.fillStyle = "#F59E0B";
+      c.strokeStyle = "#0F172A";
+      c.lineWidth = 1.8;
+      c.beginPath();
+      c.moveTo(15, -2);
+      c.lineTo(26, 1.5);
+      c.lineTo(15, 5);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      c.fillStyle = "#D97706";
+      c.beginPath();
+      c.moveTo(15, 4);
+      c.lineTo(23, 5.5);
+      c.lineTo(15, 8);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      // Glasses
+      if (equipped.Glasses === 101 || equipped.Glasses === 102) {
+        c.fillStyle = equipped.Glasses === 102 ? "#1E293B" : "#090D16";
+        c.strokeStyle = equipped.Glasses === 102 ? "#38BDF8" : "#E2E8F0";
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.roundRect(2, -8, 13, 7, 2);
+        c.fill(); c.stroke();
+        c.beginPath(); c.moveTo(-4, -5); c.lineTo(2, -5); c.stroke();
+      } else if (equipped.Glasses === 103) {
+        c.fillStyle = "rgba(239, 68, 68, 0.9)";
+        c.shadowColor = "#EF4444";
+        c.shadowBlur = 8;
+        c.beginPath();
+        c.roundRect(2, -7.5, 15, 5.5, 2);
+        c.fill();
+        c.shadowBlur = 0;
+      }
+
+      // Hats
+      if (equipped.Hat === 201) { // Base Cap
+        c.fillStyle = "#0052FF";
+        c.strokeStyle = "#0F172A";
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.arc(2, -12, 10, Math.PI, 0);
+        c.fill(); c.stroke();
+        c.fillRect(2, -13, 15, 3.5);
+      } else if (equipped.Hat === 202) { // Captain Hat
+        c.fillStyle = "#F8FAFC";
+        c.strokeStyle = "#0F172A";
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.roundRect(-9, -20, 22, 8, 3);
+        c.fill(); c.stroke();
+        c.fillStyle = "#0F172A";
+        c.fillRect(-7, -13, 21, 3.5);
+      } else if (equipped.Hat === 203) { // Mini Crown
+        c.fillStyle = "#FBBF24";
+        c.strokeStyle = "#92400E";
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.moveTo(-7, -13);
+        c.lineTo(-9, -23);
+        c.lineTo(-3, -18);
+        c.lineTo(1, -25);
+        c.lineTo(5, -18);
+        c.lineTo(10, -23);
+        c.lineTo(8, -13);
+        c.closePath();
+        c.fill(); c.stroke();
+      } else if (equipped.Hat === 204) { // Astro Helmet
+        c.strokeStyle = "rgba(224, 242, 254, 0.85)";
+        c.fillStyle = "rgba(56, 189, 248, 0.16)";
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.arc(2, -2, 21, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+      }
+
+      c.restore();
+    }
+
+    function drawWardrobePreview() {
+      const pc = document.getElementById("previewCanvas");
+      if (!pc) return;
+      const pctx = pc.getContext("2d");
+      pctx.clearRect(0, 0, pc.width, pc.height);
+      drawBirdCharacter(pctx, 60, 62, 0, 10, 1.45);
+    }
+
+    // --- BACKGROUND & PIPES ENGINE ---
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
     let bird, pipes, particles, score, running = false, frame = 0;
 
+    const stars = Array.from({ length: 34 }, () => ({
+      x: Math.random() * 360,
+      y: Math.random() * 320,
+      r: 0.7 + Math.random() * 1.4,
+      tw: Math.random() * Math.PI * 2
+    }));
+
+    const cubes = [
+      { x: 65, y: 120, s: 14, sp: 0.25 },
+      { x: 260, y: 185, s: 12, sp: 0.2 },
+      { x: 170, y: 290, s: 10, sp: 0.18 }
+    ];
+
+    const buildings = [
+      { x: 0, w: 46, h: 150 }, { x: 42, w: 34, h: 105 }, { x: 74, w: 52, h: 175 },
+      { x: 122, w: 38, h: 120 }, { x: 158, w: 60, h: 195 }, { x: 214, w: 40, h: 130 },
+      { x: 250, w: 54, h: 165 }, { x: 300, w: 46, h: 115 }, { x: 342, w: 55, h: 160 }
+    ];
+
+    function drawBackground() {
+      // Night Sky Gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      sky.addColorStop(0, "#090F29");
+      sky.addColorStop(0.5, "#1E1B4B");
+      sky.addColorStop(0.85, "#312E81");
+      sky.addColorStop(1, "#1E1B4B");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Stars
+      stars.forEach(st => {
+        const alpha = 0.35 + 0.55 * Math.abs(Math.sin(frame * 0.03 + st.tw));
+        ctx.fillStyle = `rgba(224, 242, 254, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Floating Neon Base Cubes
+      ctx.strokeStyle = "rgba(125, 211, 252, 0.35)";
+      ctx.lineWidth = 1.2;
+      cubes.forEach((cb, idx) => {
+        const cx = ((cb.x - frame * cb.sp) % (canvas.width + 40) + (canvas.width + 40)) % (canvas.width + 40) - 20;
+        const cy = cb.y + Math.sin(frame * 0.03 + idx) * 6;
+        ctx.strokeRect(cx, cy, cb.s, cb.s);
+        ctx.strokeRect(cx + 4, cy - 4, cb.s, cb.s);
+      });
+
+      // Soft Clouds
+      ctx.fillStyle = "rgba(99, 102, 241, 0.22)";
+      const cOff = (frame * 0.3) % (canvas.width + 140);
+      ctx.beginPath();
+      ctx.arc(canvas.width + 60 - cOff, 130, 26, 0, Math.PI * 2);
+      ctx.arc(canvas.width + 85 - cOff, 125, 32, 0, Math.PI * 2);
+      ctx.arc(canvas.width + 112 - cOff, 132, 22, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Parallax City Skyline
+      const scroll = (frame * 0.55) % 396;
+      for (let rep = 0; rep < 2; rep++) {
+        buildings.forEach((b, i) => {
+          const bx = b.x - scroll + rep * 396;
+          const by = canvas.height - b.h;
+          ctx.fillStyle = i % 2 === 0 ? "#111936" : "#18224A";
+          ctx.fillRect(bx, by, b.w, b.h);
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.14)";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(bx, by, b.w, b.h);
+
+          // Glowing City Windows
+          for (let wy = by + 12; wy < canvas.height - 20; wy += 16) {
+            for (let wx = bx + 8; wx < bx + b.w - 10; wx += 12) {
+              if ((wx + wy + i) % 3 === 0) {
+                ctx.fillStyle = (wx + i) % 2 === 0 ? "rgba(56, 189, 248, 0.45)" : "rgba(251, 191, 36, 0.45)";
+                ctx.fillRect(wx, wy, 5, 7);
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function drawPipe(x, y, w, h, isTop) {
+      // Metallic Blue Gradient
+      const pg = ctx.createLinearGradient(x, 0, x + w, 0);
+      pg.addColorStop(0, "#1D4ED8");
+      pg.addColorStop(0.28, "#38BDF8");
+      pg.addColorStop(0.65, "#0052FF");
+      pg.addColorStop(1, "#0F296E");
+
+      ctx.fillStyle = pg;
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = "#091536";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x, y, w, h);
+
+      // Pipe Cap / Rim
+      const capH = 18;
+      const capY = isTop ? y + h - capH : y;
+      ctx.fillStyle = pg;
+      ctx.fillRect(x - 4, capY, w + 8, capH);
+      ctx.strokeRect(x - 4, capY, w + 8, capH);
+
+      // Soft Energy Beam from Pipe Opening
+      const beamH = 26;
+      const beamY = isTop ? y + h : y - beamH;
+      const bg = ctx.createLinearGradient(0, isTop ? beamY : beamY + beamH, 0, isTop ? beamY + beamH : beamY);
+      bg.addColorStop(0, "rgba(56, 189, 248, 0.34)");
+      bg.addColorStop(1, "rgba(56, 189, 248, 0)");
+      ctx.fillStyle = bg;
+      ctx.fillRect(x + 2, beamY, w - 4, beamH);
+
+      // Base Emblem on Pipe Body
+      if (h > 85) {
+        const cy = isTop ? y + h - 52 : y + 52;
+        const cx = x + w / 2;
+        ctx.fillStyle = "#0F172A";
+        ctx.beginPath(); ctx.arc(cx, cy, 13, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#E0F2FE";
+        ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#0052FF";
+        ctx.fillRect(cx - 10, cy - 2, 10, 4);
+      }
+    }
+
     function resetGame() {
-      bird = { x: 88, y: 240, vy: 0, r: 16 };
+      bird = { x: 92, y: 250, vy: 0, r: 15 };
       pipes = [];
       particles = [];
       score = 0;
@@ -755,7 +1321,7 @@
 
     function startGame() {
       if (getDailyPlaysLeft() <= 0) {
-        showToast("Bugünkü 3 resmi oyun hakkın doldu! Yarın tekrar gel.");
+        showToast("Daily limit reached (3/3). Come back tomorrow!");
         return;
       }
       consumeDailyPlay();
@@ -766,121 +1332,92 @@
       requestAnimationFrame(loop);
     }
 
-    function flap() {
+    function flap(e) {
+      if (e) e.preventDefault();
       if (!running) return;
-      bird.vy = -6.6;
-      if (equipped.Trail) {
-        particles.push({ x: bird.x - 12, y: bird.y, life: 18, type: equipped.Trail });
+      bird.vy = -6.5;
+      for (let i = 0; i < (equipped.Trail ? 4 : 2); i++) {
+        particles.push({
+          x: bird.x - 16,
+          y: bird.y + (Math.random() - 0.5) * 10,
+          vx: -1.6 - Math.random() * 1.4,
+          vy: (Math.random() - 0.5) * 1.2,
+          life: 22,
+          type: equipped.Trail || 0
+        });
       }
     }
 
     canvas.addEventListener("pointerdown", flap);
-    window.addEventListener("keydown", e => { if (e.code === "Space") flap(); });
+    window.addEventListener("keydown", e => { if (e.code === "Space") flap(e); });
 
     function loop() {
       if (!running) return;
       frame++;
 
-      // Fizik (Tüm kuşlarda birebir aynı!)
-      bird.vy += 0.34;
+      bird.vy += 0.33;
       bird.y += bird.vy;
 
-      if (frame % 95 === 0) {
-        const gap = 132;
-        const topH = 60 + Math.random() * 220;
+      if (frame % 96 === 0) {
+        const gap = 136;
+        const topH = 70 + Math.random() * 230;
         pipes.push({ x: canvas.width + 20, top: topH, bottom: topH + gap, passed: false });
       }
 
-      // Arka plan (Mat Base Koyu Mavi)
-      ctx.fillStyle = "#101930";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      drawBackground();
 
-      // Borular
-      ctx.fillStyle = "#0052FF";
+      // Pipes
       for (let i = pipes.length - 1; i >= 0; i--) {
         const p = pipes[i];
         p.x -= 2.4;
-        ctx.fillRect(p.x, 0, 52, p.top);
-        ctx.fillRect(p.x, p.bottom, 52, canvas.height - p.bottom);
+        drawPipe(p.x, 0, 56, p.top, true);
+        drawPipe(p.x, p.bottom, 56, canvas.height - p.bottom, false);
 
-        if (!p.passed && p.x + 52 < bird.x) {
+        if (!p.passed && p.x + 56 < bird.x) {
           p.passed = true;
           score++;
         }
 
-        // Çarpışma
-        if (bird.x + bird.r > p.x && bird.x - bird.r < p.x + 52) {
+        if (bird.x + bird.r > p.x && bird.x - bird.r < p.x + 56) {
           if (bird.y - bird.r < p.top || bird.y + bird.r > p.bottom) {
             return endGame();
           }
         }
-        if (p.x + 52 < 0) pipes.splice(i, 1);
+        if (p.x + 60 < 0) pipes.splice(i, 1);
       }
 
       if (bird.y + bird.r > canvas.height || bird.y - bird.r < 0) return endGame();
 
-      // Uçuş İzi
+      // Particles / Trails
       for (let i = particles.length - 1; i >= 0; i--) {
         const pt = particles[i];
-        pt.x -= 2.5;
+        pt.x += pt.vx;
+        pt.y += pt.vy;
         pt.life--;
-        ctx.fillStyle = pt.type === 402 ? "rgba(245, 158, 11, 0.8)" : "rgba(255, 255, 255, 0.5)";
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, pt.type === 402 ? 4 : 3, 0, Math.PI * 2);
-        ctx.fill();
+        const alpha = pt.life / 22;
+        if (pt.type === 402) {
+          ctx.fillStyle = `rgba(251, 191, 36, ${alpha})`;
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, 3.5, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillStyle = `rgba(125, 211, 252, ${alpha * 0.7})`;
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, 2.5, 0, Math.PI * 2); ctx.fill();
+        }
         if (pt.life <= 0) particles.splice(i, 1);
       }
 
-      // Kombin Aurası
-      if (hasComboAura()) {
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.7)";
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(bird.x, bird.y, bird.r + 7 + Math.sin(frame * 0.2) * 2, 0, Math.PI * 2);
-        ctx.stroke();
-      }
+      // Draw Bird
+      const angle = Math.max(-0.45, Math.min(0.75, bird.vy * 0.08));
+      drawBirdCharacter(ctx, bird.x, bird.y, angle, frame, 1);
 
-      // Kuş Gövdesi
-      const activeBird = CATALOG.find(b => b.id === equipped.Bird) || CATALOG[0];
-      ctx.fillStyle = activeBird.color || "#3B82F6";
-      ctx.beginPath();
-      ctx.arc(bird.x, bird.y, bird.r, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Base Logosu (Göğüste)
-      ctx.fillStyle = "#FFFFFF";
-      ctx.beginPath();
-      ctx.arc(bird.x - 2, bird.y + 3, 5, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Göz & Gaga
-      ctx.fillStyle = "#0B1020";
-      ctx.beginPath();
-      ctx.arc(bird.x + 6, bird.y - 4, 3, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#F59E0B";
-      ctx.beginPath();
-      ctx.moveTo(bird.x + 14, bird.y - 2);
-      ctx.lineTo(bird.x + 24, bird.y + 2);
-      ctx.lineTo(bird.x + 14, bird.y + 6);
-      ctx.fill();
-
-      // Aksesuarlar (Gözlük & Şapka)
-      if (equipped.Glasses) {
-        ctx.fillStyle = equipped.Glasses === 103 ? "#EF4444" : "#0F172A";
-        ctx.fillRect(bird.x + 2, bird.y - 8, 12, 6);
-      }
-      if (equipped.Hat) {
-        ctx.fillStyle = equipped.Hat === 203 ? "#F59E0B" : "#0052FF";
-        ctx.fillRect(bird.x - 10, bird.y - 22, 20, 8);
-      }
-
-      // Skor
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "800 32px sans-serif";
+      // Neon Score
+      ctx.save();
+      ctx.font = "900 40px -apple-system, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(score, canvas.width / 2, 54);
+      ctx.shadowColor = "#38BDF8";
+      ctx.shadowBlur = 16;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText(score, canvas.width / 2, 58);
+      ctx.restore();
 
       requestAnimationFrame(loop);
     }
@@ -888,24 +1425,29 @@
     function endGame() {
       running = false;
       saveBestScore(score);
-      document.getElementById("finalScoreText").textContent = `Skorun: ${score} | Haftalık En İyi: ${getBestScore()}`;
+      document.getElementById("finalScoreText").textContent = `Score: ${score}  •  Weekly Best: ${getBestScore()}`;
       document.getElementById("gameOverOverlay").classList.remove("hidden");
     }
 
     function shareOnX() {
       const birdName = (CATALOG.find(b => b.id === equipped.Bird) || CATALOG[0]).name;
-      const text = encodeURIComponent(`FlappyBase'de ${birdName} ile ${score} skor yaptım! 🐦🔵 Base üzerinde eşit rekabetli arcade. Sen kaç yapabilirsin? #Base #FlappyBase`);
+      const text = encodeURIComponent(`Just scored ${score} in FlappyBase with ${birdName}! 🐦🔵 Fair-play on-chain arcade on Base. Can you beat me? #Base #FlappyBase`);
       window.open(`https://twitter.com/intent/tweet?text=${text}`, "_blank");
     }
 
     function shareOnFarcaster() {
       const birdName = (CATALOG.find(b => b.id === equipped.Bird) || CATALOG[0]).name;
-      const text = encodeURIComponent(`FlappyBase'de ${birdName} ile ${score} skor yaptım! 🐦🔵 Base on-chain arcade!`);
+      const text = encodeURIComponent(`Just scored ${score} in FlappyBase with ${birdName}! 🐦🔵 On-chain arcade on Base.`);
       window.open(`https://warpcast.com/~/compose?text=${text}`, "_blank");
     }
 
+    // Idle preview before first play
+    resetGame();
+    drawBackground();
+    drawBirdCharacter(ctx, 180, 260, -0.05, 8, 1.25);
+
     updateStatsUI();
-    updateAuraBanner();
+    updateEquippedUI();
     renderShop();
   </script>
 </body>
