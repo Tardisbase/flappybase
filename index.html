@@ -51,6 +51,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 6px 4px;
+      gap: 8px;
     }
     .brand {
       display: flex;
@@ -88,14 +89,32 @@
       z-index: 2;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-btn {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #2A3F6E;
+      color: #E2E8F0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
     .wallet-btn {
       background: linear-gradient(135deg, #0052FF, #2563EB);
       color: #fff;
       border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 999px;
-      padding: 7px 13px;
+      padding: 7px 12px;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -106,6 +125,10 @@
       background: rgba(15, 23, 42, 0.9);
       border-color: #2A3F6E;
       box-shadow: none;
+    }
+    .wallet-btn.owner {
+      border-color: var(--legendary);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.3);
     }
     .net-dot {
       width: 7px;
@@ -503,7 +526,10 @@
         <div class="base-logo"></div>
         <span>FLAPPYBASE</span>
       </div>
-      <button id="walletBtn" class="wallet-btn" onclick="connectWallet()">Connect Wallet</button>
+      <div class="header-actions">
+        <button id="soundBtn" class="icon-btn" onclick="toggleSound()" title="Toggle Sound">🔊</button>
+        <button id="walletBtn" class="wallet-btn" onclick="connectWallet()">Connect Wallet</button>
+      </div>
     </div>
 
     <div class="stats-strip">
@@ -627,6 +653,7 @@
 
   <script>
     const CONTRACT_ADDRESS = "0x96b06Eeb1daC86EC501D5999c8B902c209e2b368";
+    const OWNER_ADDRESS = "0xa3D123Eb3bdAB22C9d0C5dc009B81692969c3423".toLowerCase();
     const BASE_CHAIN_ID_HEX = "0x2105"; // 8453
     const ABI = [
       "function ownedItems(address, uint256) view returns (bool)",
@@ -670,10 +697,42 @@
     ];
 
     let provider, signer, contract, userAddress = null;
+    let isOwner = false;
     let owned = new Set([1]);
     let shards = 0;
     let shopFilter = "all";
+    let soundEnabled = true;
+    let audioCtx = null;
     let equipped = JSON.parse(localStorage.getItem("fb_equipped") || '{"Bird":1,"Glasses":null,"Hat":null,"Outfit":null,"Trail":null}');
+
+    // Lightweight Synth Arcade Audio (zero external files)
+    function playTone(freq, type, duration, vol = 0.08, slideTo = null) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + duration);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch {}
+    }
+    function sfxFlap() { playTone(320, "sine", 0.09, 0.07, 520); }
+    function sfxScore() { playTone(660, "triangle", 0.12, 0.08, 990); }
+    function sfxCrash() { playTone(180, "sawtooth", 0.24, 0.09, 55); }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundBtn").textContent = soundEnabled ? "🔊" : "🔇";
+      showToast(soundEnabled ? "Sound ON" : "Sound OFF");
+    }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -717,20 +776,41 @@
         }
         signer = await provider.getSigner();
         userAddress = await signer.getAddress();
+        isOwner = userAddress.toLowerCase() === OWNER_ADDRESS;
         contract = new ethers.Contract(CONTRACT_ADDRESS, ABI, signer);
 
         const btn = document.getElementById("walletBtn");
-        btn.innerHTML = `${userAddress.slice(0, 6)}...${userAddress.slice(-4)} <span style="color:#60A5FA;">Base</span> <span class="net-dot"></span>`;
         btn.classList.add("connected");
+        if (isOwner) {
+          btn.classList.add("owner");
+          btn.innerHTML = `👑 OWNER <span class="net-dot"></span>`;
+        } else {
+          btn.innerHTML = `${userAddress.slice(0, 6)}...${userAddress.slice(-4)} <span style="color:#60A5FA;">Base</span> <span class="net-dot"></span>`;
+        }
 
         await syncOnChainData();
-        showToast("Connected to Base Mainnet!");
+        updateStatsUI();
+        showToast(isOwner ? "👑 Owner Mode Active: Unlimited plays & all items unlocked!" : "Connected to Base Mainnet!");
       } catch (err) {
         showToast("Wallet connection cancelled.");
       }
     }
 
     async function syncOnChainData() {
+      if (isOwner) {
+        owned = new Set(CATALOG.map(i => i.id));
+        if (contract && userAddress) {
+          try {
+            const s = await contract.shardBalance(userAddress);
+            shards = Number(s);
+            document.getElementById("shardVal").textContent = shards;
+          } catch {}
+        }
+        renderShop();
+        renderWardrobe();
+        updateEquippedUI();
+        return;
+      }
       if (!contract || !userAddress) return;
       try {
         const s = await contract.shardBalance(userAddress);
@@ -816,7 +896,7 @@
         const isOwned = owned.has(item.id);
         let actionBtn = "";
         if (isOwned) {
-          actionBtn = `<button class="btn-sm btn-owned" disabled>OWNED ✓</button>`;
+          actionBtn = `<button class="btn-sm btn-owned" disabled>${isOwner ? 'OWNER ACCESS ✓' : 'OWNED ✓'}</button>`;
         } else if (!item.direct) {
           actionBtn = shards >= 100
             ? `<button class="btn-sm btn-shard" onclick="claimWithShards(${item.id})">CLAIM (100 SHARDS)</button>`
@@ -920,11 +1000,13 @@
     // Daily Plays & Weekly Score
     function getTodayKey() { return new Date().toISOString().slice(0, 10); }
     function getDailyPlaysLeft() {
+      if (isOwner) return 999;
       const data = JSON.parse(localStorage.getItem("fb_daily") || "{}");
       if (data.date !== getTodayKey()) return 3;
       return Math.max(0, 3 - (data.used || 0));
     }
     function consumeDailyPlay() {
+      if (isOwner) return;
       const left = getDailyPlaysLeft();
       const used = 3 - left + 1;
       localStorage.setItem("fb_daily", JSON.stringify({ date: getTodayKey(), used }));
@@ -936,13 +1018,15 @@
       updateStatsUI();
     }
     function updateStatsUI() {
-      document.getElementById("dailyPlaysVal").textContent = `${getDailyPlaysLeft()} / 3`;
+      document.getElementById("dailyPlaysVal").textContent = isOwner ? "∞" : `${getDailyPlaysLeft()} / 3`;
       document.getElementById("bestScoreVal").textContent = getBestScore();
     }
 
     function renderLeaderboard() {
       const myScore = getBestScore();
-      const myName = userAddress ? (userAddress.slice(0, 6) + "..." + userAddress.slice(-4)) : "You (Guest)";
+      const myName = userAddress
+        ? (isOwner ? "👑 Owner (" + userAddress.slice(0, 6) + "...)" : userAddress.slice(0, 6) + "..." + userAddress.slice(-4))
+        : "You (Guest)";
       const mock = [
         { name: "0x81a2...9f01", score: 42 },
         { name: "0x4c90...2b18", score: 31 },
@@ -957,14 +1041,13 @@
         </div>`).join("");
     }
 
-    // --- ENHANCED BIRD RENDERER (Full Body + Wing + Tail + Accessories) ---
+    // --- ENHANCED BIRD RENDERER ---
     function drawBirdCharacter(c, x, y, angle, wingPhase, scale = 1) {
       const activeBird = CATALOG.find(b => b.id === equipped.Bird) || CATALOG[0];
       c.save();
       c.translate(x, y);
       c.scale(scale, scale);
 
-      // Set Aura (swirling neon ring)
       if (hasComboAura()) {
         const pulse = Math.sin(wingPhase * 0.12) * 3;
         const grad = c.createRadialGradient(0, 0, 14, 0, 0, 32 + pulse);
@@ -999,7 +1082,7 @@
       c.fill();
       c.stroke();
 
-      // Little feet
+      // Feet
       c.strokeStyle = "#F59E0B";
       c.lineWidth = 2.5;
       c.beginPath();
@@ -1007,7 +1090,7 @@
       c.moveTo(4, 14);  c.lineTo(3, 20);
       c.stroke();
 
-      // Main oval body (full torso + head silhouette)
+      // Main Body
       c.fillStyle = activeBird.color || "#38BDF8";
       c.strokeStyle = "#0F172A";
       c.lineWidth = 2.2;
@@ -1016,13 +1099,13 @@
       c.fill();
       c.stroke();
 
-      // Belly patch
+      // Belly
       c.fillStyle = activeBird.belly || "#E0F2FE";
       c.beginPath();
       c.ellipse(3, 6, 12, 8, -0.1, 0, Math.PI * 2);
       c.fill();
 
-      // Head tuft
+      // Head Tuft
       c.fillStyle = activeBird.color || "#38BDF8";
       c.beginPath();
       c.moveTo(-2, -13);
@@ -1030,7 +1113,7 @@
       c.fill();
       c.stroke();
 
-      // Outfit: Scarf (301) or Bowtie (302)
+      // Outfit
       if (equipped.Outfit === 301) {
         c.fillStyle = "#EF4444";
         c.strokeStyle = "#7F1D1D";
@@ -1038,7 +1121,6 @@
         c.beginPath();
         c.roundRect(-10, 4, 22, 6, 3);
         c.fill(); c.stroke();
-        // Flowing scarf tail
         c.beginPath();
         c.moveTo(-10, 6);
         c.lineTo(-22, 12 + Math.sin(wingPhase * 0.3) * 2);
@@ -1056,7 +1138,7 @@
         c.beginPath(); c.arc(6, 7.5, 2.2, 0, Math.PI * 2); c.fill();
       }
 
-      // Animated Flapping Wing
+      // Wing
       const wingFlap = Math.sin(wingPhase * 0.38) * 0.55;
       c.save();
       c.translate(-4, 2);
@@ -1070,7 +1152,7 @@
       c.stroke();
       c.restore();
 
-      // Eye (white sclera + pupil + shine)
+      // Eye
       c.fillStyle = "#FFFFFF";
       c.strokeStyle = "#0F172A";
       c.lineWidth = 1.8;
@@ -1089,7 +1171,7 @@
       c.arc(10.3, -5, 1, 0, Math.PI * 2);
       c.fill();
 
-      // Beak (upper + lower)
+      // Beak
       c.fillStyle = "#F59E0B";
       c.strokeStyle = "#0F172A";
       c.lineWidth = 1.8;
@@ -1130,7 +1212,7 @@
       }
 
       // Hats
-      if (equipped.Hat === 201) { // Base Cap
+      if (equipped.Hat === 201) {
         c.fillStyle = "#0052FF";
         c.strokeStyle = "#0F172A";
         c.lineWidth = 1.6;
@@ -1138,7 +1220,7 @@
         c.arc(2, -12, 10, Math.PI, 0);
         c.fill(); c.stroke();
         c.fillRect(2, -13, 15, 3.5);
-      } else if (equipped.Hat === 202) { // Captain Hat
+      } else if (equipped.Hat === 202) {
         c.fillStyle = "#F8FAFC";
         c.strokeStyle = "#0F172A";
         c.lineWidth = 1.6;
@@ -1147,7 +1229,7 @@
         c.fill(); c.stroke();
         c.fillStyle = "#0F172A";
         c.fillRect(-7, -13, 21, 3.5);
-      } else if (equipped.Hat === 203) { // Mini Crown
+      } else if (equipped.Hat === 203) {
         c.fillStyle = "#FBBF24";
         c.strokeStyle = "#92400E";
         c.lineWidth = 1.5;
@@ -1161,7 +1243,7 @@
         c.lineTo(8, -13);
         c.closePath();
         c.fill(); c.stroke();
-      } else if (equipped.Hat === 204) { // Astro Helmet
+      } else if (equipped.Hat === 204) {
         c.strokeStyle = "rgba(224, 242, 254, 0.85)";
         c.fillStyle = "rgba(56, 189, 248, 0.16)";
         c.lineWidth = 2.2;
@@ -1206,7 +1288,6 @@
     ];
 
     function drawBackground() {
-      // Night Sky Gradient
       const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
       sky.addColorStop(0, "#090F29");
       sky.addColorStop(0.5, "#1E1B4B");
@@ -1215,7 +1296,6 @@
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Stars
       stars.forEach(st => {
         const alpha = 0.35 + 0.55 * Math.abs(Math.sin(frame * 0.03 + st.tw));
         ctx.fillStyle = `rgba(224, 242, 254, ${alpha})`;
@@ -1224,7 +1304,6 @@
         ctx.fill();
       });
 
-      // Floating Neon Base Cubes
       ctx.strokeStyle = "rgba(125, 211, 252, 0.35)";
       ctx.lineWidth = 1.2;
       cubes.forEach((cb, idx) => {
@@ -1234,7 +1313,6 @@
         ctx.strokeRect(cx + 4, cy - 4, cb.s, cb.s);
       });
 
-      // Soft Clouds
       ctx.fillStyle = "rgba(99, 102, 241, 0.22)";
       const cOff = (frame * 0.3) % (canvas.width + 140);
       ctx.beginPath();
@@ -1243,7 +1321,6 @@
       ctx.arc(canvas.width + 112 - cOff, 132, 22, 0, Math.PI * 2);
       ctx.fill();
 
-      // Parallax City Skyline
       const scroll = (frame * 0.55) % 396;
       for (let rep = 0; rep < 2; rep++) {
         buildings.forEach((b, i) => {
@@ -1255,7 +1332,6 @@
           ctx.lineWidth = 1;
           ctx.strokeRect(bx, by, b.w, b.h);
 
-          // Glowing City Windows
           for (let wy = by + 12; wy < canvas.height - 20; wy += 16) {
             for (let wx = bx + 8; wx < bx + b.w - 10; wx += 12) {
               if ((wx + wy + i) % 3 === 0) {
@@ -1269,7 +1345,6 @@
     }
 
     function drawPipe(x, y, w, h, isTop) {
-      // Metallic Blue Gradient
       const pg = ctx.createLinearGradient(x, 0, x + w, 0);
       pg.addColorStop(0, "#1D4ED8");
       pg.addColorStop(0.28, "#38BDF8");
@@ -1282,14 +1357,12 @@
       ctx.lineWidth = 2;
       ctx.strokeRect(x, y, w, h);
 
-      // Pipe Cap / Rim
       const capH = 18;
       const capY = isTop ? y + h - capH : y;
       ctx.fillStyle = pg;
       ctx.fillRect(x - 4, capY, w + 8, capH);
       ctx.strokeRect(x - 4, capY, w + 8, capH);
 
-      // Soft Energy Beam from Pipe Opening
       const beamH = 26;
       const beamY = isTop ? y + h : y - beamH;
       const bg = ctx.createLinearGradient(0, isTop ? beamY : beamY + beamH, 0, isTop ? beamY + beamH : beamY);
@@ -1298,7 +1371,6 @@
       ctx.fillStyle = bg;
       ctx.fillRect(x + 2, beamY, w - 4, beamH);
 
-      // Base Emblem on Pipe Body
       if (h > 85) {
         const cy = isTop ? y + h - 52 : y + 52;
         const cx = x + w / 2;
@@ -1329,6 +1401,7 @@
       running = true;
       document.getElementById("startOverlay").classList.add("hidden");
       document.getElementById("gameOverOverlay").classList.add("hidden");
+      sfxFlap();
       requestAnimationFrame(loop);
     }
 
@@ -1336,6 +1409,7 @@
       if (e) e.preventDefault();
       if (!running) return;
       bird.vy = -6.5;
+      sfxFlap();
       for (let i = 0; i < (equipped.Trail ? 4 : 2); i++) {
         particles.push({
           x: bird.x - 16,
@@ -1366,7 +1440,6 @@
 
       drawBackground();
 
-      // Pipes
       for (let i = pipes.length - 1; i >= 0; i--) {
         const p = pipes[i];
         p.x -= 2.4;
@@ -1376,6 +1449,7 @@
         if (!p.passed && p.x + 56 < bird.x) {
           p.passed = true;
           score++;
+          sfxScore();
         }
 
         if (bird.x + bird.r > p.x && bird.x - bird.r < p.x + 56) {
@@ -1388,7 +1462,6 @@
 
       if (bird.y + bird.r > canvas.height || bird.y - bird.r < 0) return endGame();
 
-      // Particles / Trails
       for (let i = particles.length - 1; i >= 0; i--) {
         const pt = particles[i];
         pt.x += pt.vx;
@@ -1405,11 +1478,9 @@
         if (pt.life <= 0) particles.splice(i, 1);
       }
 
-      // Draw Bird
       const angle = Math.max(-0.45, Math.min(0.75, bird.vy * 0.08));
       drawBirdCharacter(ctx, bird.x, bird.y, angle, frame, 1);
 
-      // Neon Score
       ctx.save();
       ctx.font = "900 40px -apple-system, sans-serif";
       ctx.textAlign = "center";
@@ -1424,6 +1495,7 @@
 
     function endGame() {
       running = false;
+      sfxCrash();
       saveBestScore(score);
       document.getElementById("finalScoreText").textContent = `Score: ${score}  •  Weekly Best: ${getBestScore()}`;
       document.getElementById("gameOverOverlay").classList.remove("hidden");
@@ -1441,7 +1513,6 @@
       window.open(`https://warpcast.com/~/compose?text=${text}`, "_blank");
     }
 
-    // Idle preview before first play
     resetGame();
     drawBackground();
     drawBirdCharacter(ctx, 180, 260, -0.05, 8, 1.25);
