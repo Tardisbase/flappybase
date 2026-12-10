@@ -555,7 +555,7 @@
 
         <div id="startOverlay" class="overlay">
           <h2>FLAPPYBASE</h2>
-          <p>Collect 💎 (+20) and rare Golden 💎 (+50) between pipes! Higher rarity birds multiply your rewards. Save Diamonds for skins or future Airdrops!</p>
+          <p>Collect 💎 (+1) and rare Golden 💎 (+5) between pipes! Higher rarity birds multiply your rewards. Save Diamonds for skins or future Airdrops!</p>
           <button class="btn-primary" onclick="startGame()">PLAY NOW</button>
         </div>
 
@@ -676,7 +676,7 @@
       "function submitScore(uint256 _score) payable"
     ];
 
-    // --- 10-BIRD CATALOG + ACCESSORIES (OPTION A: 20 BASE / 50 GOLD DIAMONDS, UP TO 200K) ---
+    // --- 10-BIRD CATALOG + ACCESSORIES (FIXED PRICES) ---
     const CATALOG = [
       { id: 1, name: "Base Classic Bird", category: "Bird", rarity: "Common", mult: 1.0, priceEth: "0", priceDiamonds: 0, onContract: true, img: "bird.png", icon: "🐦" },
       { id: 2, name: "Mint Breeze Bird", category: "Bird", rarity: "Common", mult: 1.2, priceEth: "0.0004", priceDiamonds: 1500, onContract: true, img: "bird_mint.png", icon: "🦜" },
@@ -726,7 +726,7 @@
     let onChainPlays = 0;
     let onChainBest = 0;
     let canClaimDaily = true;
-    let diamonds = Number(localStorage.getItem("fb_diamonds") || 0);
+    let diamonds = round1(Number(localStorage.getItem("fb_diamonds") || 0));
     let localOwned = new Set(JSON.parse(localStorage.getItem("fb_local_owned") || "[1]"));
     let owned = new Set([...localOwned]);
     let shards = 0;
@@ -735,13 +735,19 @@
     let audioCtx = null;
     let equipped = JSON.parse(localStorage.getItem("fb_equipped") || '{"Bird":1,"Glasses":null,"Hat":null,"Outfit":null,"Trail":null}');
 
+    function round1(n) {
+      return Math.round(n * 10) / 10;
+    }
+
     function formatNum(n) {
-      if (n >= 1000000) return (n / 1000000).toFixed(1) + "M";
-      if (n >= 10000) return (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + "k";
-      return n.toLocaleString();
+      const clean = round1(n);
+      if (clean >= 1000000) return (clean / 1000000).toFixed(1) + "M";
+      if (clean >= 10000) return (clean / 1000).toFixed(clean % 1000 === 0 ? 0 : 1) + "k";
+      return Number.isInteger(clean) ? clean.toLocaleString() : clean.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     }
 
     function saveDiamonds() {
+      diamonds = round1(diamonds);
       localStorage.setItem("fb_diamonds", String(diamonds));
       document.getElementById("diamondVal").textContent = formatNum(diamonds);
     }
@@ -969,7 +975,7 @@
         showToast(`Need ${item.priceDiamonds.toLocaleString()} 💎 to unlock ${item.name}!`);
         return;
       }
-      diamonds -= item.priceDiamonds;
+      diamonds = round1(diamonds - item.priceDiamonds);
       saveDiamonds();
       localOwned.add(itemId);
       owned.add(itemId);
@@ -997,8 +1003,8 @@
               const found = CATALOG.find(i => i.id === rolledId);
               const name = found ? found.name : ("Item #" + rolledId);
               if (isDup) {
-                const bonusDia = earned * 40;
-                diamonds += bonusDia;
+                const bonusDia = earned * 10;
+                diamonds = round1(diamonds + bonusDia);
                 saveDiamonds();
                 msg = `Duplicate: ${name} (+${earned} Shards & +${bonusDia} 💎!)`;
               } else {
@@ -1256,7 +1262,7 @@
       drawBirdCharacter(pctx, 60, 62, 0, 10, 1.35);
     }
 
-    // --- GAME ENGINE (120Hz FIXED + BLUE 20 / GOLD 50 DIAMONDS + FEVER 2x) ---
+    // --- GAME ENGINE (120Hz FIXED + BLUE 1 / GOLD 5 DIAMONDS + EXACT DECIMALS + FEVER 2x) ---
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
     let bird, pipes, particles, popups, score, runDiamonds, diamondStreak, running = false, frame = 0;
@@ -1354,8 +1360,8 @@
     }
 
     function makeDiamond(offsetX, y) {
-      const isGold = Math.random() < 0.16; // %16 şansla Altın Elmas (+50 baz)
-      return { offsetX, y, collected: false, isGold, baseVal: isGold ? 50 : 20 };
+      const isGold = Math.random() < 0.16; // %16 şansla Altın Elmas (+5 baz), normal (+1 baz)
+      return { offsetX, y, collected: false, isGold, baseVal: isGold ? 5 : 1 };
     }
 
     function spawnPipe() {
@@ -1483,9 +1489,9 @@
           if (dist < 27) {
             d.collected = true;
             const totalMult = birdMult * (isFever ? 2 : 1);
-            const gained = Math.max(1, Math.round(d.baseVal * totalMult));
-            runDiamonds += gained;
-            diamonds += gained;
+            const gained = round1(d.baseVal * totalMult);
+            runDiamonds = round1(runDiamonds + gained);
+            diamonds = round1(diamonds + gained);
             saveDiamonds();
 
             if (d.isGold) sfxGoldDiamond();
@@ -1564,19 +1570,19 @@
       running = false;
       sfxCrash();
       saveBestScore(score);
-      document.getElementById("finalScoreText").textContent = `Score: ${score}  •  Earned: +${runDiamonds.toLocaleString()} 💎`;
+      document.getElementById("finalScoreText").textContent = `Score: ${score}  •  Earned: +${formatNum(runDiamonds)} 💎`;
       document.getElementById("gameOverOverlay").classList.remove("hidden");
     }
 
     function shareOnX() {
       const birdName = getActiveBird().name;
-      const text = encodeURIComponent(`Just scored ${score} and collected +${runDiamonds} 💎 in FlappyBase with ${birdName}! 🐦🔵 On-chain arcade on Base. #Base #FlappyBase`);
+      const text = encodeURIComponent(`Just scored ${score} and collected +${formatNum(runDiamonds)} 💎 in FlappyBase with ${birdName}! 🐦🔵 On-chain arcade on Base. #Base #FlappyBase`);
       window.open(`https://twitter.com/intent/tweet?text=${text}`, "_blank");
     }
 
     function shareOnFarcaster() {
       const birdName = getActiveBird().name;
-      const text = encodeURIComponent(`Just scored ${score} and collected +${runDiamonds} 💎 in FlappyBase with ${birdName}! 🐦🔵 On-chain arcade on Base.`);
+      const text = encodeURIComponent(`Just scored ${score} and collected +${formatNum(runDiamonds)} 💎 in FlappyBase with ${birdName}! 🐦🔵 On-chain arcade on Base.`);
       window.open(`https://warpcast.com/~/compose?text=${text}`, "_blank");
     }
 
