@@ -20,6 +20,7 @@
       --epic: #C084FC;
       --legendary: #FBBF24;
       --success: #22C55E;
+      --diamond: #38BDF8;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -125,20 +126,21 @@
       background: linear-gradient(180deg, rgba(18, 27, 53, 0.95), rgba(11, 17, 35, 0.98));
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 8px 10px;
+      padding: 8px 9px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
     .stat-card.glow {
       border-color: rgba(56, 189, 248, 0.65);
       box-shadow: 0 0 14px rgba(0, 82, 255, 0.28), inset 0 0 10px rgba(56, 189, 248, 0.1);
     }
-    .stat-icon { font-size: 18px; line-height: 1; }
-    .stat-meta { display: flex; flex-direction: column; }
-    .stat-label { font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase; }
-    .stat-val { font-size: 15px; font-weight: 900; color: #fff; line-height: 1.2; }
+    .stat-icon { font-size: 17px; line-height: 1; }
+    .stat-meta { display: flex; flex-direction: column; min-width: 0; }
+    .stat-label { font-size: 8.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.4px; text-transform: uppercase; }
+    .stat-val { font-size: 14px; font-weight: 900; color: #fff; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .stat-val.gold { color: var(--legendary); }
+    .stat-val.cyan { color: var(--diamond); }
 
     .tx-bar {
       display: grid;
@@ -150,14 +152,14 @@
       border: 1px solid rgba(56, 189, 248, 0.55);
       color: #E0F2FE;
       border-radius: 12px;
-      padding: 9px 10px;
-      font-size: 11px;
+      padding: 9px 8px;
+      font-size: 10.5px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
     }
     .tx-btn.gold {
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.14));
@@ -181,6 +183,33 @@
     }
     canvas#gameCanvas { width: 100%; height: 100%; display: block; touch-action: manipulation; }
 
+    .hud-top-row {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .hud-chip {
+      background: rgba(11, 18, 40, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #BAE6FD;
+      backdrop-filter: blur(6px);
+    }
+    .hud-chip.fever {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.92), rgba(239, 68, 68, 0.92));
+      border-color: #FEF08A;
+      color: #fff;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.8);
+    }
+
     .hud-pill {
       position: absolute;
       top: 72px;
@@ -190,7 +219,7 @@
       border: 1px solid rgba(56, 189, 248, 0.6);
       border-radius: 999px;
       padding: 4px 14px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       color: #BAE6FD;
       white-space: nowrap;
@@ -202,7 +231,7 @@
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(6, 9, 25, 0.72);
+      background: rgba(6, 9, 25, 0.74);
       backdrop-filter: blur(4px);
       display: flex;
       flex-direction: column;
@@ -259,9 +288,9 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 14px;
       padding: 10px 12px;
-      font-size: 12px;
+      font-size: 11.5px;
       color: #E0F2FE;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .wardrobe-hero {
@@ -282,7 +311,18 @@
       flex-shrink: 0;
     }
     .hero-info h3 { margin: 0 0 4px 0; font-size: 15px; font-weight: 800; }
-    .hero-info p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .hero-info p { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+    .mult-tag {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #7DD3FC;
+      font-size: 10px;
+      font-weight: 800;
+    }
 
     .filter-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
     .chip {
@@ -300,48 +340,76 @@
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .card {
-      background: linear-gradient(180deg, rgba(22, 32, 56, 0.9), rgba(12, 18, 34, 0.96));
+      background: linear-gradient(180deg, rgba(22, 32, 56, 0.92), rgba(12, 18, 34, 0.98));
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 11px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
-    .card-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; }
-    .badge { padding: 3px 7px; border-radius: 999px; font-weight: 800; font-size: 9px; text-transform: uppercase; background: rgba(15, 23, 42, 0.8); }
+    .card.card-Common { border-color: rgba(148, 163, 184, 0.35); background: linear-gradient(160deg, rgba(30, 41, 59, 0.72), rgba(11, 17, 35, 0.98)); }
+    .card.card-Rare { border-color: rgba(56, 189, 248, 0.45); background: linear-gradient(160deg, rgba(14, 116, 144, 0.25), rgba(11, 17, 35, 0.98)); }
+    .card.card-Epic { border-color: rgba(192, 132, 252, 0.5); background: linear-gradient(160deg, rgba(107, 33, 168, 0.28), rgba(11, 17, 35, 0.98)); }
+    .card.card-Legendary { border-color: rgba(251, 191, 36, 0.55); background: linear-gradient(160deg, rgba(180, 83, 9, 0.26), rgba(11, 17, 35, 0.98)); box-shadow: 0 0 14px rgba(251, 191, 36, 0.12); }
+
+    .card-top { display: flex; justify-content: space-between; align-items: center; font-size: 9.5px; }
+    .badge { padding: 2px 7px; border-radius: 999px; font-weight: 800; font-size: 8.5px; text-transform: uppercase; background: rgba(15, 23, 42, 0.85); }
     .r-Common { color: var(--common); border: 1px solid var(--common); }
     .r-Rare { color: var(--rare); border: 1px solid var(--rare); }
     .r-Epic { color: var(--epic); border: 1px solid var(--epic); }
     .r-Legendary { color: var(--legendary); border: 1px solid var(--legendary); }
 
     .item-preview {
-      height: 58px;
+      height: 76px;
       border-radius: 12px;
-      background: radial-gradient(circle, rgba(37, 51, 86, 0.65), rgba(11, 16, 32, 0.8));
+      background: radial-gradient(circle, rgba(37, 51, 86, 0.55), rgba(8, 12, 26, 0.82));
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 28px;
+      position: relative;
+      overflow: hidden;
     }
-    .item-name { font-weight: 800; font-size: 13px; color: #F1F5F9; }
+    .item-preview img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+    }
+    .mult-pill {
+      position: absolute;
+      bottom: 4px;
+      right: 5px;
+      background: rgba(6, 9, 25, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #7DD3FC;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+    .item-name { font-weight: 800; font-size: 12.5px; color: #F1F5F9; line-height: 1.2; }
 
+    .buy-dual { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: auto; }
     .btn-sm {
-      padding: 9px 10px;
-      border-radius: 10px;
+      padding: 8px 6px;
+      border-radius: 9px;
       border: none;
       font-weight: 800;
-      font-size: 11px;
+      font-size: 10px;
       text-transform: uppercase;
       cursor: pointer;
       width: 100%;
+      white-space: nowrap;
     }
     .btn-buy { background: linear-gradient(135deg, #0052FF, #2563EB); color: #fff; }
-    .btn-owned { background: rgba(34, 197, 94, 0.14); color: var(--success); border: 1px solid rgba(34, 197, 94, 0.4); }
+    .btn-diamond { background: linear-gradient(135deg, #0284C7, #38BDF8); color: #041326; }
+    .btn-diamond.cant { background: rgba(15, 23, 42, 0.85); color: #64748B; border: 1px solid #1E293B; }
+    .btn-owned { background: rgba(34, 197, 94, 0.14); color: var(--success); border: 1px solid rgba(34, 197, 94, 0.45); }
     .btn-equip { background: var(--surface-2); color: #E2E8F0; border: 1px solid var(--border); }
     .btn-equipped { background: rgba(34, 197, 94, 0.2); color: #4ADE80; border: 1px solid #22C55E; }
     .btn-shard { background: linear-gradient(135deg, #D97706, #F59E0B); color: #0B1020; }
-    .btn-locked { background: rgba(15, 23, 42, 0.7); color: #64748B; border: 1px solid #1E293B; }
 
     .box-card {
       background: linear-gradient(135deg, rgba(22, 32, 56, 0.95), rgba(15, 23, 42, 0.98));
@@ -463,8 +531,8 @@
       <div class="stat-card">
         <div class="stat-icon">💎</div>
         <div class="stat-meta">
-          <div class="stat-label">Shards</div>
-          <div class="stat-val gold" id="shardVal">0</div>
+          <div class="stat-label">Diamonds</div>
+          <div class="stat-val cyan" id="diamondVal">0</div>
         </div>
       </div>
     </div>
@@ -479,11 +547,15 @@
     <div id="panel-play" class="panel active">
       <div class="canvas-wrap">
         <canvas id="gameCanvas" width="360" height="560"></canvas>
+        <div class="hud-top-row">
+          <div id="multHud" class="hud-chip">💎 1.0x</div>
+          <div id="feverHud" class="hud-chip" style="display:none;">🔥 FEVER 2x</div>
+        </div>
         <div id="auraPill" class="hud-pill inactive">✨ SET AURA: INACTIVE</div>
 
         <div id="startOverlay" class="overlay">
           <h2>FLAPPYBASE</h2>
-          <p>Connect your Base wallet, claim daily plays on-chain, and dodge the Base energy pipes!</p>
+          <p>Collect 💎 (+20) and rare Golden 💎 (+50) between pipes! Higher rarity birds multiply your rewards. Save Diamonds for skins or future Airdrops!</p>
           <button class="btn-primary" onclick="startGame()">PLAY NOW</button>
         </div>
 
@@ -502,9 +574,12 @@
 
     <!-- SHOP -->
     <div id="panel-shop" class="panel">
+      <div class="section-banner">
+        💎 <b>Dual Economy:</b> Unlock any bird with <b>Diamonds</b> or buy instantly on-chain with <b>ETH</b>. Rare birds multiply your 💎 earnings up to <b>5.0x</b>!
+      </div>
       <div class="filter-row">
         <button class="chip active" onclick="setShopFilter('all', this)">All</button>
-        <button class="chip" onclick="setShopFilter('Bird', this)">Birds</button>
+        <button class="chip" onclick="setShopFilter('Bird', this)">Birds (10)</button>
         <button class="chip" onclick="setShopFilter('Glasses', this)">Glasses</button>
         <button class="chip" onclick="setShopFilter('Hat', this)">Hats</button>
         <button class="chip" onclick="setShopFilter('Outfit', this)">Outfits</button>
@@ -516,7 +591,7 @@
     <!-- CRATES -->
     <div id="panel-boxes" class="panel">
       <div class="section-banner">
-        💎 <b>Duplicate Protection:</b> Duplicate drops automatically grant <b>Shards</b>. Collect 100 Shards to unlock any crate-exclusive cosmetic!
+        🎁 <b>On-Chain Crates:</b> Open crates on Base to roll rare items. Duplicate drops grant Shards (<b id="shardInline">0</b> Shards) and bonus Diamonds!
       </div>
       <div id="boxList" style="display:flex; flex-direction:column; gap:10px;"></div>
     </div>
@@ -527,7 +602,8 @@
         <canvas id="previewCanvas" width="120" height="120"></canvas>
         <div class="hero-info">
           <h3 id="heroBirdName">Base Classic Bird</h3>
-          <p id="heroAuraDesc">Equip Bird + Hat + Glasses to activate the glowing cosmetic Set Aura.</p>
+          <p id="heroAuraDesc">Equip Bird + Hat + Glasses to activate the glowing Set Aura.</p>
+          <span id="heroMultTag" class="mult-tag">💎 Diamond Multiplier: 1.0x</span>
         </div>
       </div>
       <div id="wardrobeGrid" class="grid-2"></div>
@@ -536,7 +612,7 @@
     <!-- RANKS -->
     <div id="panel-leaderboard" class="panel">
       <div class="section-banner">
-        🏆 <b>On-Chain Leaderboard:</b> Submit your score after each run to record it on Base Mainnet!
+        🏆 <b>Fair-Play Leaderboard:</b> Pipe score is 100% skill. Submit your score on Base Mainnet after each run!
       </div>
       <div id="lbList" style="display:flex; flex-direction:column; gap:8px;"></div>
     </div>
@@ -566,7 +642,7 @@
         RANKS
       </button>
     </div>
-    <div id="equippedBar" class="equipped-bar">EQUIPPED: <b>Base Classic Bird</b></div>
+    <div id="equippedBar" class="equipped-bar">EQUIPPED: <b>Base Classic Bird (1.0x)</b></div>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -575,7 +651,8 @@
     // --- CONTRACTS ---
     const SHOP_CONTRACT_ADDRESS = "0x96b06Eeb1daC86EC501D5999c8B902c209e2b368";
     const PLAY_CONTRACT_ADDRESS = "0xd0eeb68dcc644910a3bde6693eae7ef1016eb408";
-    const OWNER_ADDRESS = "0xa3D123Eb3bdAB22C9d0C5dc009B81692969c3423".toLowerCase();
+    const OWNER_ADDRESS = "0xa3D123Eb3bdAB22C9d0C5dc009B81692969c3423";
+    const OWNER_LOWER = OWNER_ADDRESS.toLowerCase();
     const BASE_CHAIN_ID_HEX = "0x2105"; // 8453
 
     const SHOP_ABI = [
@@ -599,35 +676,33 @@
       "function submitScore(uint256 _score) payable"
     ];
 
-    // --- LOAD SPRITE IMAGES ---
-    const imgBg = new Image(); imgBg.src = "bg.png";
-    const imgBird = new Image(); imgBird.src = "bird.png";
-    const imgPipe = new Image(); imgPipe.src = "pipe.png";
-
+    // --- 10-BIRD CATALOG + ACCESSORIES (OPTION A: 20 BASE / 50 GOLD DIAMONDS, UP TO 200K) ---
     const CATALOG = [
-      { id: 1, name: "Base Classic Bird", category: "Bird", rarity: "Common", priceEth: "0", direct: true, filter: "none", icon: "🐦" },
-      { id: 2, name: "Mint Breeze Bird", category: "Bird", rarity: "Common", priceEth: "0.0004", direct: true, filter: "hue-rotate(-55deg) saturate(1.1)", icon: "🦜" },
-      { id: 3, name: "Cobalt Stealth Bird", category: "Bird", rarity: "Rare", priceEth: "0.0006", direct: true, filter: "hue-rotate(18deg) brightness(0.85) contrast(1.15)", icon: "🐦" },
-      { id: 4, name: "Sunset Coral Bird", category: "Bird", rarity: "Rare", priceEth: "0.0007", direct: true, filter: "hue-rotate(140deg) saturate(1.25)", icon: "🦩" },
-      { id: 5, name: "Pixel Arcade Bird", category: "Bird", rarity: "Epic", priceEth: "0.0012", direct: true, filter: "hue-rotate(75deg) saturate(1.3)", icon: "👾" },
-      { id: 6, name: "Mecha Slate Bird", category: "Bird", rarity: "Epic", priceEth: "0.0014", direct: true, filter: "saturate(0.15) contrast(1.2)", icon: "🤖" },
-      { id: 7, name: "Golden Builder Bird", category: "Bird", rarity: "Legendary", priceEth: "0.0025", direct: true, filter: "hue-rotate(195deg) saturate(1.8) brightness(1.1)", icon: "👑" },
-      { id: 8, name: "Astro Base Bird", category: "Bird", rarity: "Legendary", priceEth: "0", direct: false, filter: "saturate(0.25) brightness(1.28)", icon: "🧑‍🚀" },
+      { id: 1, name: "Base Classic Bird", category: "Bird", rarity: "Common", mult: 1.0, priceEth: "0", priceDiamonds: 0, onContract: true, img: "bird.png", icon: "🐦" },
+      { id: 2, name: "Mint Breeze Bird", category: "Bird", rarity: "Common", mult: 1.2, priceEth: "0.0004", priceDiamonds: 1500, onContract: true, img: "bird_mint.png", icon: "🦜" },
+      { id: 4, name: "Sunset Coral Bird", category: "Bird", rarity: "Rare", mult: 1.5, priceEth: "0.0007", priceDiamonds: 4000, onContract: true, img: "bird_coral.png", icon: "🦩" },
+      { id: 3, name: "Cobalt Ninja Bird", category: "Bird", rarity: "Rare", mult: 1.8, priceEth: "0.0009", priceDiamonds: 8500, onContract: true, img: "bird_cobalt.png", icon: "🥷" },
+      { id: 5, name: "Pixel Arcade Bird", category: "Bird", rarity: "Epic", mult: 2.0, priceEth: "0.0012", priceDiamonds: 18000, onContract: true, img: "bird_pixel.png", icon: "👾" },
+      { id: 6, name: "Mecha Slate Bird", category: "Bird", rarity: "Epic", mult: 2.5, priceEth: "0.0015", priceDiamonds: 35000, onContract: true, img: "bird_mecha.png", icon: "🤖" },
+      { id: 9, name: "Magma Phoenix Bird", category: "Bird", rarity: "Epic", mult: 3.0, priceEth: "0.0020", priceDiamonds: 65000, onContract: false, img: "bird_phoenix.png", icon: "🔥" },
+      { id: 7, name: "Golden Builder Bird", category: "Bird", rarity: "Legendary", mult: 3.5, priceEth: "0.0025", priceDiamonds: 100000, onContract: true, img: "bird_golden.png", icon: "👑" },
+      { id: 8, name: "Astro Base Bird", category: "Bird", rarity: "Legendary", mult: 4.0, priceEth: "0.0030", priceDiamonds: 145000, onContract: false, img: "bird_astro.png", icon: "🧑‍🚀" },
+      { id: 10, name: "Prism Galaxy Bird", category: "Bird", rarity: "Legendary", mult: 5.0, priceEth: "0.0040", priceDiamonds: 200000, onContract: false, img: "bird_galaxy.png", icon: "🌌" },
 
-      { id: 101, name: "Dark Shades", category: "Glasses", rarity: "Common", priceEth: "0.0003", direct: true, icon: "🕶️" },
-      { id: 102, name: "Retro Pixel Shades", category: "Glasses", rarity: "Rare", priceEth: "0.0005", direct: true, icon: "🥽" },
-      { id: 103, name: "Laser Visor", category: "Glasses", rarity: "Epic", priceEth: "0", direct: false, icon: "⚡" },
+      { id: 101, name: "Dark Shades", category: "Glasses", rarity: "Common", priceEth: "0.0003", priceDiamonds: 1200, onContract: true, icon: "🕶️" },
+      { id: 102, name: "Retro Pixel Shades", category: "Glasses", rarity: "Rare", priceEth: "0.0005", priceDiamonds: 3500, onContract: true, icon: "🥽" },
+      { id: 103, name: "Laser Visor", category: "Glasses", rarity: "Epic", priceEth: "0.0010", priceDiamonds: 15000, onContract: false, icon: "⚡" },
 
-      { id: 201, name: "Base Cap", category: "Hat", rarity: "Common", priceEth: "0.0004", direct: true, icon: "🧢" },
-      { id: 202, name: "Captain Hat", category: "Hat", rarity: "Rare", priceEth: "0.0009", direct: true, icon: "⚓" },
-      { id: 203, name: "Mini Crown", category: "Hat", rarity: "Epic", priceEth: "0.0011", direct: true, icon: "👑" },
-      { id: 204, name: "Astro Helmet", category: "Hat", rarity: "Legendary", priceEth: "0", direct: false, icon: "🪐" },
+      { id: 201, name: "Base Cap", category: "Hat", rarity: "Common", priceEth: "0.0004", priceDiamonds: 1500, onContract: true, icon: "🧢" },
+      { id: 202, name: "Captain Hat", category: "Hat", rarity: "Rare", priceEth: "0.0009", priceDiamonds: 5000, onContract: true, icon: "⚓" },
+      { id: 203, name: "Mini Crown", category: "Hat", rarity: "Epic", priceEth: "0.0011", priceDiamonds: 16000, onContract: true, icon: "👑" },
+      { id: 204, name: "Astro Helmet", category: "Hat", rarity: "Legendary", priceEth: "0.0020", priceDiamonds: 40000, onContract: false, icon: "🪐" },
 
-      { id: 301, name: "Crimson Scarf", category: "Outfit", rarity: "Common", priceEth: "0.0003", direct: true, icon: "🧣" },
-      { id: 302, name: "Bowtie & Vest", category: "Outfit", rarity: "Rare", priceEth: "0.0008", direct: true, icon: "🎀" },
+      { id: 301, name: "Crimson Scarf", category: "Outfit", rarity: "Common", priceEth: "0.0003", priceDiamonds: 1000, onContract: true, icon: "🧣" },
+      { id: 302, name: "Bowtie & Vest", category: "Outfit", rarity: "Rare", priceEth: "0.0008", priceDiamonds: 4500, onContract: true, icon: "🎀" },
 
-      { id: 401, name: "Wind Streak", category: "Trail", rarity: "Common", priceEth: "0.0003", direct: true, icon: "💨" },
-      { id: 402, name: "Star Trail", category: "Trail", rarity: "Rare", priceEth: "0.0007", direct: true, icon: "✨" }
+      { id: 401, name: "Wind Streak", category: "Trail", rarity: "Common", priceEth: "0.0003", priceDiamonds: 1000, onContract: true, icon: "💨" },
+      { id: 402, name: "Star Trail", category: "Trail", rarity: "Rare", priceEth: "0.0007", priceDiamonds: 4000, onContract: true, icon: "✨" }
     ];
 
     const BOXES = [
@@ -636,17 +711,48 @@
       { id: 3, name: "Golden Genesis Chest", priceEth: "0.0025", desc: "35% Rare • 45% Epic • 20% Legendary (Astro Drop!)", icon: "🏆", gold: true }
     ];
 
+    // --- LOAD SPRITE IMAGES ---
+    const imgBg = new Image(); imgBg.src = "bg.png";
+    const imgPipe = new Image(); imgPipe.src = "pipe.png";
+    const birdSprites = {};
+    CATALOG.filter(i => i.category === "Bird").forEach(b => {
+      const im = new Image();
+      im.src = b.img;
+      birdSprites[b.id] = im;
+    });
+
     let provider, signer, shopContract, playContract, userAddress = null;
     let isOwner = false;
     let onChainPlays = 0;
     let onChainBest = 0;
     let canClaimDaily = true;
-    let owned = new Set([1]);
+    let diamonds = Number(localStorage.getItem("fb_diamonds") || 0);
+    let localOwned = new Set(JSON.parse(localStorage.getItem("fb_local_owned") || "[1]"));
+    let owned = new Set([...localOwned]);
     let shards = 0;
     let shopFilter = "all";
     let soundEnabled = true;
     let audioCtx = null;
     let equipped = JSON.parse(localStorage.getItem("fb_equipped") || '{"Bird":1,"Glasses":null,"Hat":null,"Outfit":null,"Trail":null}');
+
+    function formatNum(n) {
+      if (n >= 1000000) return (n / 1000000).toFixed(1) + "M";
+      if (n >= 10000) return (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + "k";
+      return n.toLocaleString();
+    }
+
+    function saveDiamonds() {
+      localStorage.setItem("fb_diamonds", String(diamonds));
+      document.getElementById("diamondVal").textContent = formatNum(diamonds);
+    }
+
+    function saveLocalOwned() {
+      localStorage.setItem("fb_local_owned", JSON.stringify([...localOwned]));
+    }
+
+    function getActiveBird() {
+      return CATALOG.find(b => b.id === equipped.Bird) || CATALOG[0];
+    }
 
     function playTone(freq, type, duration, vol = 0.08, slideTo = null) {
       if (!soundEnabled) return;
@@ -667,7 +773,12 @@
       } catch {}
     }
     function sfxFlap() { playTone(320, "sine", 0.09, 0.07, 520); }
-    function sfxScore() { playTone(660, "triangle", 0.12, 0.08, 990); }
+    function sfxScore() { playTone(660, "triangle", 0.12, 0.07, 990); }
+    function sfxDiamond() { playTone(880, "sine", 0.11, 0.08, 1480); }
+    function sfxGoldDiamond() {
+      playTone(1046, "triangle", 0.12, 0.09, 1568);
+      setTimeout(() => playTone(1568, "sine", 0.14, 0.08, 2093), 60);
+    }
     function sfxCrash() { playTone(180, "sawtooth", 0.24, 0.09, 55); }
 
     function toggleSound() {
@@ -717,7 +828,7 @@
         }
         signer = await provider.getSigner();
         userAddress = await signer.getAddress();
-        isOwner = userAddress.toLowerCase() === OWNER_ADDRESS;
+        isOwner = userAddress.toLowerCase() === OWNER_LOWER;
         shopContract = new ethers.Contract(SHOP_CONTRACT_ADDRESS, SHOP_ABI, signer);
         playContract = new ethers.Contract(PLAY_CONTRACT_ADDRESS, PLAY_ABI, signer);
 
@@ -755,16 +866,20 @@
 
         if (isOwner) {
           owned = new Set(CATALOG.map(i => i.id));
-        } else if (shopContract) {
-          const checks = await Promise.all(CATALOG.map(item => shopContract.ownedItems(userAddress, item.id)));
-          owned = new Set([1]);
-          CATALOG.forEach((item, idx) => { if (checks[idx]) owned.add(item.id); });
+        } else {
+          owned = new Set([1, ...localOwned]);
+          if (shopContract) {
+            const onContractItems = CATALOG.filter(i => i.onContract);
+            const checks = await Promise.all(onContractItems.map(item => shopContract.ownedItems(userAddress, item.id)));
+            onContractItems.forEach((item, idx) => { if (checks[idx]) owned.add(item.id); });
+          }
         }
 
         if (shopContract) {
           const s = await shopContract.shardBalance(userAddress);
           shards = Number(s);
-          document.getElementById("shardVal").textContent = shards;
+          const si = document.getElementById("shardInline");
+          if (si) si.textContent = shards;
         }
 
         updateStatsUI();
@@ -821,27 +936,48 @@
       }
     }
 
-    // --- SHOP & CRATE TX FUNCTIONS ---
-    async function buyItem(itemId, priceEth) {
-      if (!shopContract) { await connectWallet(); if (!shopContract) return; }
+    // --- DUAL PURCHASE FUNCTIONS (ETH OR DIAMONDS) ---
+    async function buyItemEth(itemId) {
+      const item = CATALOG.find(i => i.id === itemId);
+      if (!item) return;
+      if (!signer) { await connectWallet(); if (!signer) return; }
       try {
-        showToast("Confirm transaction in wallet...");
-        const tx = await shopContract.buyItem(itemId, { value: ethers.parseEther(priceEth) });
+        showToast(`Confirm ${item.priceEth} ETH tx in wallet...`);
+        let tx;
+        if (item.onContract && shopContract) {
+          tx = await shopContract.buyItem(itemId, { value: ethers.parseEther(item.priceEth) });
+        } else {
+          tx = await signer.sendTransaction({ to: OWNER_ADDRESS, value: ethers.parseEther(item.priceEth) });
+        }
         await tx.wait();
-        showToast("Cosmetic purchased!");
+        localOwned.add(itemId);
+        owned.add(itemId);
+        saveLocalOwned();
+        showToast(`🎉 Unlocked ${item.name}!`);
+        renderShop();
+        renderWardrobe();
         await syncOnChainData();
-      } catch (e) { showToast("Transaction cancelled."); }
+      } catch (e) {
+        showToast("Transaction cancelled.");
+      }
     }
 
-    async function claimWithShards(itemId) {
-      if (!shopContract) { await connectWallet(); if (!shopContract) return; }
-      try {
-        showToast("Claiming with 100 Shards...");
-        const tx = await shopContract.claimItemWithShards(itemId);
-        await tx.wait();
-        showToast("Unlocked with 100 Shards!");
-        await syncOnChainData();
-      } catch (e) { showToast("Not enough Shards or cancelled."); }
+    function buyItemDiamonds(itemId) {
+      const item = CATALOG.find(i => i.id === itemId);
+      if (!item) return;
+      if (diamonds < item.priceDiamonds) {
+        showToast(`Need ${item.priceDiamonds.toLocaleString()} 💎 to unlock ${item.name}!`);
+        return;
+      }
+      diamonds -= item.priceDiamonds;
+      saveDiamonds();
+      localOwned.add(itemId);
+      owned.add(itemId);
+      saveLocalOwned();
+      sfxGoldDiamond();
+      showToast(`💎 Unlocked ${item.name} with Diamonds!`);
+      renderShop();
+      renderWardrobe();
     }
 
     async function openBox(boxId, priceEth) {
@@ -860,7 +996,14 @@
               const earned = Number(parsed.args.shardsEarned);
               const found = CATALOG.find(i => i.id === rolledId);
               const name = found ? found.name : ("Item #" + rolledId);
-              msg = isDup ? `Duplicate: ${name} (+${earned} Shards!)` : `Unlocked: ${name}!`;
+              if (isDup) {
+                const bonusDia = earned * 40;
+                diamonds += bonusDia;
+                saveDiamonds();
+                msg = `Duplicate: ${name} (+${earned} Shards & +${bonusDia} 💎!)`;
+              } else {
+                msg = `Unlocked: ${name}!`;
+              }
             }
           } catch {}
         }
@@ -876,30 +1019,44 @@
       renderShop();
     }
 
+    function renderItemVisual(item) {
+      const multBadge = item.mult ? `<span class="mult-pill">💎 ${item.mult.toFixed(1)}x</span>` : "";
+      if (item.img) {
+        return `
+          <div class="item-preview">
+            <img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span style="display:none;">${item.icon}</span>
+            ${multBadge}
+          </div>`;
+      }
+      return `<div class="item-preview">${item.icon}${multBadge}</div>`;
+    }
+
     function renderShop() {
       const grid = document.getElementById("shopGrid");
       const list = shopFilter === "all" ? CATALOG : CATALOG.filter(i => i.category === shopFilter);
       grid.innerHTML = list.map(item => {
         const isOwned = owned.has(item.id);
-        let actionBtn = "";
+        let actionArea = "";
         if (isOwned) {
-          actionBtn = `<button class="btn-sm btn-owned" disabled>${isOwner ? 'OWNER ACCESS ✓' : 'OWNED ✓'}</button>`;
-        } else if (!item.direct) {
-          actionBtn = shards >= 100
-            ? `<button class="btn-sm btn-shard" onclick="claimWithShards(${item.id})">CLAIM (100 SHARDS)</button>`
-            : `<button class="btn-sm btn-locked" disabled>CRATE ONLY</button>`;
+          actionArea = `<button class="btn-sm btn-owned" disabled>${isOwner ? 'OWNER ACCESS ✓' : 'OWNED ✓'}</button>`;
         } else {
-          actionBtn = `<button class="btn-sm btn-buy" onclick="buyItem(${item.id}, '${item.priceEth}')">${item.priceEth} ETH</button>`;
+          const canDia = diamonds >= item.priceDiamonds;
+          actionArea = `
+            <div class="buy-dual">
+              <button class="btn-sm btn-diamond ${canDia ? '' : 'cant'}" onclick="buyItemDiamonds(${item.id})">💎 ${formatNum(item.priceDiamonds)}</button>
+              <button class="btn-sm btn-buy" onclick="buyItemEth(${item.id})">${item.priceEth} ETH</button>
+            </div>`;
         }
         return `
-          <div class="card">
+          <div class="card card-${item.rarity}">
             <div class="card-top">
               <span class="badge r-${item.rarity}">${item.rarity}</span>
               <span style="color:var(--muted)">${item.category}</span>
             </div>
-            <div class="item-preview">${item.icon}</div>
+            ${renderItemVisual(item)}
             <div class="item-name">${item.name}</div>
-            ${actionBtn}
+            ${actionArea}
           </div>`;
       }).join("");
     }
@@ -924,12 +1081,17 @@
       renderWardrobe();
       drawWardrobePreview();
       updateEquippedUI();
+      if (!running) { drawBackground(); drawBirdCharacter(ctx, 180, 260, -0.05, 8, 1.25); }
       showToast("Loadout updated!");
     }
 
     function hasComboAura() { return Boolean(equipped.Bird && equipped.Hat && equipped.Glasses); }
 
     function updateEquippedUI() {
+      const activeBird = getActiveBird();
+      const mult = activeBird.mult || 1.0;
+
+      document.getElementById("multHud").textContent = `💎 ${mult.toFixed(1)}x`;
       const pill = document.getElementById("auraPill");
       if (hasComboAura()) {
         pill.className = "hud-pill";
@@ -938,6 +1100,7 @@
         pill.className = "hud-pill inactive";
         pill.textContent = "✨ SET AURA: INACTIVE";
       }
+
       const parts = [];
       ["Bird", "Hat", "Glasses", "Outfit", "Trail"].forEach(cat => {
         if (equipped[cat]) {
@@ -945,10 +1108,12 @@
           if (it) parts.push(`${it.icon} ${it.name.replace(" Bird", "")}`);
         }
       });
-      document.getElementById("equippedBar").innerHTML = `EQUIPPED: <b>${parts.join(" • ")}</b>`;
-      const activeBird = CATALOG.find(b => b.id === equipped.Bird) || CATALOG[0];
+      document.getElementById("equippedBar").innerHTML = `EQUIPPED: <b>${parts.join(" • ")} (${mult.toFixed(1)}x 💎)</b>`;
+
       const heroName = document.getElementById("heroBirdName");
+      const heroMult = document.getElementById("heroMultTag");
       if (heroName) heroName.textContent = activeBird.name;
+      if (heroMult) heroMult.textContent = `💎 Diamond Multiplier: ${mult.toFixed(1)}x`;
     }
 
     function renderWardrobe() {
@@ -957,12 +1122,12 @@
       grid.innerHTML = myItems.map(item => {
         const isEq = equipped[item.category] === item.id;
         return `
-          <div class="card">
+          <div class="card card-${item.rarity}">
             <div class="card-top">
               <span class="badge r-${item.rarity}">${item.rarity}</span>
               <span style="color:var(--muted)">${item.category}</span>
             </div>
-            <div class="item-preview">${item.icon}</div>
+            ${renderItemVisual(item)}
             <div class="item-name">${item.name}</div>
             <button class="btn-sm ${isEq ? 'btn-equipped' : 'btn-equip'}" onclick="equipItem('${item.category}', ${item.id})">
               ${isEq ? 'EQUIPPED ✓' : 'EQUIP'}
@@ -979,6 +1144,7 @@
     function updateStatsUI() {
       document.getElementById("dailyPlaysVal").textContent = isOwner ? "∞" : String(onChainPlays);
       document.getElementById("bestScoreVal").textContent = getBestScore();
+      document.getElementById("diamondVal").textContent = formatNum(diamonds);
     }
 
     function renderLeaderboard() {
@@ -999,9 +1165,10 @@
         </div>`).join("");
     }
 
-    // --- SPRITE-BASED RENDERER ---
+    // --- SPRITE-BASED BIRD RENDERER (10 INDIVIDUAL SKINS) ---
     function drawBirdCharacter(c, x, y, angle, wingPhase, scale = 1) {
-      const activeBird = CATALOG.find(b => b.id === equipped.Bird) || CATALOG[0];
+      const activeBird = getActiveBird();
+      const sprite = birdSprites[activeBird.id] || birdSprites[1];
       c.save();
       c.translate(x, y);
       c.scale(scale, scale);
@@ -1022,16 +1189,16 @@
       c.rotate(angle);
       const bobY = Math.sin(wingPhase * 0.35) * 1.8;
 
-      if (imgBird.complete && imgBird.naturalWidth > 0) {
-        c.save();
-        c.filter = activeBird.filter || "none";
-        c.drawImage(imgBird, -26, -24 + bobY, 52, 52);
-        c.restore();
+      if (sprite && sprite.complete && sprite.naturalWidth > 0) {
+        c.drawImage(sprite, -26, -24 + bobY, 52, 52);
+      } else if (birdSprites[1] && birdSprites[1].complete && birdSprites[1].naturalWidth > 0) {
+        c.drawImage(birdSprites[1], -26, -24 + bobY, 52, 52);
       } else {
         c.fillStyle = "#38BDF8";
         c.beginPath(); c.arc(0, 0, 16, 0, Math.PI * 2); c.fill();
       }
 
+      // Layered Accessories
       if (equipped.Outfit === 301) {
         c.fillStyle = "#EF4444";
         c.strokeStyle = "#7F1D1D";
@@ -1089,9 +1256,10 @@
       drawBirdCharacter(pctx, 60, 62, 0, 10, 1.35);
     }
 
+    // --- GAME ENGINE (120Hz FIXED + BLUE 20 / GOLD 50 DIAMONDS + FEVER 2x) ---
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
-    let bird, pipes, particles, score, running = false, frame = 0;
+    let bird, pipes, particles, popups, score, runDiamonds, diamondStreak, running = false, frame = 0;
     let lastTime = 0, pipeTimer = 0;
 
     function drawBackground() {
@@ -1131,14 +1299,107 @@
       }
     }
 
+    function drawDiamond(x, y, phase, isGold = false) {
+      const bob = Math.sin(phase * 0.1) * 3;
+      const py = y + bob;
+      const sz = isGold ? 1.22 : 1.0;
+
+      ctx.save();
+      ctx.translate(x, py);
+      ctx.scale(sz, sz);
+      ctx.shadowColor = isGold ? "#FBBF24" : "#38BDF8";
+      ctx.shadowBlur = isGold ? 16 : 12;
+
+      const g = ctx.createLinearGradient(0, -11, 0, 11);
+      if (isGold) {
+        g.addColorStop(0, "#FEF9C3");
+        g.addColorStop(0.45, "#FBBF24");
+        g.addColorStop(1, "#B45309");
+      } else {
+        g.addColorStop(0, "#E0F2FE");
+        g.addColorStop(0.45, "#38BDF8");
+        g.addColorStop(1, "#0284C7");
+      }
+
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(0, -11);
+      ctx.lineTo(9, -2);
+      ctx.lineTo(0, 11);
+      ctx.lineTo(-9, -2);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = isGold ? "rgba(255, 255, 255, 0.85)" : "rgba(255, 255, 255, 0.7)";
+      ctx.beginPath();
+      ctx.moveTo(0, -11);
+      ctx.lineTo(4, -2);
+      ctx.lineTo(0, 3);
+      ctx.lineTo(-4, -2);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = isGold ? "#FDE047" : "#BAE6FD";
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+
+      if (isGold) {
+        const spark = 0.55 + Math.abs(Math.sin(phase * 0.15)) * 0.45;
+        ctx.fillStyle = `rgba(254, 240, 138, ${spark})`;
+        ctx.beginPath();
+        ctx.arc(0, -13, 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function makeDiamond(offsetX, y) {
+      const isGold = Math.random() < 0.16; // %16 şansla Altın Elmas (+50 baz)
+      return { offsetX, y, collected: false, isGold, baseVal: isGold ? 50 : 20 };
+    }
+
+    function spawnPipe() {
+      const gap = 150;
+      const topH = 68 + Math.random() * 215;
+      const centerY = topH + gap / 2;
+      const pipeX = canvas.width + 20;
+
+      const roll = Math.random();
+      const pipeDiamonds = [];
+      if (roll < 0.18) {
+        // 0 diamonds
+      } else if (roll < 0.54) {
+        pipeDiamonds.push(makeDiamond(28, centerY + (Math.random() - 0.5) * 26));
+      } else if (roll < 0.82) {
+        pipeDiamonds.push(makeDiamond(28, centerY - 22));
+        pipeDiamonds.push(makeDiamond(28, centerY + 22));
+      } else {
+        pipeDiamonds.push(makeDiamond(22, centerY - 30));
+        pipeDiamonds.push(makeDiamond(34, centerY));
+        pipeDiamonds.push(makeDiamond(22, centerY + 30));
+      }
+
+      pipes.push({
+        x: pipeX,
+        top: topH,
+        bottom: topH + gap,
+        passed: false,
+        diamonds: pipeDiamonds
+      });
+    }
+
     function resetGame() {
       bird = { x: 92, y: 250, vy: 0, r: 15 };
       pipes = [];
       particles = [];
+      popups = [];
       score = 0;
+      runDiamonds = 0;
+      diamondStreak = 0;
       frame = 0;
       pipeTimer = 0;
       lastTime = performance.now();
+      document.getElementById("feverHud").style.display = "none";
     }
 
     function startGame() {
@@ -1193,14 +1454,19 @@
       bird.vy += 0.27 * dt;
       bird.y += bird.vy * dt;
 
-      if (pipeTimer >= 110) {
+      if (pipeTimer >= 112) {
         pipeTimer = 0;
-        const gap = 148;
-        const topH = 70 + Math.random() * 220;
-        pipes.push({ x: canvas.width + 20, top: topH, bottom: topH + gap, passed: false });
+        spawnPipe();
       }
 
       drawBackground();
+
+      const activeBird = getActiveBird();
+      const birdMult = activeBird.mult || 1.0;
+      const isFever = diamondStreak >= 3;
+      const feverHud = document.getElementById("feverHud");
+      feverHud.style.display = isFever ? "block" : "none";
+      if (isFever) feverHud.className = "hud-chip fever";
 
       for (let i = pipes.length - 1; i >= 0; i--) {
         const p = pipes[i];
@@ -1208,11 +1474,44 @@
         drawPipe(p.x, 0, 56, p.top, true);
         drawPipe(p.x, p.bottom, 56, canvas.height - p.bottom, false);
 
+        for (const d of p.diamonds) {
+          if (d.collected) continue;
+          const dx = p.x + d.offsetX;
+          drawDiamond(dx, d.y, frame + d.y, d.isGold);
+
+          const dist = Math.hypot(bird.x - dx, bird.y - d.y);
+          if (dist < 27) {
+            d.collected = true;
+            const totalMult = birdMult * (isFever ? 2 : 1);
+            const gained = Math.max(1, Math.round(d.baseVal * totalMult));
+            runDiamonds += gained;
+            diamonds += gained;
+            saveDiamonds();
+
+            if (d.isGold) sfxGoldDiamond();
+            else sfxDiamond();
+
+            popups.push({
+              x: dx,
+              y: d.y - 10,
+              text: d.isGold ? `✨+${gained}💎` : (isFever ? `🔥+${gained}💎` : `+${gained}💎`),
+              life: 38,
+              gold: d.isGold || isFever
+            });
+          }
+        }
+
         if (!p.passed && p.x + 56 < bird.x) {
           p.passed = true;
           score++;
           sfxScore();
+
+          if (p.diamonds.length > 0) {
+            const gotAny = p.diamonds.some(d => d.collected);
+            diamondStreak = gotAny ? diamondStreak + 1 : 0;
+          }
         }
+
         if (bird.x + bird.r > p.x && bird.x - bird.r < p.x + 56) {
           if (bird.y - bird.r < p.top || bird.y + bird.r > p.bottom) return endGame();
         }
@@ -1233,6 +1532,22 @@
       const angle = Math.max(-0.45, Math.min(0.75, bird.vy * 0.08));
       drawBirdCharacter(ctx, bird.x, bird.y, angle, frame, 1);
 
+      for (let i = popups.length - 1; i >= 0; i--) {
+        const pop = popups[i];
+        pop.y -= 0.9 * dt;
+        pop.life -= dt;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, pop.life / 38);
+        ctx.font = "900 15px -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillStyle = pop.gold ? "#FDE047" : "#7DD3FC";
+        ctx.shadowColor = pop.gold ? "#F59E0B" : "#0052FF";
+        ctx.shadowBlur = 9;
+        ctx.fillText(pop.text, pop.x, pop.y);
+        ctx.restore();
+        if (pop.life <= 0) popups.splice(i, 1);
+      }
+
       ctx.save();
       ctx.font = "900 42px -apple-system, sans-serif";
       ctx.textAlign = "center";
@@ -1249,24 +1564,24 @@
       running = false;
       sfxCrash();
       saveBestScore(score);
-      document.getElementById("finalScoreText").textContent = `Score: ${score}  •  Best: ${getBestScore()}`;
+      document.getElementById("finalScoreText").textContent = `Score: ${score}  •  Earned: +${runDiamonds.toLocaleString()} 💎`;
       document.getElementById("gameOverOverlay").classList.remove("hidden");
     }
 
     function shareOnX() {
-      const birdName = (CATALOG.find(b => b.id === equipped.Bird) || CATALOG[0]).name;
-      const text = encodeURIComponent(`Just scored ${score} in FlappyBase with ${birdName}! 🐦🔵 On-chain arcade on Base. Can you beat me? #Base #FlappyBase`);
+      const birdName = getActiveBird().name;
+      const text = encodeURIComponent(`Just scored ${score} and collected +${runDiamonds} 💎 in FlappyBase with ${birdName}! 🐦🔵 On-chain arcade on Base. #Base #FlappyBase`);
       window.open(`https://twitter.com/intent/tweet?text=${text}`, "_blank");
     }
 
     function shareOnFarcaster() {
-      const birdName = (CATALOG.find(b => b.id === equipped.Bird) || CATALOG[0]).name;
-      const text = encodeURIComponent(`Just scored ${score} in FlappyBase with ${birdName}! 🐦🔵 On-chain arcade on Base.`);
+      const birdName = getActiveBird().name;
+      const text = encodeURIComponent(`Just scored ${score} and collected +${runDiamonds} 💎 in FlappyBase with ${birdName}! 🐦🔵 On-chain arcade on Base.`);
       window.open(`https://warpcast.com/~/compose?text=${text}`, "_blank");
     }
 
     imgBg.onload = () => { if (!running) { drawBackground(); drawBirdCharacter(ctx, 180, 260, -0.05, 8, 1.25); } };
-    imgBird.onload = () => { if (!running) { drawBackground(); drawBirdCharacter(ctx, 180, 260, -0.05, 8, 1.25); } };
+    birdSprites[1].onload = () => { if (!running) { drawBackground(); drawBirdCharacter(ctx, 180, 260, -0.05, 8, 1.25); } };
 
     resetGame();
     drawBackground();
