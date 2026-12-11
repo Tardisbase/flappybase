@@ -167,6 +167,146 @@
       color: #FEF3C7;
     }
 
+    /* DAILY CHECK-IN BAR (WALLET ONLY) */
+    .checkin-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(0, 82, 255, 0.22));
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      border-radius: 13px;
+      padding: 8px 11px;
+      cursor: pointer;
+    }
+    .checkin-bar.waiting {
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.9), rgba(18, 27, 53, 0.95));
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .checkin-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .checkin-title { font-size: 11.5px; font-weight: 900; color: #ECFDF5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .checkin-sub { font-size: 10px; color: #A7F3D0; font-weight: 700; }
+    .checkin-bar.waiting .checkin-sub { color: #7DD3FC; }
+    .checkin-cta {
+      background: linear-gradient(135deg, #10B981, #22C55E);
+      color: #052E16;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 10.5px;
+      font-weight: 900;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .checkin-bar.waiting .checkin-cta {
+      background: rgba(30, 45, 86, 0.9);
+      color: #BAE6FD;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    /* DAILY CHECK-IN MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 18, 0.84);
+      backdrop-filter: blur(6px);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 410px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #101A36 0%, #070C1D 100%);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .modal-head h3 { margin: 0; font-size: 17px; font-weight: 900; color: #fff; }
+    .modal-head p { margin: 3px 0 0 0; font-size: 11px; color: var(--muted); line-height: 1.4; }
+    .modal-close {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid var(--border);
+      color: #CBD5E1;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 15px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .checkin-hero {
+      background: linear-gradient(135deg, rgba(0, 82, 255, 0.25), rgba(16, 185, 129, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .checkin-day-big { font-size: 13px; font-weight: 900; color: #7DD3FC; }
+    .checkin-reward-big { font-size: 22px; font-weight: 900; color: #fff; margin-top: 2px; }
+    .checkin-timer-box {
+      text-align: right;
+      font-size: 10.5px;
+      color: #CBD5E1;
+      font-weight: 700;
+    }
+    .checkin-timer-val { font-size: 15px; font-weight: 900; color: var(--legendary); font-variant-numeric: tabular-nums; }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .cal-day {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 4px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .cal-day.done {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.45);
+      opacity: 0.78;
+    }
+    .cal-day.today {
+      background: linear-gradient(180deg, rgba(0, 82, 255, 0.35), rgba(56, 189, 248, 0.2));
+      border-color: #38BDF8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+    }
+    .cal-day.milestone {
+      border-color: rgba(251, 191, 36, 0.55);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.22), rgba(15, 23, 42, 0.9));
+    }
+    .cal-num { font-size: 8.5px; font-weight: 800; color: var(--muted); }
+    .cal-val { font-size: 10px; font-weight: 900; color: #E0F2FE; }
+    .cal-day.milestone .cal-val { color: #FDE047; }
+    .cal-note {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: #FEF3C7;
+      text-align: center;
+      font-weight: 700;
+    }
+
     .panel { display: none; flex-direction: column; gap: 10px; flex: 1; }
     .panel.active { display: flex; }
 
@@ -269,6 +409,10 @@
       cursor: pointer;
       width: 100%;
       max-width: 240px;
+    }
+    .btn-onchain:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
     .btn-secondary {
       background: rgba(22, 32, 56, 0.9);
@@ -388,6 +532,10 @@
       font-weight: 900;
       padding: 1px 6px;
       border-radius: 6px;
+    }
+    .mult-pill.acc {
+      border-color: rgba(52, 211, 153, 0.6);
+      color: #6EE7B7;
     }
     .item-name { font-weight: 800; font-size: 12.5px; color: #F1F5F9; line-height: 1.2; }
 
@@ -517,8 +665,8 @@
       <div class="stat-card glow">
         <div class="stat-icon">⚡</div>
         <div class="stat-meta">
-          <div class="stat-label">On-Chain Plays</div>
-          <div class="stat-val" id="dailyPlaysVal">0</div>
+          <div class="stat-label" id="playsLabel">Free Play</div>
+          <div class="stat-val" id="dailyPlaysVal">∞</div>
         </div>
       </div>
       <div class="stat-card">
@@ -543,6 +691,15 @@
       <button class="tx-btn gold" onclick="buyExtraPlayOnChain()">➕ Buy +1 Play (0.00001 ETH)</button>
     </div>
 
+    <!-- DAILY 30-DAY CHECK-IN BAR (ONLY VISIBLE WHEN WALLET IS CONNECTED) -->
+    <div id="checkinBar" class="checkin-bar" onclick="openCheckinModal()">
+      <div class="checkin-left">
+        <div class="checkin-title" id="checkinBarTitle">🎁 Daily Check-In • Day 1 (+100 💎)</div>
+        <div class="checkin-sub" id="checkinBarSub">0.000001 ETH on Base • Day 30+ = 5,000 💎/day</div>
+      </div>
+      <button class="checkin-cta" id="checkinBarBtn" type="button">CLAIM</button>
+    </div>
+
     <!-- PLAY -->
     <div id="panel-play" class="panel active">
       <div class="canvas-wrap">
@@ -555,7 +712,7 @@
 
         <div id="startOverlay" class="overlay">
           <h2>FLAPPYBASE</h2>
-          <p>Collect 💎 (+1) and rare Golden 💎 (+5) between pipes! Higher rarity birds multiply your rewards. Save Diamonds for skins or future Airdrops!</p>
+          <p id="startDescText">Play free right now! Collect 💎 (+1) and Golden 💎 (+5). Birds & accessories stack your Diamond multiplier up to 6.4x!</p>
           <button class="btn-primary" onclick="startGame()">PLAY NOW</button>
         </div>
 
@@ -575,7 +732,7 @@
     <!-- SHOP -->
     <div id="panel-shop" class="panel">
       <div class="section-banner">
-        💎 <b>Dual Economy:</b> Unlock any bird with <b>Diamonds</b> or buy instantly on-chain with <b>ETH</b>. Rare birds multiply your 💎 earnings up to <b>5.0x</b>!
+        💎 <b>Stacking Multipliers:</b> Unlock Birds & Accessories with <b>Diamonds</b> or instantly on-chain with <b>ETH</b>. Every Bird (up to 5.0x) and Accessory (+0.1x to +0.6x) stacks your 💎 earnings!
       </div>
       <div class="filter-row">
         <button class="chip active" onclick="setShopFilter('all', this)">All</button>
@@ -602,8 +759,8 @@
         <canvas id="previewCanvas" width="120" height="120"></canvas>
         <div class="hero-info">
           <h3 id="heroBirdName">Base Classic Bird</h3>
-          <p id="heroAuraDesc">Equip Bird + Hat + Glasses to activate the glowing Set Aura.</p>
-          <span id="heroMultTag" class="mult-tag">💎 Diamond Multiplier: 1.0x</span>
+          <p id="heroAuraDesc">Equip Bird + Hat + Glasses to activate the glowing Set Aura. Accessories stack extra 💎 multiplier!</p>
+          <span id="heroMultTag" class="mult-tag">💎 Total Multiplier: 1.0x</span>
         </div>
       </div>
       <div id="wardrobeGrid" class="grid-2"></div>
@@ -612,9 +769,43 @@
     <!-- RANKS -->
     <div id="panel-leaderboard" class="panel">
       <div class="section-banner">
-        🏆 <b>Fair-Play Leaderboard:</b> Pipe score is 100% skill. Submit your score on Base Mainnet after each run!
+        🏆 <b>Fair-Play Leaderboard:</b> Pipe score is 100% skill. Connect wallet & submit your score on Base Mainnet!
       </div>
       <div id="lbList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- 30-DAY DAILY CHECK-IN MODAL -->
+  <div id="checkinModal" class="modal-backdrop" onclick="if(event.target === this) closeCheckinModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3>🔥 30-Day Daily Check-In</h3>
+          <p>Check in on Base every day (0.000001 ETH) to grow your daily Diamond reward up to 5,000 💎/day!</p>
+        </div>
+        <button class="modal-close" onclick="closeCheckinModal()">✕</button>
+      </div>
+
+      <div class="checkin-hero">
+        <div>
+          <div class="checkin-day-big" id="modalDayLabel">DAY 1 REWARD</div>
+          <div class="checkin-reward-big" id="modalRewardLabel">+100 💎</div>
+        </div>
+        <div class="checkin-timer-box">
+          <div id="modalTimerCaption">STATUS</div>
+          <div class="checkin-timer-val" id="modalTimerVal">READY NOW</div>
+        </div>
+      </div>
+
+      <button id="modalClaimBtn" class="btn-onchain" style="max-width:none; padding:13px;" onclick="claimDailyCheckIn()">
+        ⛓️ CLAIM TODAY'S REWARD (0.000001 ETH)
+      </button>
+
+      <div id="calendarGrid" class="calendar-grid"></div>
+
+      <div class="cal-note">
+        👑 Day 30 & Beyond (Day 31, 32, 33...): Keep your streak alive to earn <b>5,000 💎 every single day!</b>
+      </div>
     </div>
   </div>
 
@@ -648,12 +839,57 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // --- CONTRACTS ---
+    // --- CONTRACTS & BASE BUILDER CODE (ERC-8021: bc_w86azz2z) ---
     const SHOP_CONTRACT_ADDRESS = "0x96b06Eeb1daC86EC501D5999c8B902c209e2b368";
     const PLAY_CONTRACT_ADDRESS = "0xd0eeb68dcc644910a3bde6693eae7ef1016eb408";
     const OWNER_ADDRESS = "0xa3D123Eb3bdAB22C9d0C5dc009B81692969c3423";
     const OWNER_LOWER = OWNER_ADDRESS.toLowerCase();
     const BASE_CHAIN_ID_HEX = "0x2105"; // 8453
+    const BUILDER_DATA_SUFFIX = "0x62635f773836617a7a327a0b0080218021802180218021802180218021";
+
+    // --- 30-DAY DAILY CHECK-IN CONFIG ---
+    const CHECKIN_FEE_ETH = "0.000001";
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const STREAK_GRACE_MS = 48 * 60 * 60 * 1000;
+    const DAILY_REWARDS = [
+      100, 150, 200, 250, 300, 400, 500,
+      600, 700, 850, 1000, 1150, 1300, 1500,
+      1650, 1850, 2050, 2250, 2450, 2650, 2850,
+      3100, 3350, 3600, 3850, 4100, 4350, 4600, 4800, 5000
+    ];
+
+    function getRewardForDay(dayNum) {
+      if (dayNum <= 1) return DAILY_REWARDS[0];
+      if (dayNum >= 30) return 5000;
+      return DAILY_REWARDS[dayNum - 1];
+    }
+
+    function appendBuilderSuffix(dataHex) {
+      const baseData = (dataHex && dataHex !== "0x") ? dataHex : "0x";
+      const suffixClean = BUILDER_DATA_SUFFIX.slice(2);
+      if (baseData.toLowerCase().endsWith(suffixClean.toLowerCase())) return baseData;
+      return baseData + suffixClean;
+    }
+
+    async function sendAttributedContractTx(contract, methodName, args = [], overrides = {}) {
+      const populated = await contract[methodName].populateTransaction(...args, overrides);
+      populated.data = appendBuilderSuffix(populated.data);
+      return await signer.sendTransaction(populated);
+    }
+
+    function formatTxError(e, fallback = "Transaction failed.") {
+      if (!e) return fallback;
+      const raw = String(e.shortMessage || e.reason || e.message || "");
+      if (e.code === "ACTION_REJECTED" || e.code === 4001 || /user rejected|denied|cancelled/i.test(raw)) {
+        return "Transaction cancelled.";
+      }
+      if (e.code === "INSUFFICIENT_FUNDS" || /insufficient funds/i.test(raw)) {
+        return "Insufficient ETH on Base for fee + gas.";
+      }
+      if (e.reason) return `Tx failed: ${e.reason}`;
+      if (e.shortMessage) return `Tx failed: ${e.shortMessage}`;
+      return fallback;
+    }
 
     const SHOP_ABI = [
       "function ownedItems(address, uint256) view returns (bool)",
@@ -676,33 +912,33 @@
       "function submitScore(uint256 _score) payable"
     ];
 
-    // --- 10-BIRD CATALOG + ACCESSORIES (FIXED PRICES) ---
+    // --- 10-BIRD CATALOG + MULTIPLIER ACCESSORIES (REBALANCED 30-DAY+ ECONOMY) ---
     const CATALOG = [
       { id: 1, name: "Base Classic Bird", category: "Bird", rarity: "Common", mult: 1.0, priceEth: "0", priceDiamonds: 0, onContract: true, img: "bird.png", icon: "🐦" },
-      { id: 2, name: "Mint Breeze Bird", category: "Bird", rarity: "Common", mult: 1.2, priceEth: "0.0004", priceDiamonds: 1500, onContract: true, img: "bird_mint.png", icon: "🦜" },
-      { id: 4, name: "Sunset Coral Bird", category: "Bird", rarity: "Rare", mult: 1.5, priceEth: "0.0007", priceDiamonds: 4000, onContract: true, img: "bird_coral.png", icon: "🦩" },
-      { id: 3, name: "Cobalt Ninja Bird", category: "Bird", rarity: "Rare", mult: 1.8, priceEth: "0.0009", priceDiamonds: 8500, onContract: true, img: "bird_cobalt.png", icon: "🥷" },
-      { id: 5, name: "Pixel Arcade Bird", category: "Bird", rarity: "Epic", mult: 2.0, priceEth: "0.0012", priceDiamonds: 18000, onContract: true, img: "bird_pixel.png", icon: "👾" },
-      { id: 6, name: "Mecha Slate Bird", category: "Bird", rarity: "Epic", mult: 2.5, priceEth: "0.0015", priceDiamonds: 35000, onContract: true, img: "bird_mecha.png", icon: "🤖" },
-      { id: 9, name: "Magma Phoenix Bird", category: "Bird", rarity: "Epic", mult: 3.0, priceEth: "0.0020", priceDiamonds: 65000, onContract: false, img: "bird_phoenix.png", icon: "🔥" },
-      { id: 7, name: "Golden Builder Bird", category: "Bird", rarity: "Legendary", mult: 3.5, priceEth: "0.0025", priceDiamonds: 100000, onContract: true, img: "bird_golden.png", icon: "👑" },
-      { id: 8, name: "Astro Base Bird", category: "Bird", rarity: "Legendary", mult: 4.0, priceEth: "0.0030", priceDiamonds: 145000, onContract: false, img: "bird_astro.png", icon: "🧑‍🚀" },
-      { id: 10, name: "Prism Galaxy Bird", category: "Bird", rarity: "Legendary", mult: 5.0, priceEth: "0.0040", priceDiamonds: 200000, onContract: false, img: "bird_galaxy.png", icon: "🌌" },
+      { id: 2, name: "Mint Breeze Bird", category: "Bird", rarity: "Common", mult: 1.2, priceEth: "0.0004", priceDiamonds: 70000, onContract: true, img: "bird_mint.png", icon: "🦜" },
+      { id: 4, name: "Sunset Coral Bird", category: "Bird", rarity: "Rare", mult: 1.5, priceEth: "0.0007", priceDiamonds: 105000, onContract: true, img: "bird_coral.png", icon: "🦩" },
+      { id: 3, name: "Cobalt Ninja Bird", category: "Bird", rarity: "Rare", mult: 1.8, priceEth: "0.0009", priceDiamonds: 145000, onContract: true, img: "bird_cobalt.png", icon: "🥷" },
+      { id: 5, name: "Pixel Arcade Bird", category: "Bird", rarity: "Epic", mult: 2.0, priceEth: "0.0012", priceDiamonds: 195000, onContract: true, img: "bird_pixel.png", icon: "👾" },
+      { id: 6, name: "Mecha Slate Bird", category: "Bird", rarity: "Epic", mult: 2.5, priceEth: "0.0015", priceDiamonds: 255000, onContract: true, img: "bird_mecha.png", icon: "🤖" },
+      { id: 9, name: "Magma Phoenix Bird", category: "Bird", rarity: "Epic", mult: 3.0, priceEth: "0.0020", priceDiamonds: 325000, onContract: false, img: "bird_phoenix.png", icon: "🔥" },
+      { id: 7, name: "Golden Builder Bird", category: "Bird", rarity: "Legendary", mult: 3.5, priceEth: "0.0025", priceDiamonds: 400000, onContract: true, img: "bird_golden.png", icon: "👑" },
+      { id: 8, name: "Astro Base Bird", category: "Bird", rarity: "Legendary", mult: 4.0, priceEth: "0.0030", priceDiamonds: 500000, onContract: false, img: "bird_astro.png", icon: "🧑‍🚀" },
+      { id: 10, name: "Prism Galaxy Bird", category: "Bird", rarity: "Legendary", mult: 5.0, priceEth: "0.0040", priceDiamonds: 600000, onContract: false, img: "bird_galaxy.png", icon: "🌌" },
 
-      { id: 101, name: "Dark Shades", category: "Glasses", rarity: "Common", priceEth: "0.0003", priceDiamonds: 1200, onContract: true, icon: "🕶️" },
-      { id: 102, name: "Retro Pixel Shades", category: "Glasses", rarity: "Rare", priceEth: "0.0005", priceDiamonds: 3500, onContract: true, icon: "🥽" },
-      { id: 103, name: "Laser Visor", category: "Glasses", rarity: "Epic", priceEth: "0.0010", priceDiamonds: 15000, onContract: false, icon: "⚡" },
+      { id: 101, name: "Dark Shades", category: "Glasses", rarity: "Common", bonusMult: 0.1, priceEth: "0.0003", priceDiamonds: 15000, onContract: true, icon: "🕶️" },
+      { id: 102, name: "Retro Pixel Shades", category: "Glasses", rarity: "Rare", bonusMult: 0.2, priceEth: "0.0005", priceDiamonds: 35000, onContract: true, icon: "🥽" },
+      { id: 103, name: "Laser Visor", category: "Glasses", rarity: "Epic", bonusMult: 0.4, priceEth: "0.0010", priceDiamonds: 80000, onContract: false, icon: "⚡" },
 
-      { id: 201, name: "Base Cap", category: "Hat", rarity: "Common", priceEth: "0.0004", priceDiamonds: 1500, onContract: true, icon: "🧢" },
-      { id: 202, name: "Captain Hat", category: "Hat", rarity: "Rare", priceEth: "0.0009", priceDiamonds: 5000, onContract: true, icon: "⚓" },
-      { id: 203, name: "Mini Crown", category: "Hat", rarity: "Epic", priceEth: "0.0011", priceDiamonds: 16000, onContract: true, icon: "👑" },
-      { id: 204, name: "Astro Helmet", category: "Hat", rarity: "Legendary", priceEth: "0.0020", priceDiamonds: 40000, onContract: false, icon: "🪐" },
+      { id: 201, name: "Base Cap", category: "Hat", rarity: "Common", bonusMult: 0.1, priceEth: "0.0004", priceDiamonds: 18000, onContract: true, icon: "🧢" },
+      { id: 202, name: "Captain Hat", category: "Hat", rarity: "Rare", bonusMult: 0.2, priceEth: "0.0009", priceDiamonds: 45000, onContract: true, icon: "⚓" },
+      { id: 203, name: "Mini Crown", category: "Hat", rarity: "Epic", bonusMult: 0.4, priceEth: "0.0011", priceDiamonds: 85000, onContract: true, icon: "👑" },
+      { id: 204, name: "Astro Helmet", category: "Hat", rarity: "Legendary", bonusMult: 0.6, priceEth: "0.0020", priceDiamonds: 150000, onContract: false, icon: "🪐" },
 
-      { id: 301, name: "Crimson Scarf", category: "Outfit", rarity: "Common", priceEth: "0.0003", priceDiamonds: 1000, onContract: true, icon: "🧣" },
-      { id: 302, name: "Bowtie & Vest", category: "Outfit", rarity: "Rare", priceEth: "0.0008", priceDiamonds: 4500, onContract: true, icon: "🎀" },
+      { id: 301, name: "Crimson Scarf", category: "Outfit", rarity: "Common", bonusMult: 0.1, priceEth: "0.0003", priceDiamonds: 15000, onContract: true, icon: "🧣" },
+      { id: 302, name: "Bowtie & Vest", category: "Outfit", rarity: "Rare", bonusMult: 0.2, priceEth: "0.0008", priceDiamonds: 40000, onContract: true, icon: "🎀" },
 
-      { id: 401, name: "Wind Streak", category: "Trail", rarity: "Common", priceEth: "0.0003", priceDiamonds: 1000, onContract: true, icon: "💨" },
-      { id: 402, name: "Star Trail", category: "Trail", rarity: "Rare", priceEth: "0.0007", priceDiamonds: 4000, onContract: true, icon: "✨" }
+      { id: 401, name: "Wind Streak", category: "Trail", rarity: "Common", bonusMult: 0.1, priceEth: "0.0003", priceDiamonds: 15000, onContract: true, icon: "💨" },
+      { id: 402, name: "Star Trail", category: "Trail", rarity: "Rare", bonusMult: 0.2, priceEth: "0.0007", priceDiamonds: 38000, onContract: true, icon: "✨" }
     ];
 
     const BOXES = [
@@ -749,7 +985,8 @@
     function saveDiamonds() {
       diamonds = round1(diamonds);
       localStorage.setItem("fb_diamonds", String(diamonds));
-      document.getElementById("diamondVal").textContent = formatNum(diamonds);
+      const dEl = document.getElementById("diamondVal");
+      if (dEl) dEl.textContent = formatNum(diamonds);
     }
 
     function saveLocalOwned() {
@@ -758,6 +995,188 @@
 
     function getActiveBird() {
       return CATALOG.find(b => b.id === equipped.Bird) || CATALOG[0];
+    }
+
+    function getTotalMultiplier() {
+      let total = getActiveBird().mult || 1.0;
+      ["Glasses", "Hat", "Outfit", "Trail"].forEach(cat => {
+        if (equipped[cat]) {
+          const item = CATALOG.find(i => i.id === equipped[cat]);
+          if (item && item.bonusMult) total += item.bonusMult;
+        }
+      });
+      return round1(total);
+    }
+
+    // --- DAILY CHECK-IN STATE (PER WALLET) ---
+    function getCheckinKey() {
+      return userAddress ? `fb_checkin_${userAddress.toLowerCase()}` : null;
+    }
+
+    function loadCheckinState() {
+      const key = getCheckinKey();
+      if (!key) return { streak: 0, lastClaimTs: 0 };
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || "{}");
+        return {
+          streak: Number(parsed.streak || 0),
+          lastClaimTs: Number(parsed.lastClaimTs || 0)
+        };
+      } catch {
+        return { streak: 0, lastClaimTs: 0 };
+      }
+    }
+
+    function saveCheckinState(state) {
+      const key = getCheckinKey();
+      if (!key) return;
+      localStorage.setItem(key, JSON.stringify(state));
+    }
+
+    function getCheckinInfo() {
+      const now = Date.now();
+      const st = loadCheckinState();
+      if (!st.lastClaimTs) {
+        return { canClaim: true, effectiveStreak: 0, nextDay: 1, nextReward: getRewardForDay(1), remainingMs: 0 };
+      }
+      const elapsed = now - st.lastClaimTs;
+      if (elapsed >= STREAK_GRACE_MS) {
+        return { canClaim: true, effectiveStreak: 0, nextDay: 1, nextReward: getRewardForDay(1), remainingMs: 0 };
+      }
+      if (elapsed >= DAY_MS) {
+        const nextDay = st.streak + 1;
+        return { canClaim: true, effectiveStreak: st.streak, nextDay, nextReward: getRewardForDay(nextDay), remainingMs: 0 };
+      }
+      const nextDay = st.streak + 1;
+      return {
+        canClaim: false,
+        effectiveStreak: st.streak,
+        nextDay,
+        nextReward: getRewardForDay(nextDay),
+        remainingMs: Math.max(0, DAY_MS - elapsed)
+      };
+    }
+
+    function formatCountdown(ms) {
+      const totalSec = Math.max(0, Math.ceil(ms / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function updateCheckinUI() {
+      const bar = document.getElementById("checkinBar");
+      if (!userAddress) {
+        bar.style.display = "none";
+        return;
+      }
+      bar.style.display = "flex";
+      const info = getCheckinInfo();
+
+      const barTitle = document.getElementById("checkinBarTitle");
+      const barSub = document.getElementById("checkinBarSub");
+      const barBtn = document.getElementById("checkinBarBtn");
+
+      if (info.canClaim) {
+        bar.classList.remove("waiting");
+        barTitle.textContent = `🎁 Daily Check-In • Day ${info.nextDay} (+${info.nextReward.toLocaleString()} 💎)`;
+        barSub.textContent = `${CHECKIN_FEE_ETH} ETH on Base • Day 30+ = 5,000 💎/day`;
+        barBtn.textContent = "CLAIM";
+      } else {
+        bar.classList.add("waiting");
+        barTitle.textContent = `✅ Streak: Day ${info.effectiveStreak} Done • Next: +${info.nextReward.toLocaleString()} 💎`;
+        barSub.textContent = `Next check-in (Day ${info.nextDay}) in ${formatCountdown(info.remainingMs)}`;
+        barBtn.textContent = `⏳ ${formatCountdown(info.remainingMs)}`;
+      }
+
+      const modal = document.getElementById("checkinModal");
+      if (modal.classList.contains("open")) {
+        document.getElementById("modalDayLabel").textContent = info.canClaim
+          ? `DAY ${info.nextDay} REWARD`
+          : `NEXT: DAY ${info.nextDay} REWARD`;
+        document.getElementById("modalRewardLabel").textContent = `+${info.nextReward.toLocaleString()} 💎`;
+        const claimBtn = document.getElementById("modalClaimBtn");
+        if (info.canClaim) {
+          document.getElementById("modalTimerCaption").textContent = "STATUS";
+          document.getElementById("modalTimerVal").textContent = "READY NOW";
+          claimBtn.disabled = false;
+          claimBtn.textContent = `⛓️ CLAIM DAY ${info.nextDay} (+${info.nextReward.toLocaleString()} 💎 • ${CHECKIN_FEE_ETH} ETH)`;
+        } else {
+          document.getElementById("modalTimerCaption").textContent = "NEXT CHECK-IN IN";
+          document.getElementById("modalTimerVal").textContent = formatCountdown(info.remainingMs);
+          claimBtn.disabled = true;
+          claimBtn.textContent = `⏳ COME BACK IN ${formatCountdown(info.remainingMs)}`;
+        }
+        renderCalendarGrid(info);
+      }
+    }
+
+    function renderCalendarGrid(info) {
+      const grid = document.getElementById("calendarGrid");
+      const doneCount = info.effectiveStreak;
+      const activeDay = Math.min(30, info.nextDay);
+      grid.innerHTML = DAILY_REWARDS.map((rew, idx) => {
+        const day = idx + 1;
+        let cls = "cal-day";
+        if (day === 30) cls += " milestone";
+        if (doneCount >= day) cls += " done";
+        else if (day === activeDay && info.canClaim) cls += " today";
+        const label = doneCount >= day ? `D${day} ✓` : (day === 30 ? "D30+" : `D${day}`);
+        return `
+          <div class="${cls}">
+            <div class="cal-num">${label}</div>
+            <div class="cal-val">${formatNum(rew)}💎</div>
+          </div>`;
+      }).join("");
+    }
+
+    function openCheckinModal() {
+      if (!userAddress) {
+        showToast("Connect your wallet to access the 30-Day Check-In!");
+        return;
+      }
+      document.getElementById("checkinModal").classList.add("open");
+      updateCheckinUI();
+    }
+
+    function closeCheckinModal() {
+      document.getElementById("checkinModal").classList.remove("open");
+    }
+
+    async function claimDailyCheckIn() {
+      if (!signer || !userAddress) {
+        await connectWallet();
+        if (!signer) return;
+      }
+      const info = getCheckinInfo();
+      if (!info.canClaim) {
+        showToast(`Next check-in ready in ${formatCountdown(info.remainingMs)}`);
+        return;
+      }
+      try {
+        showToast(`Confirm Day ${info.nextDay} Check-In (${CHECKIN_FEE_ETH} ETH)...`);
+        const tx = await signer.sendTransaction({
+          to: OWNER_ADDRESS,
+          value: ethers.parseEther(CHECKIN_FEE_ETH),
+          data: BUILDER_DATA_SUFFIX
+        });
+        await tx.wait();
+
+        saveCheckinState({
+          streak: info.nextDay,
+          lastClaimTs: Date.now()
+        });
+        diamonds = round1(diamonds + info.nextReward);
+        saveDiamonds();
+        updateStatsUI();
+        renderShop();
+        updateCheckinUI();
+        sfxGoldDiamond();
+        showToast(`🔥 Day ${info.nextDay} Claimed! +${info.nextReward.toLocaleString()} 💎`);
+      } catch (e) {
+        showToast(formatTxError(e, "Daily check-in failed."));
+      }
     }
 
     function playTone(freq, type, duration, vol = 0.08, slideTo = null) {
@@ -848,9 +1267,15 @@
         }
 
         await syncOnChainData();
+        updateCheckinUI();
         showToast(isOwner ? "👑 Owner Mode Active!" : "Connected to Base Mainnet!");
+
+        const ci = getCheckinInfo();
+        if (ci.canClaim) {
+          openCheckinModal();
+        }
       } catch (err) {
-        showToast("Wallet connection cancelled.");
+        showToast(formatTxError(err, "Wallet connection cancelled."));
       }
     }
 
@@ -867,7 +1292,7 @@
           onChainBest = Number(best);
           canClaimDaily = Boolean(canClaim);
           const claimBtn = document.getElementById("claimDailyBtn");
-          claimBtn.textContent = canClaimDaily ? "⚡ Claim 3 Daily (0.00001 ETH)" : "✅ Daily Claimed Today";
+          claimBtn.textContent = canClaimDaily ? "⚡ Claim 3 Daily (0.00001 ETH)" : "✅ Daily Plays Claimed";
         }
 
         if (isOwner) {
@@ -892,23 +1317,24 @@
         renderShop();
         renderWardrobe();
         updateEquippedUI();
+        updateCheckinUI();
       } catch (e) {
         console.error(e);
       }
     }
 
-    // --- ON-CHAIN PLAY TX FUNCTIONS ---
+    // --- ON-CHAIN PLAY TX FUNCTIONS (WITH ERC-8021 BUILDER CODE) ---
     async function claimDailyPlaysOnChain() {
       if (!playContract) { await connectWallet(); if (!playContract) return; }
       try {
         showToast("Confirm Claim Daily Plays tx in wallet...");
         const fee = await playContract.dailyFee();
-        const tx = await playContract.claimDailyPlays({ value: fee });
+        const tx = await sendAttributedContractTx(playContract, "claimDailyPlays", [], { value: fee });
         await tx.wait();
         showToast("🎉 +3 On-Chain Plays Claimed!");
         await syncOnChainData();
       } catch (e) {
-        showToast("Already claimed today or tx cancelled.");
+        showToast(formatTxError(e, "Already claimed today or tx failed."));
       }
     }
 
@@ -917,12 +1343,12 @@
       try {
         showToast("Confirm Extra Play tx in wallet...");
         const fee = await playContract.extraPlayFee();
-        const tx = await playContract.buyExtraPlay({ value: fee });
+        const tx = await sendAttributedContractTx(playContract, "buyExtraPlay", [], { value: fee });
         await tx.wait();
         showToast("🎉 +1 Extra Play Added!");
         await syncOnChainData();
       } catch (e) {
-        showToast("Transaction cancelled.");
+        showToast(formatTxError(e, "Extra play purchase failed."));
       }
     }
 
@@ -931,14 +1357,14 @@
       try {
         showToast("Submitting score to Base Mainnet...");
         const fee = await playContract.scoreFee();
-        const tx = await playContract.submitScore(score, { value: fee });
+        const tx = await sendAttributedContractTx(playContract, "submitScore", [score], { value: fee });
         await tx.wait();
         showToast("⛓️ Score recorded on Base!");
         document.getElementById("submitScoreBtn").disabled = true;
         document.getElementById("submitScoreBtn").textContent = "✅ RECORDED ON-CHAIN";
         await syncOnChainData();
       } catch (e) {
-        showToast("Score submission cancelled.");
+        showToast(formatTxError(e, "Score submission failed."));
       }
     }
 
@@ -951,20 +1377,25 @@
         showToast(`Confirm ${item.priceEth} ETH tx in wallet...`);
         let tx;
         if (item.onContract && shopContract) {
-          tx = await shopContract.buyItem(itemId, { value: ethers.parseEther(item.priceEth) });
+          tx = await sendAttributedContractTx(shopContract, "buyItem", [itemId], { value: ethers.parseEther(item.priceEth) });
         } else {
-          tx = await signer.sendTransaction({ to: OWNER_ADDRESS, value: ethers.parseEther(item.priceEth) });
+          tx = await signer.sendTransaction({
+            to: OWNER_ADDRESS,
+            value: ethers.parseEther(item.priceEth),
+            data: BUILDER_DATA_SUFFIX
+          });
         }
         await tx.wait();
         localOwned.add(itemId);
         owned.add(itemId);
         saveLocalOwned();
+        updateStatsUI();
         showToast(`🎉 Unlocked ${item.name}!`);
         renderShop();
         renderWardrobe();
         await syncOnChainData();
       } catch (e) {
-        showToast("Transaction cancelled.");
+        showToast(formatTxError(e, `Failed to buy ${item.name}.`));
       }
     }
 
@@ -977,6 +1408,7 @@
       }
       diamonds = round1(diamonds - item.priceDiamonds);
       saveDiamonds();
+      updateStatsUI();
       localOwned.add(itemId);
       owned.add(itemId);
       saveLocalOwned();
@@ -990,7 +1422,7 @@
       if (!shopContract) { await connectWallet(); if (!shopContract) return; }
       try {
         showToast("Opening crate, confirm in wallet...");
-        const tx = await shopContract.openBox(boxId, { value: ethers.parseEther(priceEth) });
+        const tx = await sendAttributedContractTx(shopContract, "openBox", [boxId], { value: ethers.parseEther(priceEth) });
         const receipt = await tx.wait();
         let msg = "Crate opened!";
         for (const log of receipt.logs) {
@@ -1005,17 +1437,28 @@
               if (isDup) {
                 const bonusDia = earned * 10;
                 diamonds = round1(diamonds + bonusDia);
+                shards += earned;
                 saveDiamonds();
+                const si = document.getElementById("shardInline");
+                if (si) si.textContent = shards;
                 msg = `Duplicate: ${name} (+${earned} Shards & +${bonusDia} 💎!)`;
               } else {
+                localOwned.add(rolledId);
+                owned.add(rolledId);
+                saveLocalOwned();
                 msg = `Unlocked: ${name}!`;
               }
             }
           } catch {}
         }
+        updateStatsUI();
+        renderShop();
+        renderWardrobe();
         showToast(msg);
         await syncOnChainData();
-      } catch (e) { showToast("Crate opening cancelled."); }
+      } catch (e) {
+        showToast(formatTxError(e, "Crate opening failed."));
+      }
     }
 
     function setShopFilter(cat, btn) {
@@ -1026,7 +1469,12 @@
     }
 
     function renderItemVisual(item) {
-      const multBadge = item.mult ? `<span class="mult-pill">💎 ${item.mult.toFixed(1)}x</span>` : "";
+      let multBadge = "";
+      if (item.mult) {
+        multBadge = `<span class="mult-pill">💎 ${item.mult.toFixed(1)}x</span>`;
+      } else if (item.bonusMult) {
+        multBadge = `<span class="mult-pill acc">+${item.bonusMult.toFixed(1)}x 💎</span>`;
+      }
       if (item.img) {
         return `
           <div class="item-preview">
@@ -1095,9 +1543,9 @@
 
     function updateEquippedUI() {
       const activeBird = getActiveBird();
-      const mult = activeBird.mult || 1.0;
+      const totalMult = getTotalMultiplier();
 
-      document.getElementById("multHud").textContent = `💎 ${mult.toFixed(1)}x`;
+      document.getElementById("multHud").textContent = `💎 ${totalMult.toFixed(1)}x`;
       const pill = document.getElementById("auraPill");
       if (hasComboAura()) {
         pill.className = "hud-pill";
@@ -1114,12 +1562,12 @@
           if (it) parts.push(`${it.icon} ${it.name.replace(" Bird", "")}`);
         }
       });
-      document.getElementById("equippedBar").innerHTML = `EQUIPPED: <b>${parts.join(" • ")} (${mult.toFixed(1)}x 💎)</b>`;
+      document.getElementById("equippedBar").innerHTML = `EQUIPPED: <b>${parts.join(" • ")} (${totalMult.toFixed(1)}x 💎)</b>`;
 
       const heroName = document.getElementById("heroBirdName");
       const heroMult = document.getElementById("heroMultTag");
       if (heroName) heroName.textContent = activeBird.name;
-      if (heroMult) heroMult.textContent = `💎 Diamond Multiplier: ${mult.toFixed(1)}x`;
+      if (heroMult) heroMult.textContent = `💎 Total Multiplier: ${totalMult.toFixed(1)}x`;
     }
 
     function renderWardrobe() {
@@ -1148,7 +1596,15 @@
       updateStatsUI();
     }
     function updateStatsUI() {
-      document.getElementById("dailyPlaysVal").textContent = isOwner ? "∞" : String(onChainPlays);
+      const playsLabel = document.getElementById("playsLabel");
+      const playsVal = document.getElementById("dailyPlaysVal");
+      if (!userAddress) {
+        playsLabel.textContent = "Free Play";
+        playsVal.textContent = "∞";
+      } else {
+        playsLabel.textContent = "On-Chain Plays";
+        playsVal.textContent = isOwner ? "∞" : String(onChainPlays);
+      }
       document.getElementById("bestScoreVal").textContent = getBestScore();
       document.getElementById("diamondVal").textContent = formatNum(diamonds);
     }
@@ -1262,7 +1718,7 @@
       drawBirdCharacter(pctx, 60, 62, 0, 10, 1.35);
     }
 
-    // --- GAME ENGINE (120Hz FIXED + BLUE 1 / GOLD 5 DIAMONDS + EXACT DECIMALS + FEVER 2x) ---
+    // --- GAME ENGINE (120Hz FIXED + BLUE 1 / GOLD 5 DIAMONDS + STACKING MULT + FEVER 2x) ---
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
     let bird, pipes, particles, popups, score, runDiamonds, diamondStreak, running = false, frame = 0;
@@ -1360,7 +1816,7 @@
     }
 
     function makeDiamond(offsetX, y) {
-      const isGold = Math.random() < 0.16; // %16 şansla Altın Elmas (+5 baz), normal (+1 baz)
+      const isGold = Math.random() < 0.16;
       return { offsetX, y, collected: false, isGold, baseVal: isGold ? 5 : 1 };
     }
 
@@ -1409,21 +1865,23 @@
     }
 
     function startGame() {
-      if (!isOwner && onChainPlays <= 0) {
-        showToast("No plays left! Click 'Claim 3 Daily' or 'Buy +1 Play' above.");
-        return;
-      }
-      if (!isOwner && onChainPlays > 0) {
+      // Wallet not connected (Google/Browser guests) -> Unlimited Free Play!
+      if (userAddress && !isOwner) {
+        if (onChainPlays <= 0) {
+          showToast("No plays left! Click 'Claim 3 Daily' or 'Buy +1 Play' above.");
+          return;
+        }
         onChainPlays = Math.max(0, onChainPlays - 1);
         updateStatsUI();
       }
+
       resetGame();
       running = true;
       document.getElementById("startOverlay").classList.add("hidden");
       document.getElementById("gameOverOverlay").classList.add("hidden");
       const subBtn = document.getElementById("submitScoreBtn");
       subBtn.disabled = false;
-      subBtn.textContent = "⛓️ SUBMIT SCORE ON-CHAIN";
+      subBtn.textContent = userAddress ? "⛓️ SUBMIT SCORE ON-CHAIN" : "🔗 CONNECT WALLET TO SUBMIT";
       sfxFlap();
       requestAnimationFrame(loop);
     }
@@ -1467,8 +1925,7 @@
 
       drawBackground();
 
-      const activeBird = getActiveBird();
-      const birdMult = activeBird.mult || 1.0;
+      const loadoutMult = getTotalMultiplier();
       const isFever = diamondStreak >= 3;
       const feverHud = document.getElementById("feverHud");
       feverHud.style.display = isFever ? "block" : "none";
@@ -1488,7 +1945,7 @@
           const dist = Math.hypot(bird.x - dx, bird.y - d.y);
           if (dist < 27) {
             d.collected = true;
-            const totalMult = birdMult * (isFever ? 2 : 1);
+            const totalMult = loadoutMult * (isFever ? 2 : 1);
             const gained = round1(d.baseVal * totalMult);
             runDiamonds = round1(runDiamonds + gained);
             diamonds = round1(diamonds + gained);
@@ -1571,20 +2028,26 @@
       sfxCrash();
       saveBestScore(score);
       document.getElementById("finalScoreText").textContent = `Score: ${score}  •  Earned: +${formatNum(runDiamonds)} 💎`;
+      const subBtn = document.getElementById("submitScoreBtn");
+      subBtn.textContent = userAddress ? "⛓️ SUBMIT SCORE ON-CHAIN" : "🔗 CONNECT WALLET TO SUBMIT";
       document.getElementById("gameOverOverlay").classList.remove("hidden");
     }
 
     function shareOnX() {
       const birdName = getActiveBird().name;
-      const text = encodeURIComponent(`Just scored ${score} and collected +${formatNum(runDiamonds)} 💎 in FlappyBase with ${birdName}! 🐦🔵 On-chain arcade on Base. #Base #FlappyBase`);
+      const text = encodeURIComponent(`Just scored ${score} and collected +${formatNum(runDiamonds)} 💎 in FlappyBase with ${birdName}! 🐦🔵 On-chain arcade on Base: https://flappybase.fun #Base #FlappyBase`);
       window.open(`https://twitter.com/intent/tweet?text=${text}`, "_blank");
     }
 
     function shareOnFarcaster() {
       const birdName = getActiveBird().name;
-      const text = encodeURIComponent(`Just scored ${score} and collected +${formatNum(runDiamonds)} 💎 in FlappyBase with ${birdName}! 🐦🔵 On-chain arcade on Base.`);
+      const text = encodeURIComponent(`Just scored ${score} and collected +${formatNum(runDiamonds)} 💎 in FlappyBase with ${birdName}! 🐦🔵 Play on Base: https://flappybase.fun`);
       window.open(`https://warpcast.com/~/compose?text=${text}`, "_blank");
     }
+
+    setInterval(() => {
+      if (userAddress) updateCheckinUI();
+    }, 1000);
 
     imgBg.onload = () => { if (!running) { drawBackground(); drawBirdCharacter(ctx, 180, 260, -0.05, 8, 1.25); } };
     birdSprites[1].onload = () => { if (!running) { drawBackground(); drawBirdCharacter(ctx, 180, 260, -0.05, 8, 1.25); } };
@@ -1594,6 +2057,7 @@
     drawBirdCharacter(ctx, 180, 260, -0.05, 8, 1.25);
     updateStatsUI();
     updateEquippedUI();
+    updateCheckinUI();
     renderShop();
   </script>
 </body>
