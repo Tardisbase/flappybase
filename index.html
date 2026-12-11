@@ -574,6 +574,45 @@
     .box-info h3 { margin: 0 0 4px 0; font-size: 14px; font-weight: 800; }
     .box-info p { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.35; }
 
+    /* LEADERBOARD TABS & ROWS */
+    .rank-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .rank-tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .rank-tab-btn.active {
+      background: linear-gradient(135deg, rgba(0, 82, 255, 0.35), rgba(56, 189, 248, 0.2));
+      border-color: var(--base-cyan);
+      color: #fff;
+    }
+    .rank-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+    .rank-refresh {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #BAE6FD;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
     .lb-row {
       display: flex;
       justify-content: space-between;
@@ -769,7 +808,15 @@
     <!-- RANKS -->
     <div id="panel-leaderboard" class="panel">
       <div class="section-banner">
-        🏆 <b>Fair-Play Leaderboard:</b> Pipe score is 100% skill. Connect wallet & submit your score on Base Mainnet!
+        🏆 <b>Live Leaderboards:</b> Weekly pipes reset every Monday (UTC). Pipe scores are verified on-chain via Base!
+      </div>
+      <div class="rank-tabs">
+        <button id="rankTabWeekly" class="rank-tab-btn active" onclick="setRankTab('weekly')">🏆 Weekly Pipes</button>
+        <button id="rankTabDiamonds" class="rank-tab-btn" onclick="setRankTab('diamonds')">💎 All-Time Diamonds</button>
+      </div>
+      <div class="rank-sub">
+        <span id="rankWeekInfo">Week: Current</span>
+        <button class="rank-refresh" onclick="fetchLeaderboard(true)">↻ Refresh</button>
       </div>
       <div id="lbList" style="display:flex; flex-direction:column; gap:8px;"></div>
     </div>
@@ -912,7 +959,7 @@
       "function submitScore(uint256 _score) payable"
     ];
 
-    // --- 10-BIRD CATALOG + MULTIPLIER ACCESSORIES (REBALANCED 30-DAY+ ECONOMY) ---
+    // --- 10-BIRD CATALOG + MULTIPLIER ACCESSORIES ---
     const CATALOG = [
       { id: 1, name: "Base Classic Bird", category: "Bird", rarity: "Common", mult: 1.0, priceEth: "0", priceDiamonds: 0, onContract: true, img: "bird.png", icon: "🐦" },
       { id: 2, name: "Mint Breeze Bird", category: "Bird", rarity: "Common", mult: 1.2, priceEth: "0.0004", priceDiamonds: 70000, onContract: true, img: "bird_mint.png", icon: "🦜" },
@@ -971,6 +1018,11 @@
     let audioCtx = null;
     let equipped = JSON.parse(localStorage.getItem("fb_equipped") || '{"Bird":1,"Glasses":null,"Hat":null,"Outfit":null,"Trail":null}');
 
+    // --- LEADERBOARD STATE ---
+    let activeRankTab = "weekly";
+    let leaderboardCache = { weekKey: "", weekly: [], diamonds: [] };
+    let leaderboardLoading = false;
+
     function round1(n) {
       return Math.round(n * 10) / 10;
     }
@@ -982,11 +1034,127 @@
       return Number.isInteger(clean) ? clean.toLocaleString() : clean.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     }
 
+    function shortAddr(addr) {
+      if (!addr || typeof addr !== "string") return "0x0000...0000";
+      const low = addr.toLowerCase();
+      if (userAddress && low === userAddress.toLowerCase()) {
+        return isOwner ? `👑 ${addr.slice(0, 6)}...${addr.slice(-4)} (You)` : `${addr.slice(0, 6)}...${addr.slice(-4)} (You)`;
+      }
+      return `${addr.slice(0, 6)}...${addr.slice(-4)}`;
+    }
+
     function saveDiamonds() {
       diamonds = round1(diamonds);
       localStorage.setItem("fb_diamonds", String(diamonds));
       const dEl = document.getElementById("diamondVal");
       if (dEl) dEl.textContent = formatNum(diamonds);
+    }
+
+    async function syncLeaderboardData(opts = {}) {
+      if (!userAddress) return;
+      const payload = { wallet: userAddress.toLowerCase() };
+      if (typeof opts.score === "number" && opts.score > 0) {
+        payload.score = Math.floor(opts.score);
+      }
+      if (opts.includeDiamonds) {
+        payload.diamonds = diamonds;
+      }
+      if (!payload.score && typeof payload.diamonds !== "number") return;
+
+      try {
+        await fetch("/api/leaderboard", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.warn("Leaderboard sync skipped:", err);
+      }
+    }
+
+    async function fetchLeaderboard(showFeedback = false) {
+      if (leaderboardLoading) return;
+      leaderboardLoading = true;
+      const listEl = document.getElementById("lbList");
+      if (!leaderboardCache.weekly.length && !leaderboardCache.diamonds.length && listEl) {
+        listEl.innerHTML = `<div class="lb-row"><span>Loading live rankings...</span></div>`;
+      }
+      try {
+        const res = await fetch("/api/leaderboard", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          leaderboardCache = {
+            weekKey: data.weekKey || "",
+            weekly: Array.isArray(data.weekly) ? data.weekly : [],
+            diamonds: Array.isArray(data.diamonds) ? data.diamonds : []
+          };
+          if (showFeedback) showToast("Leaderboards updated!");
+        } else if (showFeedback) {
+          showToast("Could not refresh leaderboard right now.");
+        }
+      } catch (e) {
+        if (showFeedback) showToast("Network error loading leaderboard.");
+      } finally {
+        leaderboardLoading = false;
+        renderLeaderboard();
+      }
+    }
+
+    function setRankTab(tab) {
+      activeRankTab = tab;
+      document.getElementById("rankTabWeekly").classList.toggle("active", tab === "weekly");
+      document.getElementById("rankTabDiamonds").classList.toggle("active", tab === "diamonds");
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+      const listEl = document.getElementById("lbList");
+      const weekInfoEl = document.getElementById("rankWeekInfo");
+      if (!listEl) return;
+
+      if (activeRankTab === "weekly") {
+        if (weekInfoEl) {
+          weekInfoEl.textContent = leaderboardCache.weekKey
+            ? `Week starting: ${leaderboardCache.weekKey} (UTC)`
+            : "Weekly Pipes (Resets Mon UTC)";
+        }
+        const rows = leaderboardCache.weekly;
+        if (!rows.length) {
+          listEl.innerHTML = `
+            <div class="lb-row">
+              <span>No weekly pipe scores recorded yet. Play & submit your score!</span>
+            </div>`;
+          return;
+        }
+        listEl.innerHTML = rows.map((r, i) => {
+          const isMe = Boolean(userAddress && r.wallet && r.wallet.toLowerCase() === userAddress.toLowerCase());
+          return `
+            <div class="lb-row ${isMe ? 'me' : ''}">
+              <span><b>#${i + 1}</b> ${shortAddr(r.wallet)}</span>
+              <b style="color:var(--legendary)">${Number(r.best_score || 0)} pipes</b>
+            </div>`;
+        }).join("");
+      } else {
+        if (weekInfoEl) {
+          weekInfoEl.textContent = "All-Time Diamonds Ranking";
+        }
+        const rows = leaderboardCache.diamonds;
+        if (!rows.length) {
+          listEl.innerHTML = `
+            <div class="lb-row">
+              <span>No diamond rankings yet. Collect 💎 or check in daily!</span>
+            </div>`;
+          return;
+        }
+        listEl.innerHTML = rows.map((r, i) => {
+          const isMe = Boolean(userAddress && r.wallet && r.wallet.toLowerCase() === userAddress.toLowerCase());
+          return `
+            <div class="lb-row ${isMe ? 'me' : ''}">
+              <span><b>#${i + 1}</b> ${shortAddr(r.wallet)}</span>
+              <b style="color:var(--diamond)">💎 ${formatNum(Number(r.diamonds || 0))}</b>
+            </div>`;
+        }).join("");
+      }
     }
 
     function saveLocalOwned() {
@@ -1174,6 +1342,8 @@
         updateCheckinUI();
         sfxGoldDiamond();
         showToast(`🔥 Day ${info.nextDay} Claimed! +${info.nextReward.toLocaleString()} 💎`);
+        await syncLeaderboardData({ includeDiamonds: true });
+        fetchLeaderboard();
       } catch (e) {
         showToast(formatTxError(e, "Daily check-in failed."));
       }
@@ -1227,7 +1397,7 @@
       if (name === "shop") renderShop();
       if (name === "boxes") renderBoxes();
       if (name === "wardrobe") { renderWardrobe(); drawWardrobePreview(); }
-      if (name === "leaderboard") renderLeaderboard();
+      if (name === "leaderboard") { renderLeaderboard(); fetchLeaderboard(); }
     }
 
     async function connectWallet() {
@@ -1267,6 +1437,8 @@
         }
 
         await syncOnChainData();
+        await syncLeaderboardData({ includeDiamonds: true });
+        fetchLeaderboard();
         updateCheckinUI();
         showToast(isOwner ? "👑 Owner Mode Active!" : "Connected to Base Mainnet!");
 
@@ -1363,6 +1535,8 @@
         document.getElementById("submitScoreBtn").disabled = true;
         document.getElementById("submitScoreBtn").textContent = "✅ RECORDED ON-CHAIN";
         await syncOnChainData();
+        await syncLeaderboardData({ score, includeDiamonds: true });
+        fetchLeaderboard();
       } catch (e) {
         showToast(formatTxError(e, "Score submission failed."));
       }
@@ -1416,6 +1590,7 @@
       showToast(`💎 Unlocked ${item.name} with Diamonds!`);
       renderShop();
       renderWardrobe();
+      syncLeaderboardData({ includeDiamonds: true }).then(() => fetchLeaderboard());
     }
 
     async function openBox(boxId, priceEth) {
@@ -1456,6 +1631,8 @@
         renderWardrobe();
         showToast(msg);
         await syncOnChainData();
+        await syncLeaderboardData({ includeDiamonds: true });
+        fetchLeaderboard();
       } catch (e) {
         showToast(formatTxError(e, "Crate opening failed."));
       }
@@ -1607,24 +1784,6 @@
       }
       document.getElementById("bestScoreVal").textContent = getBestScore();
       document.getElementById("diamondVal").textContent = formatNum(diamonds);
-    }
-
-    function renderLeaderboard() {
-      const myScore = getBestScore();
-      const myName = userAddress
-        ? (isOwner ? "👑 Owner (" + userAddress.slice(0, 6) + "...)" : userAddress.slice(0, 6) + "..." + userAddress.slice(-4))
-        : "You (Guest)";
-      const mock = [
-        { name: "0x81a2...9f01", score: 42 },
-        { name: "0x4c90...2b18", score: 31 },
-        { name: "0x9d11...7e44", score: 24 },
-        { name: myName, score: myScore, me: true }
-      ].sort((a, b) => b.score - a.score);
-      document.getElementById("lbList").innerHTML = mock.map((r, i) => `
-        <div class="lb-row ${r.me ? 'me' : ''}">
-          <span><b>#${i + 1}</b> ${r.name}</span>
-          <b style="color:var(--legendary)">${r.score} pts</b>
-        </div>`).join("");
     }
 
     // --- SPRITE-BASED BIRD RENDERER (10 INDIVIDUAL SKINS) ---
@@ -1865,7 +2024,6 @@
     }
 
     function startGame() {
-      // Wallet not connected (Google/Browser guests) -> Unlimited Free Play!
       if (userAddress && !isOwner) {
         if (onChainPlays <= 0) {
           showToast("No plays left! Click 'Claim 3 Daily' or 'Buy +1 Play' above.");
@@ -2031,6 +2189,9 @@
       const subBtn = document.getElementById("submitScoreBtn");
       subBtn.textContent = userAddress ? "⛓️ SUBMIT SCORE ON-CHAIN" : "🔗 CONNECT WALLET TO SUBMIT";
       document.getElementById("gameOverOverlay").classList.remove("hidden");
+      if (userAddress) {
+        syncLeaderboardData({ includeDiamonds: true }).then(() => fetchLeaderboard());
+      }
     }
 
     function shareOnX() {
@@ -2059,6 +2220,8 @@
     updateEquippedUI();
     updateCheckinUI();
     renderShop();
+    renderLeaderboard();
+    fetchLeaderboard();
   </script>
 </body>
 </html>
